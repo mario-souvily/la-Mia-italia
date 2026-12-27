@@ -58,20 +58,20 @@ export function Album({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-lilas flex flex-col items-center px-4 pt-5 pb-10 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[30px] text-[#2E1A5C]">My stickers</h1>
+        <h1 className="titre text-[30px] text-[#2E1A5C]">Le mie figurine</h1>
         <span className="titre h-[52px] px-3 rounded-full bg-white shadow-[0_4px_0_#DCCFF5] text-[17px] text-[#5B3A9E] flex items-center" data-total={nombre}>
           {nombre} / {TOUS_LES_MOTS.length}
         </span>
       </div>
       {ilesTerminees(progres).length > 0 && (
         <Link href={`/diplome/${enfant}/`} className="titre self-stretch h-[60px] rounded-full bg-[#F5C842] shadow-[0_6px_0_#C9A227] text-encre text-[21px] flex items-center justify-center gap-2 active:translate-y-1">
-          🎓 My diplomas ({ilesTerminees(progres).length})
+          🎓 I miei diplomi ({ilesTerminees(progres).length})
         </Link>
       )}
       {nombre === 0 && <p className="text-[16px] font-bold text-[#5B3A9E] text-center">{tr("Ton album est vide. Fais une leçon pour gagner tes premiers autocollants !")}</p>}
       {mesMots.length > 0 && (
         <section className="self-stretch bg-white/70 rounded-[26px] p-3 flex flex-col gap-2">
-          <h2 className="titre text-[20px] text-[#2E1A5C]">📸 My family words</h2>
+          <h2 className="titre text-[20px] text-[#2E1A5C]">📸 Le parole della mia famiglia</h2>
           <div className="grid grid-cols-4 gap-2">{mesMots.map((m) => vignette({ it: m.it, fr: m.fr, cat: "", photo: m.photo }, true, m.id))}</div>
         </section>
       )}

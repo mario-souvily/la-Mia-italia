@@ -1,6 +1,6 @@
 "use client";
 /**
- * JeuEcoute.tsx — Jeu « Listen and find » : l'appli dit un mot anglais, l'enfant touche le bon dessin.
+ * JeuEcoute.tsx — Jeu « Listen and find » : l'appli dit un mot italien, l'enfant touche le bon dessin.
  *
  * - Bonne réponse : son joyeux, la carte devient verte, le mot est redit, question suivante après 1,2 s.
  * - Mauvaise réponse : petit son doux, la carte tremble et se grise ; l'enfant réessaie (on ne perd jamais).
@@ -33,7 +33,7 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
 
   useEffect(() => {
     if (!q) return;
-    // Première question : la consigne (français d'abord, puis anglais au fil des îles, consignes.ts), puis le mot.
+    // Première question : la consigne (français d'abord, puis italien au fil des îles, consignes.ts), puis le mot.
     const t = setTimeout(() => direSuite(index === 0 ? [...(annonce ?? morceauxConsigne("jeu", mode)), [q.mot.it, "it"]] : [[q.mot.it, "it"]]), 350);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `annonce` est recréée à chaque rendu : la suivre redirait le mot sans arrêt
@@ -77,7 +77,7 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
         ))}
       </div>
       <div className="flex items-center gap-4">
-        <h1 className="titre text-[32px] leading-none text-encre">Find the…</h1>
+        <h1 className="titre text-[32px] leading-none text-encre">Trova…</h1>
         <BoutonSon taille={64} onClick={() => dire(q.mot.it)} etiquette="Réécouter le mot" />
       </div>
       {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3">{sousTitre("jeu", mode)}</p>}
@@ -114,7 +114,7 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
           }}
           className="titre self-start h-[56px] px-6 rounded-full bg-white shadow-[0_5px_0_#CFE3F5] text-encre text-[20px] active:translate-y-1"
         >
-          ← Back
+          ← Indietro
         </button>
       )}
     </div>

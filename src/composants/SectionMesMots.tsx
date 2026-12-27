@@ -1,6 +1,6 @@
 "use client";
 /**
- * SectionMesMots.tsx — Espace parent : « Les mots de la famille » (ADR-027). Le parent ajoute un mot anglais,
+ * SectionMesMots.tsx — Espace parent : « Les mots de la famille » (ADR-027). Le parent ajoute un mot italien,
  * sa traduction et une PHOTO (le chat, mamie, la chambre…) ; les enfants les retrouvent dans « Games ».
  *
  * PHOTO : choisie dans la galerie ou prise avec l'appareil photo (champ fichier ordinaire, sans permission
@@ -110,8 +110,8 @@ export function SectionMesMots() {
       ) : (
         <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); ajouter(); }}>
           <div className="flex gap-2">
-            <label className="sr-only" htmlFor="mot-it">{tr("Mot en anglais")}</label>
-            <input id="mot-it" value={it} maxLength={30} placeholder={tr("Mot en anglais (cat)")} onChange={(e) => setIt(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
+            <label className="sr-only" htmlFor="mot-it">{tr("Mot en italien")}</label>
+            <input id="mot-it" value={it} maxLength={30} placeholder={tr("Mot en italien (gatto)")} onChange={(e) => setIt(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
             <label className="sr-only" htmlFor="mot-fr">{tr("Traduction en français")}</label>
             <input id="mot-fr" value={fr} maxLength={30} placeholder={tr("En français (le chat)")} onChange={(e) => setFr(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
           </div>

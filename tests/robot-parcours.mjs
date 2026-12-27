@@ -38,7 +38,7 @@ const photo = async (p, nom) => { if (CAPTURES) await p.screenshot({ path: `${CA
 const dit = (p) => p.evaluate(() => window.__dit.join(" | "));
 const vider = (p) => p.evaluate(() => { window.__dit = []; window.__joue = []; });
 const etoiles = async (p, id, e = "alessia") => (await progres(p, e)).lecons?.[id] ?? 0;
-const bravo = (p) => p.getByRole("button", { name: /Again/ }).first().waitFor({ timeout: 15000 });
+const bravo = (p) => p.getByRole("button", { name: /Ancora/ }).first().waitFor({ timeout: 15000 });
 
 // ---------- A. Voix enregistrées ----------
 ok(NOMBRE_DE_VOIX > 800, `${NOMBRE_DE_VOIX} enregistrements dans la table`);
@@ -64,16 +64,16 @@ await photo(p, "carte-saisons");
 
 // ---------- C. Leçon d'une île nouvelle (formes) : voix enregistrée, image dessinée, micro ----------
 await p.goto(`${BASE}/lecon/alessia/formes-1/`);
-await p.waitForSelector("text=circle");
+await p.waitForSelector("text=cerchio");
 await p.waitForTimeout(2500);
-ok((await dit(p)).includes("circle") && (await dit(p)).includes("rond"), "le mot est dit en français (synthèse) puis en anglais : " + (await dit(p)));
-ok((await p.evaluate(() => window.__joue.filter((s) => /\/voix\//.test(s)).length)) >= 1, "le mot anglais vient d'un ENREGISTREMENT");
+ok((await dit(p)).includes("cerchio") && (await dit(p)).includes("rond"), "le mot est dit en français (synthèse) puis en italien : " + (await dit(p)));
+ok((await p.evaluate(() => window.__joue.filter((s) => /\/voix\//.test(s)).length)) >= 1, "le mot italien vient d'un ENREGISTREMENT");
 ok((await p.locator("[data-micro]").count()) === 1, "bouton micro présent");
 await p.locator("[data-micro]").click(); await p.waitForTimeout(600); // pas de micro dans le robot : refus sans erreur
 ok(["refuse", "ecoute", "repos"].includes(await p.getAttribute("[data-micro]", "data-micro")), "micro : refus géré");
 await photo(p, "lecon-formes");
-for (let i = 0; i < 4; i++) await p.getByRole("button", { name: /Next|Let's play/ }).click();
-for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /Again/ }).count()); i++) {
+for (let i = 0; i < 4; i++) await p.getByRole("button", { name: /Avanti|Giochiamo/ }).click();
+for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /Ancora/ }).count()); i++) {
   const cible = await p.getAttribute("[data-cible]", "data-cible").catch(() => null);
   if (!cible) break;
   await p.locator(`[data-it="${cible}"]`).first().click(); await p.waitForTimeout(1700);
@@ -96,7 +96,7 @@ await photo(p, "carte-niveau4");
 
 // Niveau 2 : une phrase avec image composée
 await p.goto(`${BASE}/lecon/alessia/ou-1/`);
-await p.waitForSelector("text=The cat is on the chair.");
+await p.waitForSelector("text=Il gatto è sulla sedia.");
 ok((await p.locator('img[src*="ou-the-cat-is-on-the-chair"]').count()) === 1, "image composée de la phrase");
 await photo(p, "lecon-phrase");
 
@@ -104,7 +104,7 @@ await photo(p, "lecon-phrase");
 await p.goto(`${BASE}/activite/alessia/dialogue-bonjour/`);
 await p.waitForSelector("[data-dialogue]");
 await p.waitForTimeout(2600);
-ok((await dit(p)).includes("Hello!"), "première réplique dite");
+ok((await dit(p)).includes("Ciao!"), "première réplique dite");
 ok(await p.evaluate(() => window.__joue.some((s) => /\/voix\//.test(s))), "réplique enregistrée");
 await photo(p, "dialogue");
 for (let i = 0; i < 6; i++) await p.locator("[data-suite]").click();
@@ -157,7 +157,7 @@ ok((await jouerLecture("epeler-1", "epeler", true)) === 2, "épeler : 2 étoiles
 ok((await jouerLecture("lire-1", "lire")) === 3, "lire : 3 étoiles");
 ok((await jouerLecture("phrase-1", "phrase")) === 3, "construire une phrase : 3 étoiles");
 const stats = (await progres(p, "alessia")).mots ?? {};
-ok(stats.cat?.ok >= 1, "les mots épelés comptent dans les statistiques");
+ok(stats.due?.ok >= 1, "les mots épelés comptent dans les statistiques");
 
 // Tracer : un gribouillage partout est refusé ; suivre la lettre est accepté
 await p.goto(`${BASE}/activite/alessia/tracer-1/`);
@@ -203,7 +203,7 @@ await photo(p, "menu-jeux");
 const avant = (await progres(p, "alessia")).bonus ?? 0;
 await p.goto(`${BASE}/jeux/alessia/simon/`);
 await p.waitForSelector("[data-simon]"); await p.waitForTimeout(3000);
-ok((await dit(p)).includes("Simon says:"), "Simon dit son ordre : " + (await dit(p)).slice(-60));
+ok((await dit(p)).includes("Simone dice:"), "Simon dit son ordre : " + (await dit(p)).slice(-60));
 ok((await p.locator("[data-immobile]").count()) === 0, "niveau petit : pas de piège");
 await photo(p, "simon");
 for (let i = 0; i < 8; i++) { await p.locator("[data-fait]:not([disabled])").click(); await p.waitForTimeout(1250); }
@@ -218,7 +218,7 @@ for (let i = 0; i < 9; i++) {
   if (i < 8) await p.waitForFunction((c) => document.querySelector("[data-bingo]")?.getAttribute("data-cible") !== c, cible, { timeout: 6000 });
 }
 await bravo(p);
-ok((await dit(p)).includes("Bingo!"), "« Bingo! » est dit à la première ligne");
+ok((await dit(p)).includes("Tombola!"), "« Bingo! » est dit à la première ligne");
 await p.goto(`${BASE}/jeux/alessia/puzzle/`);
 await p.waitForSelector("[data-puzzle]");
 for (let d = 0; d < 3; d++) {
@@ -241,7 +241,7 @@ await p.waitForSelector('[data-coloriage="bonhomme"]');
 const toucherZone = (id) => p.evaluate((z) => document.querySelector(`[data-zone-id="${z}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true })), id);
 for (let i = 0; i < 8 && (await p.getAttribute("[data-coloriage]", "data-zone")); i++) {
   const z = await p.getAttribute("[data-coloriage]", "data-zone"), c = await p.getAttribute("[data-coloriage]", "data-couleur-voulue");
-  if (i === 0) { await p.waitForTimeout(3000); ok((await dit(p)).includes(`Colour the`), "la consigne de coloriage est dite : " + (await dit(p)).slice(-80)); await p.locator(`[data-couleur="${c === "black" ? "white" : "black"}"]`).click(); await toucherZone(z); ok((await p.getAttribute("[data-coloriage]", "data-etape")) === "0", "mauvaise couleur refusée"); }
+  if (i === 0) { await p.waitForTimeout(3000); ok((await dit(p)).includes(`Colora `), "la consigne de coloriage est dite : " + (await dit(p)).slice(-80)); await p.locator(`[data-couleur="${c === "black" ? "white" : "black"}"]`).click(); await toucherZone(z); ok((await p.getAttribute("[data-coloriage]", "data-etape")) === "0", "mauvaise couleur refusée"); }
   await p.locator(`[data-couleur="${c}"]`).click(); await toucherZone(z);
 }
 await p.waitForSelector("[data-finir]");
@@ -253,19 +253,15 @@ ok(((await progres(p, "alessia")).bonus ?? 0) >= avant + 8, "les quatre jeux don
 // ---------- F. Histoires d'aujourd'hui et karaoké ----------
 await p.goto(`${BASE}/histoires/alessia/`);
 await p.waitForSelector('a[href*="couleurs-de-lily"]');
-ok((await p.locator('a[href*="/histoires/alessia/"]').count()) === 15 + 5 + 23, "15 histoires, 5 histoires personnalisées, 23 chansons");
+ok((await p.locator('a[href*="/histoires/alessia/"]').count()) === 15 + 5, "15 histoires, 5 histoires personnalisées, pas encore de chansons italiennes (ADR-043)");
 ok((await p.locator('a[href*="chaton-tom"]').count()) === 0, "les contes de 1900 ont disparu");
 await vider(p);
 await p.goto(`${BASE}/histoires/alessia/couleurs-de-lily/`);
 await p.waitForTimeout(3000);
-ok((await dit(p)).includes("Lily has a red ball.") && (await dit(p)).includes("Lily a un ballon rouge."), "la page est dite en français puis en anglais : " + (await dit(p)));
+ok((await dit(p)).includes("Lily ha una palla rossa.") && (await dit(p)).includes("Lily a un ballon rouge."), "la page est dite en français puis en italien : " + (await dit(p)));
 ok(await p.evaluate(() => window.__joue.some((s) => /\/voix\//.test(s))), "l'histoire est lue par la voix enregistrée");
 await photo(p, "histoire");
-await p.goto(`${BASE}/histoires/alessia/`);
-await p.locator("section:has-text('Songs') a").first().click();
-await p.waitForSelector("[data-karaoke]");
-ok((await p.locator("[data-karaoke] span").count()) >= 2, "karaoké : la ligne est découpée en mots");
-await photo(p, "karaoke");
+ok((await p.locator("[data-karaoke]").count()) === 0, "pas de karaoké tant qu'il n'y a pas de chansons italiennes");
 
 // ---------- G. Sauvegarde et transfert vers un autre appareil ----------
 await p.goto(`${BASE}/parents/`);
@@ -313,8 +309,8 @@ await premier.goto(`${BASE}/`);
 await premier.waitForSelector('[data-tutoriel="0"]');
 await photo(premier, "tutoriel");
 for (let i = 0; i < 6; i++) await premier.locator("[data-tutoriel-suite]").click();
-await premier.waitForSelector("text=Who's playing?");
-await premier.reload(); await premier.waitForSelector("text=Who's playing?");
+await premier.waitForSelector("text=Chi gioca?");
+await premier.reload(); await premier.waitForSelector("text=Chi gioca?");
 ok((await premier.locator("[data-tutoriel]").count()) === 0, "le tutoriel n'est montré qu'une fois");
 await premier.context().close();
 
@@ -323,7 +319,7 @@ const es = await ouvrir({ "lmi.reglages": { tutorielVu: true, langue: "es", dire
 await es.goto(`${BASE}/lecon/alessia/politesse-1/`);
 await es.waitForSelector("text=¡Hola!");
 await es.waitForTimeout(2500);
-ok((await dit(es)).includes("Escucha bien y repite la palabra.") && (await dit(es)).includes("¡Hola!") && (await dit(es)).includes("Hello!"), "consigne et traduction en espagnol, mot en anglais : " + (await dit(es)));
+ok((await dit(es)).includes("Escucha bien y repite la palabra.") && (await dit(es)).includes("¡Hola!") && (await dit(es)).includes("Ciao!"), "consigne et traduction en espagnol, mot en italien : " + (await dit(es)));
 ok(!(await dit(es)).includes("Bonjour"), "plus de français dans la leçon");
 await photo(es, "espagnol");
 await es.goto(`${BASE}/carte/alessia/`);

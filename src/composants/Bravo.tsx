@@ -18,14 +18,14 @@ import { sonFin } from "@/metier/sons";
 import { morceauxConsigne, type ModeConsigne } from "@/metier/consignes";
 import { direSuite, type Langue } from "@/metier/voix";
 
-/** Titre anglais, phrase française (pour le parent et l'enfant), et ce que la voix dit, selon les étoiles. */
+/** Titre italien, phrase française (pour le parent et l'enfant), et ce que la voix dit, selon les étoiles. */
 const MESSAGES: Record<1 | 2 | 3, { titre: string; fr: string; voixFr: string; voixIt: string; es: string }> = {
-  3: { titre: "Amazing!", fr: "Bravo, continue comme ça, c'est super !", voixFr: "Bravo ! Continue comme ça, c'est super !", voixIt: "Amazing! Keep it up!", es: "¡Muy bien! ¡Sigue así, es genial!" },
-  2: { titre: "Well done!", fr: "C'est bien ! Continue, tu progresses de plus en plus !", voixFr: "C'est bien ! Continue, tu progresses de plus en plus !", voixIt: "Well done! Keep going!", es: "¡Está bien! ¡Sigue, cada vez lo haces mejor!" },
-  1: { titre: "Keep going!", fr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixFr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixIt: "Don't give up! You can do it!", es: "¡No te desanimes! Con cada intento aprendes. ¡Lo vas a conseguir!" },
+  3: { titre: "Fantastico!", fr: "Bravo, continue comme ça, c'est super !", voixFr: "Bravo ! Continue comme ça, c'est super !", voixIt: "Fantastico! Continua così!", es: "¡Muy bien! ¡Sigue así, es genial!" },
+  2: { titre: "Ben fatto!", fr: "C'est bien ! Continue, tu progresses de plus en plus !", voixFr: "C'est bien ! Continue, tu progresses de plus en plus !", voixIt: "Ben fatto! Continua così!", es: "¡Está bien! ¡Sigue, cada vez lo haces mejor!" },
+  1: { titre: "Non mollare!", fr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixFr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixIt: "Non mollare! Ce la puoi fare!", es: "¡No te desanimes! Con cada intento aprendes. ¡Lo vas a conseguir!" },
 };
 
-export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode = "fr", pause = false, retour = "Map", accessoires }: { pause?: boolean; /** texte du bouton bleu (« Map » par défaut, « Games » depuis un mini-jeu) */ retour?: string; /** accessoires portés par le compagnon (recompenses.ts) */ accessoires?: Accessoire[]; etoiles: number; compagnon: ChoixCompagnon; suite?: string; carte: string; rejouer: () => void; message?: string; mode?: ModeConsigne }) {
+export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode = "fr", pause = false, retour = "Mappa", accessoires }: { pause?: boolean; /** texte du bouton bleu (« Mappa » par défaut, « Giochi » depuis un mini-jeu) */ retour?: string; /** accessoires portés par le compagnon (recompenses.ts) */ accessoires?: Accessoire[]; etoiles: number; compagnon: ChoixCompagnon; suite?: string; carte: string; rejouer: () => void; message?: string; mode?: ModeConsigne }) {
   const niveau = (etoiles >= 3 ? 3 : etoiles === 2 ? 2 : 1) as 1 | 2 | 3;
   const m = MESSAGES[niveau];
   useEffect(() => {
@@ -59,12 +59,12 @@ export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode
       {message && <p className="text-[16px] text-[#3D5A78] text-center">{message}</p>}
       {suite && (
         <Link href={suite} className="titre w-full h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[28px] flex items-center justify-center">
-          Next!
+          Avanti!
         </Link>
       )}
       <div className="flex gap-3 w-full">
         <button type="button" onClick={rejouer} className="titre flex-1 h-[60px] rounded-full bg-[#F08A3C] shadow-[0_6px_0_#B85F1C] text-white text-[22px]">
-          Again!
+          Ancora!
         </button>
         <Link href={carte} className="titre flex-1 h-[60px] rounded-full bg-[#3B82F6] shadow-[0_6px_0_#2563C7] text-white text-[22px] flex items-center justify-center">
           {retour}

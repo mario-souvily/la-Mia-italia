@@ -2,7 +2,7 @@
 /**
  * ActiviteDialogue.tsx — Niveau 3 : un dialogue entre Lily (la chatte rose) et Max (le chien), puis « À toi ».
  *
- * 1. ÉCOUTE : les répliques une par une ; la bulle montre la phrase anglaise et sa traduction ; flèches pour avancer
+ * 1. ÉCOUTE : les répliques une par une ; la bulle montre la phrase italienne et sa traduction ; flèches pour avancer
  *    ou revenir, bouton pour réécouter, micro pour répéter et s'écouter (Enregistreur.tsx).
  * 2. À TOI : une question est posée ; l'enfant touche une réponse pour l'ÉCOUTER (il ne sait pas forcément lire),
  *    puis valide avec le bouton vert. Mauvaise réponse : elle se grise et la question est redite.
@@ -74,7 +74,7 @@ export function ActiviteDialogue({ dialogue, niveau, mode, onFin }: PropsActivit
           <BoutonSon taille={62} onClick={() => direSuite([parole(replique.qui, replique.it)])} etiquette="Réécouter" />
           <Enregistreur modele={replique.it} taille={62} />
           <button type="button" data-suite onClick={() => { if (dernier) { setPhase("atoi"); setI(0); } else setI(i + 1); }} className="titre flex-1 h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[22px] whitespace-nowrap active:translate-y-1">
-            {dernier ? "Your turn!" : "Next →"}
+            {dernier ? "Tocca a te!" : "Avanti →"}
           </button>
         </div>
       </div>
@@ -108,7 +108,7 @@ export function ActiviteDialogue({ dialogue, niveau, mode, onFin }: PropsActivit
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-question={i} data-bonne={bonne} data-libre={q.libre ? "1" : "0"}>
       <div className="flex gap-1.5 w-full">{pointsAvancement(questions.length, i).map((c, k) => <span key={k} className={`h-3 flex-1 rounded-full ${c}`} />)}</div>
-      <h1 className="titre text-[30px] leading-none text-encre">Your turn!</h1>
+      <h1 className="titre text-[30px] leading-none text-encre">Tocca a te!</h1>
       {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("atoi", mode)}</p>}
       <div className="w-full flex items-center gap-3">
         <Compagnon animal="dog" couleur={AMIS.max.couleur} taille={76} />

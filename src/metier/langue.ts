@@ -2,7 +2,7 @@
  * langue.ts — La langue de la FAMILLE (ADR-035) : français (par défaut) ou espagnol.
  *
  * Elle sert à trois choses : les consignes dites à l'enfant, la traduction de chaque mot (dite et écrite sous le mot
- * anglais) et les écrans du premier lancement. L'anglais à apprendre ne change jamais.
+ * italien) et les écrans du premier lancement. L'italien à apprendre ne change jamais.
  * RÉGLAGE : espace parent ou écran de bienvenue (stockage.ts, ReglagesCommuns.langue).
  * TEXTES DES ÉCRANS : table src/contenus/traductions-es.ts, lue par `traduire` (ci-dessous) et le hook useTr().
  * LIMITE CONNUE : les deux pages légales (confidentialité, crédits) restent en français (ADR-035).

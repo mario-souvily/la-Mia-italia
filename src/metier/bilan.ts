@@ -1,13 +1,13 @@
 /**
  * bilan.ts — Le bilan de la semaine pour le parent (ADR-027) : jours joués, leçons, mots acquis, mots qui
- * bloquent, et trois petites phrases anglaises à dire à la maison avec les mots que l'enfant connaît.
+ * bloquent, et trois petites phrases italiennes à dire à la maison avec les mots que l'enfant connaît.
  *
  * SOURCE : le journal des progrès (stockage.ts, `journal`, rempli à chaque partie depuis le 25/12/2026).
  * Avant cette date il n'y a pas de journal : le bilan le dit (« pas encore de partie cette semaine »).
  * Fonction pure : testée sans navigateur (tests/recompenses.test.ts).
  * PHRASES : un modèle par catégorie, écrit pour rester correct avec TOUS les mots de la catégorie
  * (pas d'article devant un mot qui n'en prend pas). Si tu ajoutes une catégorie, ajoute son modèle,
- * sinon le modèle général « Say it together » est utilisé.
+ * sinon le modèle général « Ditelo insieme » est utilisé.
  */
 import { TOUS_LES_MOTS, type Mot } from "@/contenus/vocabulaire";
 import type { Progres } from "@/donnees/stockage";
@@ -23,25 +23,30 @@ const fr = (m: Mot) => m.fr.replace(/\s*\(.*\)/, "");
 const note = (m: Mot) => `(${m.it} : ${fr(m)})`;
 const es = (m: Mot) => (m.es ?? m.fr).replace(/\s*\(.*\)/, "");
 const noteEs = (m: Mot) => `(${m.it}: ${es(m)})`;
-const lesAnimaux: Modele = (m) => ({ it: `Where is the ${m.it}?`, fr: `Où est… ? ${note(m)}`, es: `¿Dónde está…? ${noteEs(m)}` });
-const aManger: Modele = (m) => ({ it: `Mmm, ${m.it}! Do you want some?`, fr: `Miam ! Tu en veux ? ${note(m)}`, es: `¡Ñam! ¿Quieres? ${noteEs(m)}` });
+/** « gatto » → « Gatto » (début de phrase). */
+const maj = (t: string) => t[0].toUpperCase() + t.slice(1);
+// MODÈLES ITALIENS : écrits SANS article ni accord devant le mot (« il / la / lo / l' / i / le », « -o / -a ») : l'appli ne
+// connaît pas le genre des mots. N'écris jamais « il ${m.it} » : ce serait faux une fois sur deux.
+const ouEst: Modele = (m) => ({ it: `Dov'è? Guarda: ${m.it}!`, fr: `Où est… ? Regarde ! ${note(m)}`, es: `¿Dónde está…? ¡Mira! ${noteEs(m)}` });
+const aManger: Modele = (m) => ({ it: `Gnam, ${m.it}! Ne vuoi?`, fr: `Miam ! Tu en veux ? ${note(m)}`, es: `¡Ñam! ¿Quieres? ${noteEs(m)}` });
 const MODELES: Record<string, Modele> = {
-  couleurs: (m) => ({ it: `What colour is it? It's ${m.it}!`, fr: `C'est de quelle couleur ? C'est ${fr(m)} !`, es: `¿De qué color es? ¡Es ${es(m)}!` }),
-  chiffres: (m) => ({ it: `How many? ${m.it[0].toUpperCase()}${m.it.slice(1)}!`, fr: `Combien ? ${fr(m)} !`, es: `¿Cuántos? ¡${es(m)}!` }),
-  animaux: lesAnimaux, ferme: lesAnimaux, sauvages: lesAnimaux, mer: lesAnimaux, "petites-betes": lesAnimaux,
+  couleurs: (m) => ({ it: `Di che colore è? È ${m.it}!`, fr: `C'est de quelle couleur ? C'est ${fr(m)} !`, es: `¿De qué color es? ¡Es ${es(m)}!` }),
+  chiffres: (m) => ({ it: `Quanti sono? ${maj(m.it)}!`, fr: `Combien ? ${fr(m)} !`, es: `¿Cuántos? ¡${es(m)}!` }),
+  animaux: ouEst, ferme: ouEst, sauvages: ouEst, mer: ouEst, "petites-betes": ouEst,
   fruits: aManger, legumes: aManger, aliments: aManger, gouter: aManger,
-  vetements: (m) => ({ it: `Put on your ${m.it}.`, fr: `Mets… ${note(m)}`, es: `Ponte… ${noteEs(m)}` }),
-  corps: (m) => ({ it: `Touch your ${m.it}!`, fr: `Touche… ${note(m)}`, es: `Tócate… ${noteEs(m)}` }),
-  famille: (m) => ({ it: `Who is it? It's ${m.it}!`, fr: `Qui est-ce ? C'est… ${note(m)}`, es: `¿Quién es? Es… ${noteEs(m)}` }),
-  emotions: (m) => ({ it: `Are you ${m.it}?`, fr: `Est-ce que tu es… ? ${note(m)}`, es: `¿Estás…? ${noteEs(m)}` }),
-  verbes: (m) => ({ it: `Time to ${m.it.replace(/\bmy\b/g, "your")}!`, fr: `C'est l'heure de… ${note(m)}`, es: `Es la hora de… ${noteEs(m)}` }),
-  meteo: (m) => ({ it: `Look outside! Is it ${m.it}?`, fr: `Regarde dehors ! Est-ce qu'il fait… ? ${note(m)}`, es: `¡Mira fuera! ¿Hace…? ${noteEs(m)}` }),
-  maison: lesAnimaux, objets: lesAnimaux, repas: lesAnimaux, transports: lesAnimaux,
+  vetements: (m) => ({ it: `Che cosa ti metti? ${maj(m.it)}!`, fr: `Qu'est-ce que tu mets ? ${note(m)}`, es: `¿Qué te pones? ${noteEs(m)}` }),
+  corps: (m) => ({ it: `Fammi vedere: ${m.it}!`, fr: `Montre-moi… ${note(m)}`, es: `Enséñame… ${noteEs(m)}` }),
+  famille: (m) => ({ it: `Chi è? ${maj(m.it)}!`, fr: `Qui est-ce ? ${note(m)}`, es: `¿Quién es? ${noteEs(m)}` }),
+  emotions: (m) => ({ it: `Come ti senti? ${maj(m.it)}?`, fr: `Comment tu te sens ? ${note(m)}`, es: `¿Cómo te sientes? ${noteEs(m)}` }),
+  verbes: (m) => ({ it: `È ora di ${m.it}!`, fr: `C'est l'heure de… ${note(m)}`, es: `Es la hora de… ${noteEs(m)}` }),
+  meteo: (m) => ({ it: `Guarda fuori! Com'è il tempo? ${maj(m.it)}?`, fr: `Regarde dehors ! Quel temps fait-il ? ${note(m)}`, es: `¡Mira fuera! ¿Qué tiempo hace? ${noteEs(m)}` }),
+  maison: ouEst, objets: ouEst, repas: ouEst, transports: ouEst,
 };
-const SANS_OU: string[] = ["breakfast", "lunch", "dinner", "rainbow"]; // « Where is the breakfast? » sonne faux
-const general: Modele = (m) => ({ it: `Say it together: “${m.it}”`, fr: `Dites-le ensemble : « ${fr(m)} »`, es: `Decidlo juntos: «${es(m)}»` });
+// Repérés par leur clé d'image (ADR-042) : « Dov'è? Guarda: colazione! » sonne faux.
+const SANS_OU: string[] = ["breakfast", "lunch", "dinner", "rainbow"];
+const general: Modele = (m) => ({ it: `Ditelo insieme: «${m.it}»`, fr: `Dites-le ensemble : « ${fr(m)} »`, es: `Decidlo juntos: «${es(m)}»` });
 export function phrasePour(m: Mot): Phrase {
-  if (SANS_OU.includes(m.it)) return general(m);
+  if (SANS_OU.includes(m.img ?? m.it)) return general(m);
   return (MODELES[m.cat] ?? general)(m);
 }
 

@@ -25,7 +25,7 @@ const COTE = 320; // côté de la zone de tracé, en pixels CSS
 const PINCEAU = 30;
 const COUVERTURE = 0.62;
 const DEHORS = 0.45;
-const CHIFFRES: Record<string, string> = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine" };
+const CHIFFRES: Record<string, string> = { "0": "zero", "1": "uno", "2": "due", "3": "tre", "4": "quattro", "5": "cinque", "6": "sei", "7": "sette", "8": "otto", "9": "nove" };
 /** Ce que la voix dit pour un caractère : le nom de la lettre (majuscule) ou le chiffre en toutes lettres. */
 const nomDe = (c: string) => CHIFFRES[c] ?? c.toUpperCase();
 
@@ -159,7 +159,7 @@ export function ActiviteTracer({ lettres, mode, onFin }: PropsActivite & { lettr
     <div className="flex flex-col items-center gap-4 w-full" data-activite="tracer" data-lettre={lettre} data-pret={pret ? "1" : "0"}>
       <div className="flex gap-1.5 w-full">{pointsAvancement(lettres.length, index).map((c, k) => <span key={k} className={`h-3 flex-1 rounded-full ${c}`} />)}</div>
       <div className="flex items-center gap-4">
-        <h1 className="titre text-[30px] leading-none text-encre">Trace it!</h1>
+        <h1 className="titre text-[30px] leading-none text-encre">Tracciala!</h1>
         <BoutonSon taille={60} onClick={() => dire(nomDe(lettre))} etiquette="Écouter le nom de la lettre" />
       </div>
       {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("tracer", mode)}</p>}
@@ -178,8 +178,8 @@ export function ActiviteTracer({ lettres, mode, onFin }: PropsActivite & { lettr
         />
       </div>
       <div className="flex items-center gap-3 w-full">
-        <button type="button" data-effacer onClick={effacer} className="titre flex-1 h-[64px] rounded-full bg-white shadow-[0_6px_0_#CFE3F5] text-encre text-[22px] active:translate-y-1">↺ Again</button>
-        <button type="button" data-passer onClick={() => { erreurs.current += 1; if (index + 1 < lettres.length) setIndex(index + 1); else onFin({ resultats: [], erreurs: erreurs.current }); }} className="titre h-[64px] px-6 rounded-full bg-white/70 text-[#3D5A78] text-[18px] active:translate-y-1">Skip →</button>
+        <button type="button" data-effacer onClick={effacer} className="titre flex-1 h-[64px] rounded-full bg-white shadow-[0_6px_0_#CFE3F5] text-encre text-[22px] active:translate-y-1">↺ Ancora</button>
+        <button type="button" data-passer onClick={() => { erreurs.current += 1; if (index + 1 < lettres.length) setIndex(index + 1); else onFin({ resultats: [], erreurs: erreurs.current }); }} className="titre h-[64px] px-6 rounded-full bg-white/70 text-[#3D5A78] text-[18px] active:translate-y-1">Salta →</button>
       </div>
     </div>
   );

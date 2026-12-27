@@ -42,7 +42,7 @@ export function JeuVraiFaux({ questions, mode = "fr", onFin }: { questions: Ques
     }
     resultats.current.push({ mot: q.dit.it, ok: juste });
     setReponse(juste ? "juste" : "faux");
-    plusTard(() => direSuite(juste ? [[q.vrai ? "Yes!" : "No!", "it"], [q.image.it, "it"]] : [[q.image.it, "it"]]), 300);
+    plusTard(() => direSuite(juste ? [[q.vrai ? "Sì!" : "No!", "it"], [q.image.it, "it"]] : [[q.image.it, "it"]]), 300);
     plusTard(() => {
       setReponse(null);
       if (index + 1 < questions.length) setIndex(index + 1);
@@ -58,7 +58,7 @@ export function JeuVraiFaux({ questions, mode = "fr", onFin }: { questions: Ques
         ))}
       </div>
       <div className="flex items-center gap-4">
-        <h1 className="titre text-[32px] leading-none text-encre">Yes or no?</h1>
+        <h1 className="titre text-[32px] leading-none text-encre">Sì o no?</h1>
         <BoutonSon taille={64} onClick={() => direSuite([[q.dit.it, "it"]])} etiquette="Réécouter le mot" />
       </div>
       {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">Est-ce le bon mot ? Pouce vert : oui. Pouce rouge : non.</p>}

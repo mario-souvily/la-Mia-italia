@@ -29,7 +29,7 @@ export function Bienvenue() {
     <main className="min-h-screen bg-ciel flex flex-col items-center px-6 pt-14 pb-8 gap-6 max-w-[520px] mx-auto w-full" data-ecran="bienvenue">
       <div className="flex flex-col items-center gap-2 mt-4 text-center">
         <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">La mia Italia</p>
-        <h1 className="titre text-[44px] leading-none text-encre">Welcome!</h1>
+        <h1 className="titre text-[44px] leading-none text-encre">Benvenuti!</h1>
         <p className="text-[17px] font-bold text-[#3D5A78]">{t("Bienvenue ! Un parent prépare l’appli en dix secondes.", "¡Bienvenidos! Un adulto prepara la app en diez segundos.", langue)}</p>
         {/* Langue de la famille (ADR-035) : consignes et traductions en français ou en espagnol. */}
         <div className="flex gap-2 mt-1" role="group" aria-label="Langue · Idioma">
@@ -56,7 +56,7 @@ export function Bienvenue() {
           </div>
         </fieldset>
         <button type="submit" disabled={prenom.trim() === ""} className="titre h-[68px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[28px] disabled:opacity-40 active:translate-y-1">
-          Let&apos;s go!
+          Andiamo!
         </button>
       </form>
       <p className="text-[14px] text-[#3D5A78] text-center">

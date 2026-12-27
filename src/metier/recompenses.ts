@@ -7,7 +7,7 @@
  * - le compagnon GRANDIT avec le TOTAL gagné (jamais avec ce qui reste) : dépenser ne le fait pas rapetisser ;
  * - les étoiles servent aussi de monnaie : accessoires à porter et meubles pour la maison. Ce qui reste à
  *   dépenser = total gagné − prix des cadeaux déjà pris (`solde`).
- * - chaque cadeau porte un mot anglais, dit quand on le touche : la boutique est aussi du vocabulaire.
+ * - chaque cadeau porte un mot italien, dit quand on le touche : la boutique est aussi du vocabulaire.
  * Fonctions pures (sans stockage) sauf `acheterCadeau` et `basculerAccessoire`, qui enregistrent.
  * POUR AJOUTER UN CADEAU : ajoute une ligne à ACCESSOIRES ou MEUBLES. Ne change JAMAIS un `id` existant
  * (les achats enregistrés le référencent) et ne baisse pas un prix sous zéro.
@@ -26,14 +26,14 @@ export interface Accessoire {
   endroit: Endroit;
 }
 export const ACCESSOIRES: Accessoire[] = [
-  { id: "a-bow", emoji: "🎀", it: "a bow", fr: "un nœud", prix: 4, endroit: "tete" },
-  { id: "a-balloon", emoji: "🎈", it: "a balloon", fr: "un ballon de baudruche", prix: 5, endroit: "main" },
-  { id: "a-scarf", emoji: "🧣", it: "a scarf", fr: "une écharpe", prix: 6, endroit: "cou" },
-  { id: "a-cap", emoji: "🧢", it: "a cap", fr: "une casquette", prix: 8, endroit: "tete" },
-  { id: "a-flower", emoji: "🌸", it: "a flower", fr: "une fleur", prix: 8, endroit: "main" },
-  { id: "a-hat", emoji: "🎩", it: "a hat", fr: "un chapeau", prix: 10, endroit: "tete" },
-  { id: "a-wand", emoji: "🪄", it: "a magic wand", fr: "une baguette magique", prix: 14, endroit: "main" },
-  { id: "a-crown", emoji: "👑", it: "a crown", fr: "une couronne", prix: 20, endroit: "tete" },
+  { id: "a-bow", emoji: "🎀", it: "un fiocco", fr: "un nœud", prix: 4, endroit: "tete" },
+  { id: "a-balloon", emoji: "🎈", it: "un palloncino", fr: "un ballon de baudruche", prix: 5, endroit: "main" },
+  { id: "a-scarf", emoji: "🧣", it: "una sciarpa", fr: "une écharpe", prix: 6, endroit: "cou" },
+  { id: "a-cap", emoji: "🧢", it: "un berretto", fr: "une casquette", prix: 8, endroit: "tete" },
+  { id: "a-flower", emoji: "🌸", it: "un fiore", fr: "une fleur", prix: 8, endroit: "main" },
+  { id: "a-hat", emoji: "🎩", it: "un cappello", fr: "un chapeau", prix: 10, endroit: "tete" },
+  { id: "a-wand", emoji: "🪄", it: "una bacchetta magica", fr: "une baguette magique", prix: 14, endroit: "main" },
+  { id: "a-crown", emoji: "👑", it: "una corona", fr: "une couronne", prix: 20, endroit: "tete" },
 ];
 
 /** Meuble de la maison : `x`, `y` = centre en % de la pièce ; `taille` = hauteur en % de la largeur de la pièce. */
@@ -50,25 +50,25 @@ export interface Meuble {
   medailles?: number;
 }
 export const MEUBLES: Meuble[] = [
-  { id: "m-ball", emoji: "⚽", it: "a ball", fr: "un ballon", prix: 3, x: 70, y: 90, taille: 9 },
-  { id: "m-window", emoji: "🪟", it: "a window", fr: "une fenêtre", prix: 4, x: 22, y: 24, taille: 20 },
-  { id: "m-book", emoji: "📚", it: "books", fr: "des livres", prix: 5, x: 88, y: 78, taille: 11 },
-  { id: "m-lamp", emoji: "💡", it: "a lamp", fr: "une lampe", prix: 6, x: 50, y: 9, taille: 12 },
-  { id: "m-plant", emoji: "🪴", it: "a plant", fr: "une plante", prix: 6, x: 9, y: 70, taille: 15 },
-  { id: "m-teddy", emoji: "🧸", it: "a teddy bear", fr: "un nounours", prix: 8, x: 30, y: 88, taille: 13 },
-  { id: "m-clock", emoji: "🕰️", it: "a clock", fr: "une horloge", prix: 8, x: 50, y: 30, taille: 12 },
-  { id: "m-chair", emoji: "🪑", it: "a chair", fr: "une chaise", prix: 10, x: 12, y: 86, taille: 16 },
-  { id: "m-picture", emoji: "🖼️", it: "a picture", fr: "un tableau", prix: 10, x: 78, y: 22, taille: 16 },
-  { id: "m-tv", emoji: "📺", it: "a television", fr: "une télévision", prix: 12, x: 88, y: 60, taille: 15 },
-  { id: "m-sofa", emoji: "🛋️", it: "a sofa", fr: "un canapé", prix: 15, x: 30, y: 66, taille: 24 },
-  { id: "m-bed", emoji: "🛏️", it: "a bed", fr: "un lit", prix: 20, x: 68, y: 66, taille: 26 },
+  { id: "m-ball", emoji: "⚽", it: "una palla", fr: "un ballon", prix: 3, x: 70, y: 90, taille: 9 },
+  { id: "m-window", emoji: "🪟", it: "una finestra", fr: "une fenêtre", prix: 4, x: 22, y: 24, taille: 20 },
+  { id: "m-book", emoji: "📚", it: "dei libri", fr: "des livres", prix: 5, x: 88, y: 78, taille: 11 },
+  { id: "m-lamp", emoji: "💡", it: "una lampada", fr: "une lampe", prix: 6, x: 50, y: 9, taille: 12 },
+  { id: "m-plant", emoji: "🪴", it: "una pianta", fr: "une plante", prix: 6, x: 9, y: 70, taille: 15 },
+  { id: "m-teddy", emoji: "🧸", it: "un orsacchiotto", fr: "un nounours", prix: 8, x: 30, y: 88, taille: 13 },
+  { id: "m-clock", emoji: "🕰️", it: "un orologio", fr: "une horloge", prix: 8, x: 50, y: 30, taille: 12 },
+  { id: "m-chair", emoji: "🪑", it: "una sedia", fr: "une chaise", prix: 10, x: 12, y: 86, taille: 16 },
+  { id: "m-picture", emoji: "🖼️", it: "un quadro", fr: "un tableau", prix: 10, x: 78, y: 22, taille: 16 },
+  { id: "m-tv", emoji: "📺", it: "una televisione", fr: "une télévision", prix: 12, x: 88, y: 60, taille: 15 },
+  { id: "m-sofa", emoji: "🛋️", it: "un divano", fr: "un canapé", prix: 15, x: 30, y: 66, taille: 24 },
+  { id: "m-bed", emoji: "🛏️", it: "un letto", fr: "un lit", prix: 20, x: 68, y: 66, taille: 26 },
 ];
 
 /** Cadeaux rares : gratuits, débloqués par les médailles des défis de la semaine (defis.ts). */
 export const RARES: Meuble[] = [
-  { id: "r-rainbow", emoji: "🌈", it: "a rainbow", fr: "un arc-en-ciel", prix: 0, x: 34, y: 11, taille: 15, medailles: 1 },
-  { id: "r-kite", emoji: "🪁", it: "a kite", fr: "un cerf-volant", prix: 0, x: 91, y: 40, taille: 12, medailles: 2 },
-  { id: "r-rocket", emoji: "🚀", it: "a rocket", fr: "une fusée", prix: 0, x: 93, y: 93, taille: 11, medailles: 3 },
+  { id: "r-rainbow", emoji: "🌈", it: "un arcobaleno", fr: "un arc-en-ciel", prix: 0, x: 34, y: 11, taille: 15, medailles: 1 },
+  { id: "r-kite", emoji: "🪁", it: "un aquilone", fr: "un cerf-volant", prix: 0, x: 91, y: 40, taille: 12, medailles: 2 },
+  { id: "r-rocket", emoji: "🚀", it: "un razzo", fr: "une fusée", prix: 0, x: 93, y: 93, taille: 11, medailles: 3 },
 ];
 export const TOUS_LES_MEUBLES: Meuble[] = [...MEUBLES, ...RARES];
 
@@ -91,14 +91,14 @@ export function solde(p: Progres): number {
   return Math.max(0, totalEtoiles(p) - depense);
 }
 
-/** Les âges du compagnon : seuil en étoiles gagnées, nom anglais (dit), nom français, taille relative. */
+/** Les âges du compagnon : seuil en étoiles gagnées, nom italien (dit), nom français, taille relative. */
 export const AGES = [
-  { seuil: 0, it: "Baby", fr: "Bébé", echelle: 0.62 },
-  { seuil: 6, it: "Little", fr: "Petit", echelle: 0.72 },
-  { seuil: 15, it: "Big", fr: "Grand", echelle: 0.82 },
-  { seuil: 30, it: "Strong", fr: "Costaud", echelle: 0.9 },
+  { seuil: 0, it: "Cucciolo", fr: "Bébé", echelle: 0.62 },
+  { seuil: 6, it: "Piccolo", fr: "Petit", echelle: 0.72 },
+  { seuil: 15, it: "Grande", fr: "Grand", echelle: 0.82 },
+  { seuil: 30, it: "Forte", fr: "Costaud", echelle: 0.9 },
   { seuil: 55, it: "Super", fr: "Super", echelle: 0.96 },
-  { seuil: 90, it: "Champion", fr: "Champion", echelle: 1 },
+  { seuil: 90, it: "Campione", fr: "Champion", echelle: 1 },
 ] as const;
 /** Âge atteint, rang (0 = bébé), étoiles manquantes pour le suivant (null au dernier), avancement 0..1. */
 export function ageDe(total: number) {

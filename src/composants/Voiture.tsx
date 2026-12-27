@@ -3,7 +3,7 @@
  * Voiture.tsx — « Car mode » : écouter sans regarder l'écran (ADR-030, idée 7).
  *
  * Une fois lancé, le mode enchaîne tout seul, en boucle :
- *   MOTS_PAR_SERIE mots (le mot en français, puis deux fois en anglais, avec un silence pour répéter),
+ *   MOTS_PAR_SERIE mots (le mot en français, puis deux fois en italien, avec un silence pour répéter),
  *   puis une chanson enregistrée entière, puis de nouveaux mots…
  * Les mots sont ceux que l'enfant a APPRIS (ou ceux des deux premières îles s'il débute). Un seul gros bouton
  * (lecture / pause) et un bouton « suivant » : utilisable sans regarder. L'écran est gardé allumé quand
@@ -99,7 +99,7 @@ export function Voiture({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#123A63] text-white flex flex-col items-center px-5 pt-5 pb-8 gap-6 max-w-[520px] mx-auto w-full" data-ecran="voiture" data-etape={etape}>
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/histoires/${enfant}/`} />
-        <h1 className="titre text-[28px]">🚗 Car mode</h1>
+        <h1 className="titre text-[28px]">🚗 In macchina</h1>
         <span className="w-[52px]" />
       </div>
       <div className="flex-1 flex flex-col items-center justify-center gap-3 text-center min-h-[180px]">
@@ -116,7 +116,7 @@ export function Voiture({ enfant }: { enfant: string }) {
         {enLecture ? "⏸" : "▶"}
       </button>
       <button type="button" onClick={() => setEtape(etape + 1)} disabled={!enLecture} className="titre h-[64px] px-10 rounded-full bg-white/15 text-[22px] disabled:opacity-40">
-        Next ⏭
+        Avanti ⏭
       </button>
       <p className="text-[13px] opacity-70 text-center">{tr("Si l'écran s'éteint, le téléphone peut couper le son : laisse-le allumé, ou branché sur son support.")}</p>
     </main>

@@ -3,7 +3,7 @@ La mia Italia - version PC
 1. Dezippe ce dossier ou tu veux (par exemple Documents\la-mia-italia-pc).
 2. Double-clique sur Lancer-La-mia-Italia.cmd.
    La premiere fois, il telecharge un petit serveur (quelques secondes, Internet necessaire).
-3. Le navigateur s'ouvre sur http://localhost:3334/ (Chrome ou Edge conseille pour la voix anglaise).
+3. Le navigateur s'ouvre sur http://localhost:3334/ (Chrome ou Edge conseille pour la voix italienne).
 
 Les progres sont enregistres dans ce navigateur, sur ce PC. Ils ne sont pas partages avec le telephone
 (ce sera le cas quand la base de donnees sera branchee).

@@ -34,7 +34,7 @@ export function Revision({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#FFF6D6] flex flex-col items-center px-5 pt-5 pb-8 gap-5 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/jeux/${enfant}/`} />
-        <span className="titre text-[22px] text-[#8A6A00]">🔁 Play again</span>
+        <span className="titre text-[22px] text-[#8A6A00]">🔁 Giochiamo ancora</span>
         <span className="w-[52px]" />
       </div>
       {questions && questions.length === 0 && (
@@ -54,7 +54,7 @@ export function Revision({ enfant }: { enfant: string }) {
           }}
         />
       )}
-      {fin !== null && compagnon && <Bravo etoiles={fin} mode={mode} compagnon={compagnon} accessoires={accessoiresPortes(lireProgres(enfant))} carte={`/jeux/${enfant}/`} retour="Games" rejouer={() => setPartie(partie + 1)} />}
+      {fin !== null && compagnon && <Bravo etoiles={fin} mode={mode} compagnon={compagnon} accessoires={accessoiresPortes(lireProgres(enfant))} carte={`/jeux/${enfant}/`} retour="Giochi" rejouer={() => setPartie(partie + 1)} />}
     </main>
   );
 }

@@ -46,7 +46,7 @@ export default function Accueil() {
     <main className="min-h-screen bg-ciel flex flex-col items-center px-6 pt-14 pb-8 gap-7">
       <div className="flex flex-col items-center gap-1 mt-6">
         <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">La mia Italia</p>
-        <h1 className="titre text-[46px] leading-none text-encre text-center">Who&apos;s playing?</h1>
+        <h1 className="titre text-[46px] leading-none text-encre text-center">Chi gioca?</h1>
         <p className="text-[17px] font-bold text-[#3D5A78] mt-1">{t("Qui joue ? Touche ton image.", "¿Quién juega? Toca tu dibujo.", langue)}</p>
       </div>
       <BoutonSon taille={76} onClick={() => direSuite(morceauxConsigne("quiJoue", "bilingue"))} etiquette="Écouter la question" />
@@ -65,7 +65,7 @@ export default function Accueil() {
       </div>
       {(famille ?? []).length >= 2 && (
         <Link href="/duo/" className="titre h-[64px] px-8 rounded-full bg-[#F08A3C] shadow-[0_6px_0_#B85F1C] text-white text-[24px] flex items-center gap-2 active:translate-y-1">
-          👭 Play together!
+          👭 Giochiamo insieme!
         </Link>
       )}
       <Link href="/parents/" className="mt-auto text-[15px] font-bold text-[#3D5A78] flex items-center gap-2 opacity-80">

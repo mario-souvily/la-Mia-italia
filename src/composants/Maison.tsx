@@ -4,7 +4,7 @@
  * - EN HAUT : la pièce, avec les meubles déjà offerts et le compagnon habillé. Le compagnon GRANDIT avec le total
  *   d'étoiles gagnées (recompenses.ts, AGES) ; une barre montre ce qui manque pour l'âge suivant.
  * - EN BAS : la boutique. Deux rayons : « Clothes » (accessoires à porter) et « Home » (meubles).
- *   Toucher un cadeau qu'on peut payer l'achète (son joyeux, le mot anglais est dit) ; pas assez d'étoiles :
+ *   Toucher un cadeau qu'on peut payer l'achète (son joyeux, le mot italien est dit) ; pas assez d'étoiles :
  *   la carte tremble et la voix dit combien il en manque ; déjà acheté : un accessoire se met / s'enlève,
  *   un meuble dit son mot.
  * Les étoiles dépensées ne font PAS rapetisser le compagnon. Il n'y a pas de remboursement (voulu : simple).
@@ -74,7 +74,7 @@ export function Maison({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#FFF6D6] flex flex-col items-center px-4 pt-5 pb-8 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[30px] text-encre">My house</h1>
+        <h1 className="titre text-[30px] text-encre">La mia casa</h1>
         <span className="titre h-[52px] px-4 rounded-full bg-white shadow-[0_4px_0_#F1DFA0] text-[22px] text-encre flex items-center gap-1" aria-label={`${reste} étoiles à dépenser`} data-solde={reste}>
           ⭐ {reste}
         </span>
@@ -124,7 +124,7 @@ export function Maison({ enfant }: { enfant: string }) {
       </div>
 
       <div className="flex gap-3 w-full">
-        {([["habits", "🎀 Clothes"], ["meubles", "🛋️ Home"]] as const).map(([cle, nom]) => (
+        {([["habits", "🎀 Clothes"], ["meubles", "🛋️ Casa"]] as const).map(([cle, nom]) => (
           <button key={cle} type="button" onClick={() => setRayon(cle)} aria-pressed={rayon === cle} className={`titre flex-1 h-[56px] rounded-full text-[20px] ${rayon === cle ? "bg-encre text-white" : "bg-white text-encre shadow-[0_4px_0_#F1DFA0]"}`}>
             {nom}
           </button>

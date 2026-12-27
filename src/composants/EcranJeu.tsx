@@ -55,7 +55,7 @@ export function EcranJeu({ enfant, jeu }: { enfant: string; jeu: CleJeu }) {
   const tr = useTr(); // textes dans la langue de la famille (useTr.ts)
   const profil = useProfil(enfant);
   const [partie, setPartie] = useState<Partie | null | "ferme">(null);
-  const [numero, setNumero] = useState(0); // change à chaque « Again! »
+  const [numero, setNumero] = useState(0); // change à chaque « Ancora! »
   const [fin, setFin] = useState<number | null>(null);
   const [compagnon, setCompagnon] = useState<ChoixCompagnon | null>(null);
   const [accessoires, setAccessoires] = useState<Accessoire[]>([]);
@@ -116,7 +116,7 @@ export function EcranJeu({ enfant, jeu }: { enfant: string; jeu: CleJeu }) {
           compagnon={compagnon}
           accessoires={accessoires}
           carte={menu}
-          retour="Games"
+          retour="Giochi"
           message={tr("+ {0} ⭐ pour la maison de ton ami !", fin)}
           rejouer={() => setNumero(numero + 1)}
         />
@@ -144,7 +144,7 @@ export function MenuJeux({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#EAF6FF] flex flex-col items-center px-5 pt-5 pb-8 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[30px] text-encre">Games</h1>
+        <h1 className="titre text-[30px] text-encre">Giochi</h1>
         <Link href={`/maison/${enfant}/`} aria-label="Mes étoiles : aller à la maison" className="titre h-[52px] px-4 rounded-full bg-white shadow-[0_4px_0_#CFE3F5] text-[20px] text-encre flex items-center gap-1">
           ⭐ {etat.etoiles}
         </Link>
@@ -168,13 +168,13 @@ export function MenuJeux({ enfant }: { enfant: string }) {
         ))}
         <Link href={`/revision/${enfant}/`} tabIndex={etat.ouvert ? 0 : -1} className={tuile} style={{ background: "#F08A3C", boxShadow: "0 7px 0 #B85F1C" }}>
           <span className="text-[40px] leading-none">👂</span>
-          <span className="text-[21px] leading-tight">Listen and find</span>
+          <span className="text-[21px] leading-tight">Ascolta e trova</span>
           {etat.mode !== "it" && <span className="text-[13px] font-bold opacity-90 leading-tight" style={{ fontFamily: "var(--font-texte)" }}>{tr("Écoute et trouve")}</span>}
         </Link>
       </div>
       {etat.mesMots > 0 && (
         <Link href={`/mesmots/${enfant}/`} className="titre self-stretch h-[72px] rounded-full bg-[#E07A5F] shadow-[0_6px_0_#A9503A] text-white text-[22px] flex items-center justify-center gap-2">
-          📸 My family words <span className="text-[15px] font-bold opacity-90">({etat.mesMots})</span>
+          📸 Le parole della mia famiglia <span className="text-[15px] font-bold opacity-90">({etat.mesMots})</span>
         </Link>
       )}
     </main>

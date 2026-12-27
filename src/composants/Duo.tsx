@@ -74,7 +74,7 @@ export function Duo() {
       ajouterBonus(j.profil.cle, bonusDuo(j.points));
     }
     sonFin();
-    const t = setTimeout(() => direSuite([[tr("Bravo {0} et {1} ! Vous formez une super équipe !", joueurs[0].profil.prenom, joueurs[1].profil.prenom), tr.langue], ["Great team!", "it"]]), 700);
+    const t = setTimeout(() => direSuite([[tr("Bravo {0} et {1} ! Vous formez une super équipe !", joueurs[0].profil.prenom, joueurs[1].profil.prenom), tr.langue], ["Che squadra!", "it"]]), 700);
     return () => clearTimeout(t);
   }, [termine, joueurs]);
   if (!famille || choisis === null) return <main className="min-h-screen bg-ciel" />;
@@ -82,7 +82,7 @@ export function Duo() {
   const entete = (
     <div className="self-stretch flex items-center justify-between">
       <BoutonRetour vers="/" />
-      <h1 className="titre text-[28px] text-encre">Play together!</h1>
+      <h1 className="titre text-[28px] text-encre">Giochiamo insieme!</h1>
       <span className="w-[52px]" />
     </div>
   );
@@ -124,7 +124,7 @@ export function Duo() {
               }}
               className="titre w-full h-[76px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[30px] disabled:opacity-40 active:translate-y-1"
             >
-              Let&apos;s play!
+              Giochiamo!
             </button>
           </>
         )}
@@ -138,7 +138,7 @@ export function Duo() {
       <main className={cadre}>
         {entete}
         <Celebration niveau={3} />
-        <h2 className="titre text-[44px] leading-none text-encre text-center">Great team!</h2>
+        <h2 className="titre text-[44px] leading-none text-encre text-center">Che squadra!</h2>
         <p className="text-[18px] font-bold text-[#3D5A78] text-center -mt-2">{tr("Bravo à vous deux, vous formez une super équipe !")}</p>
         <div className="flex gap-4 w-full justify-center">
           {joueurs.map((j) => (
@@ -155,10 +155,10 @@ export function Duo() {
           ))}
         </div>
         <button type="button" onClick={() => setJoueurs(null)} className="titre w-full h-[68px] rounded-full bg-[#F08A3C] shadow-[0_6px_0_#B85F1C] text-white text-[26px]">
-          Again!
+          Ancora!
         </button>
         <Link href="/" className="titre w-full h-[60px] rounded-full bg-[#3B82F6] shadow-[0_6px_0_#2563C7] text-white text-[22px] flex items-center justify-center">
-          Home
+          Casa
         </Link>
       </main>
     );

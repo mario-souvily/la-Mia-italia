@@ -25,7 +25,7 @@ import { textesAEnregistrer } from "../scripts/voix/textes";
 let n = 0;
 const ok = (c: unknown, m = "") => { assert.ok(c, m); n++; };
 const public_ = (f: string) => new URL("../public/" + f, import.meta.url);
-const existe = (it: string, cat: string) => ILES.some((i) => i.cle === cat && i.lecons.some((l) => l.mots.some((m) => m.it === it)));
+const existe = (it: string, cat: string) => ILES.some((i) => i.cle === cat && i.lecons.some((l) => l.mots.some((m) => m.img === it)));
 
 // --- Contenus : chaque mot a sa traduction espagnole et une vraie image ---
 ok(ILES.filter((i) => i.niveau === 1 && !i.bonus).length === 31 && ILES.filter((i) => i.niveau === 2).length === 8 && ILES.filter((i) => i.bonus).length === 4, "31 îles au niveau 1, 8 au niveau 2, 4 de saison");
@@ -93,8 +93,8 @@ for (const a of ACTIVITES) {
   }
 }
 
-// --- Histoires : les contes de 1900 sont partis, 15 histoires d'aujourd'hui + 5 personnalisées + 23 chansons ---
-ok(HISTOIRES_SIMPLES.length === 15 && HISTOIRES.filter((h) => h.sorte === "histoire").length === 20 && HISTOIRES.filter((h) => h.sorte === "comptine").length === 23);
+// --- Histoires : les contes de 1900 sont partis, 15 histoires d'aujourd'hui + 5 personnalisées , pas encore de chansons italiennes (ADR-043) ---
+ok(HISTOIRES_SIMPLES.length === 15 && HISTOIRES.filter((h) => h.sorte === "histoire").length === 20 && HISTOIRES.filter((h) => h.sorte === "comptine").length === 0);
 ok(!HISTOIRES.some((h) => h.sorte === "histoire" && h.audio), "plus aucun conte enregistré de 1900");
 for (const h of HISTOIRES_SIMPLES) {
   ok(h.pages.length === 6 && !!h.pages[5].dire && h.titreEs, h.id);
@@ -107,7 +107,7 @@ for (const h of HISTOIRES_SIMPLES) {
 // --- Jeux ---
 ok(ORDRES.length >= 12 && ORDRES.every((o) => o.it && o.fr && o.es && o.emoji));
 ok(partieSimon(ORDRES, "petit").every((m) => m.simon) && partieSimon(ORDRES, "grand")[0].simon && partieSimon(ORDRES, "grand").length === 8, "Simon : pas de piège pour les petits, jamais au premier ordre");
-for (const c of COLORIAGES) for (const z of c.zones) { ok(z.couleur in COULEURS_MOTS && z.formes.length > 0, `${c.id}/${z.id}`); ok(/^Colour the [a-z ]+ [a-z]+\.$/.test(consigneZone(z))); }
+for (const c of COLORIAGES) for (const z of c.zones) { ok(z.couleur in COULEURS_MOTS && z.formes.length > 0, `${c.id}/${z.id}`); ok(/^Colora (il |la |lo |l'|i |le |gli )[a-zàèéìòù' ]+ di [a-z]+\.$/.test(consigneZone(z)), consigneZone(z)); }
 ok(COLORIAGES.every((c) => new Set(c.zones.map((z) => z.id)).size === c.zones.length && new Set(c.zones.map((z) => z.it)).size === c.zones.length), "zones distinctes dans chaque coloriage");
 const quelques = LECONS.slice(0, 3).flatMap((l) => l.mots);
 ok(partieBingo(quelques).length === 9 && new Set(partieBingo(quelques).map(signature)).size === 9, "bingo : 9 dessins différents");
@@ -134,7 +134,7 @@ const adapte = adapterAuxPlaces(inst, ["enfant1", "enfant2", "enfant3", "enfant4
 ok(Object.keys(adapte.enfants).join() === "enfant1,enfant2" && (adapte.famille as { liste: { cle: string; prenom: string }[] }).liste.map((p) => `${p.cle}=${p.prenom}`).join() === "enfant1=A,enfant2=E", "places adaptées");
 ok(adapterAuxPlaces(inst, ["alessia", "eleanor", "enfant3", "enfant4"]) === inst, "même édition : rien ne change");
 
-// --- Voix : chaque texte anglais dit par l'appli a son enregistrement ---
+// --- Voix : chaque texte italien dit par l'appli a son enregistrement ---
 const textes = textesAEnregistrer();
 ok(textes.length > 800, `${textes.length} textes`);
 const manquants = textes.filter((t) => !fichierVoix(t.texte, "it", t.voix === "m" ? "m" : undefined) || !existsSync(public_(`voix/${fichierVoix(t.texte, "it", t.voix === "m" ? "m" : undefined)}.mp3`)));

@@ -1,5 +1,5 @@
 /**
- * voix.ts — Dire un mot à voix haute, en anglais ou en français.
+ * voix.ts — Dire un mot à voix haute, en italien ou en français.
  *
  * DEUX CHEMINS :
  * - dans l'APK (Android) : le plugin @capacitor-community/text-to-speech utilise la voix du téléphone
@@ -7,18 +7,18 @@
  *   speechSynthesis : sans ce plugin, le téléphone resterait muet.
  * - sur PC (navigateur) : speechSynthesis du navigateur.
  * Si aucune voix n'est disponible, rien n'est dit, sans erreur : l'écran reste utilisable.
- * `dire()` renvoie une promesse résolue quand la phrase est finie : on peut enchaîner français puis anglais.
+ * `dire()` renvoie une promesse résolue quand la phrase est finie : on peut enchaîner français puis italien.
  * Un nouvel appel coupe la phrase en cours (l'enfant tape vite).
  * FLUIDITÉ (ADR-017) : les morceaux consécutifs de même langue sont dits en UNE phrase (`regrouper`).
  *   Un appel par morceau faisait recharger la voix Android à chaque fois : la parole était saccadée.
  *   Hauteur (pitch) laissée à 1 : modifiée, certains moteurs Android déforment le son.
- * VOIX ENREGISTRÉE (ADR-031, 26/12/2026) : pour l'ANGLAIS, on joue d'abord un fichier son préparé d'avance
+ * VOIX ENREGISTRÉE (ADR-031, 26/12/2026) : pour l'ITALIEN, on joue d'abord un fichier son préparé d'avance
  *   (public/voix/*.mp3, fabriqués par scripts/voix/generer_voix.py, table src/contenus/voix-enregistrees.json).
  *   C'est la même voix sur tous les appareils, vérifiée mot par mot. La synthèse du téléphone ne sert plus que
  *   de SECOURS : texte absent de la table (prénom de l'enfant, mots de la famille) ou fichier illisible.
  *   Le français et l'espagnol (langue de la famille) restent dits par la synthèse du téléphone.
- * PIÈGE : la clé de la table est le texte anglais EXACT (majuscules et ponctuation comprises). Si tu changes un
- *   texte anglais, relance scripts/voix (sinon l'appli retombe en silence sur la synthèse pour ce texte).
+ * PIÈGE : la clé de la table est le texte italien EXACT (majuscules et ponctuation comprises). Si tu changes un
+ *   texte italien, relance scripts/voix (sinon l'appli retombe en silence sur la synthèse pour ce texte).
  */
 import MANIFESTE from "@/contenus/voix-enregistrees.json";
 
@@ -30,7 +30,7 @@ const TABLE = MANIFESTE as Record<string, string>;
  * Clé de la table : le texte pour la voix principale (féminine), « m|texte » pour la voix de Max.
  */
 export type Morceau = [string, Langue] | [string, Langue, "m"];
-/** Le fichier son d'un texte anglais (nom sans extension), ou undefined s'il n'est pas enregistré. */
+/** Le fichier son d'un texte italien (nom sans extension), ou undefined s'il n'est pas enregistré. */
 export const fichierVoix = (texte: string, langue: Langue = "it", voix?: "m"): string | undefined => (langue === "it" ? ((voix && TABLE[`${voix}|${texte.trim()}`]) || TABLE[texte.trim()]) : undefined);
 let audio: HTMLAudioElement | null = null; // l'enregistrement en cours de lecture
 
@@ -78,7 +78,7 @@ async function direNatif(texte: string, langue: Langue, vitesse: number): Promis
   try {
     await TextToSpeech.speak({ text: texte, lang: CODES[langue], rate: vitesse, pitch: 1, volume: 1, category: "playback" });
   } catch {
-    // Voix italienne absente du téléphone : on abandonne en silence (il n'existe pas de variante de secours comme l'anglais américain pour l'anglais).
+    // Voix italienne absente du téléphone : on abandonne en silence. Il n'y a pas de variante de secours (l'appli d'anglais essayait l'accent américain).
   }
 }
 

@@ -1,7 +1,7 @@
 "use client";
 /**
  * ChoixCompagnon.tsx — Écran « Choose your friend! » : l'enfant touche un animal puis une couleur.
- * Chaque toucher dit le mot en anglais. « This one! » enregistre le choix sur l'appareil (stockage.ts)
+ * Chaque toucher dit le mot en italien. « This one! » enregistre le choix sur l'appareil (stockage.ts)
  * et revient à l'écran de l'enfant : l'accueil se met à jour tout de suite.
  */
 import { useRouter } from "next/navigation";
@@ -37,7 +37,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
     const t = setTimeout(() => direSuite(morceauxConsigne("ami", m)), 400);
     return () => clearTimeout(t);
   }, [enfant]);
-  // Animal ou couleur touché : en français puis en anglais tant que l'enfant débute (consignes.ts).
+  // Animal ou couleur touché : en français puis en italien tant que l'enfant débute (consignes.ts).
   const direNom = (x: { fr: string; it: string }) => direSuite(mode === "it" ? [[x.it, "it"]] : [[x.fr, "fr"], [x.it, "it"]]);
   const hex = hexDe(couleur);
 
@@ -50,7 +50,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
         </button>
       </div>
-      <h1 className="titre text-[34px] leading-none text-[#2E1A5C]">Choose your friend!</h1>
+      <h1 className="titre text-[34px] leading-none text-[#2E1A5C]">Scegli il tuo amico!</h1>
       {sousTitre("ami", mode) && <p className="text-[16px] font-bold text-[#5B3A9E] -mt-2">{sousTitre("ami", mode)}</p>}
       <div className="self-stretch grid grid-cols-3 gap-2.5">
         {ANIMAUX.map((a) => (
@@ -69,7 +69,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
           </button>
         ))}
       </div>
-      <p className="titre text-[22px] text-[#2E1A5C] mt-1">Pick a colour</p>
+      <p className="titre text-[22px] text-[#2E1A5C] mt-1">Scegli un colore</p>
       <div role="group" aria-label="Couleurs" className="flex gap-3">
         {COULEURS.map((k) => (
           <button
@@ -96,7 +96,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
         }}
         className="titre self-stretch h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px]"
       >
-        This one!
+        Questo!
       </button>
     </main>
   );

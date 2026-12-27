@@ -18,12 +18,12 @@ import { HISTOIRES_SIMPLES } from "@/contenus/histoires-simples";
 import type { Langue } from "@/metier/voix";
 
 export interface PageHistoire {
-  images: ([string, string] | [string])[]; // [mot anglais, catégorie] ; sans catégorie : image « emoji » du mot (images.ts)
+  images: ([string, string] | [string])[]; // [CLÉ D'IMAGE (ancien mot anglais, ADR-042), catégorie] ; sans catégorie : image « emoji » du mot (images.ts)
   morceaux: [string, Langue][];
   affiche: string;
   dire?: string; // phrase à répéter : le lecteur laisse un silence après la page
   notes?: [number, number][]; // air joué avant la voix (intro des comptines seulement)
-  /** CONTES AUDIO (ADR-019) : seconde du fichier audio où la page commence ; `anglais` = texte lu ; `francais` = résumé pour le parent */
+  /** CONTES AUDIO (ADR-019) : seconde du fichier audio où la page commence ; `italien` = texte lu ; `francais` = résumé pour le parent */
   debut?: number;
   italien?: string;
   francais?: string;

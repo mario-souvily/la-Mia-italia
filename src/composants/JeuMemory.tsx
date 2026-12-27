@@ -59,7 +59,7 @@ export function JeuMemory({ mots, mode = "fr", onFin }: { mots: Mot[]; mode?: Mo
 
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-jeu="memory">
-      <h1 className="titre text-[32px] leading-none text-encre">Find the pairs!</h1>
+      <h1 className="titre text-[32px] leading-none text-encre">Trova le coppie!</h1>
       {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Retourne deux cartes pour trouver les deux mêmes dessins.")}</p>}
       <div className="grid grid-cols-3 gap-3 w-full">
         {cartes.map((c) => {

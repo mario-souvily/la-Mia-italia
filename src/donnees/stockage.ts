@@ -143,7 +143,7 @@ export interface Progres {
   tenue?: { liste: string[]; maj: number };
   /** journal des 21 derniers jours (pour le bilan du parent) : leçons finies, mots réussis / ratés ce jour-là */
   journal?: Record<string, { lecons: number; ok: string[]; ko: string[] }>;
-  /** chasse au trésor du jour (ADR-030) : date AAAA-MM-JJ et mots anglais des missions validées */
+  /** chasse au trésor du jour (ADR-030) : date AAAA-MM-JJ et mots italien des missions validées */
   chasse?: { date: string; faits: string[] };
   /** semaines (lundi AAAA-MM-JJ) dont les trois défis ont été réussis ET la médaille réclamée (ADR-030) */
   trophees?: string[];

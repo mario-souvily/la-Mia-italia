@@ -32,7 +32,7 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
     setQui({ prenom: prenomDe(enfant) ?? "", compagnon: lireCompagnon(enfant) });
   }, [enfant]);
   useEffect(() => {
-    const t = setTimeout(() => direSuite([[tr("Choisis une histoire ou une comptine."), tr.langue], ["Stories and songs!", "it"]]), 400);
+    const t = setTimeout(() => direSuite([[tr("Choisis une histoire ou une comptine."), tr.langue], ["Storie e canzoni!", "it"]]), 400);
     return () => clearTimeout(t);
   }, []);
   const bloc = (sorte: Histoire["sorte"], titre: string, sous: string, fond: string, perso = false) => (
@@ -55,14 +55,15 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-lilas flex flex-col items-center px-4 pt-5 pb-10 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center gap-4">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[28px] text-[#2E1A5C]">Stories and songs</h1>
+        <h1 className="titre text-[28px] text-[#2E1A5C]">Storie e canzoni</h1>
       </div>
       <Link href={`/voiture/${enfant}/`} className="titre self-stretch h-[64px] rounded-full bg-[#123A63] shadow-[0_6px_0_#0A2440] text-white text-[21px] flex items-center justify-center gap-2 active:translate-y-1">
-        🚗 Car mode <span className="text-[14px] font-bold opacity-80">{tr("· écouter sans regarder")}</span>
+        🚗 In macchina <span className="text-[14px] font-bold opacity-80">{tr("· écouter sans regarder")}</span>
       </Link>
-      {qui && qui.prenom && bloc("histoire", "⭐ My stories", tr("les histoires de {0}", qui.prenom), "#FFF6D6", true)}
-      {bloc("histoire", "📖 Stories", "histoires", "#FFF1E2")}
-      {bloc("comptine", "🎵 Songs", "comptines", "#EAF6FF")}
+      {qui && qui.prenom && bloc("histoire", "⭐ Le mie storie", tr("les histoires de {0}", qui.prenom), "#FFF6D6", true)}
+      {bloc("histoire", "📖 Storie", "histoires", "#FFF1E2")}
+      {/* Pas encore de chansons italiennes (contes-audio.ts, ADR-043) : la partie ne s'affiche que s'il y en a. */}
+      {HISTOIRES.some((h) => h.sorte === "comptine") && bloc("comptine", "🎵 Canzoni", "comptines", "#EAF6FF")}
     </main>
   );
 }
@@ -172,7 +173,7 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
             ) : (
               <span className="titre text-[25px] leading-tight text-encre text-center">{page.affiche}</span>
             )}
-            {histoire.sorte === "comptine" && <span className="text-[14px] font-bold text-[#5B3A9E]">🎤 Sing along! · {tr("Chante avec la musique")}</span>}
+            {histoire.sorte === "comptine" && <span className="text-[14px] font-bold text-[#5B3A9E]">🎤 Canta con noi! · {tr("Chante avec la musique")}</span>}
           </div>
           <div className="w-full bg-white/70 rounded-[26px] px-4 py-3 flex flex-col gap-2 max-h-[200px] overflow-y-auto">
             <p lang="en" className="text-[16px] leading-snug text-encre">{page.italien}</p>
@@ -191,7 +192,7 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
               onClick={() => (enLecture ? lecteur.current?.pause() : void lecteur.current?.play().catch(() => {}))}
               className={`titre flex-1 h-[72px] rounded-full text-white text-[24px] active:translate-y-1 active:shadow-none ${enLecture ? "bg-[#7E57C2] shadow-[0_7px_0_#4B2F86]" : "bg-feuille shadow-[0_7px_0_#1C6646]"}`}
             >
-              {enLecture ? "⏸ Pause" : "▶ Play"}
+              {enLecture ? "⏸ Pause" : "▶ Ascolta"}
             </button>
             <button type="button" aria-label="Page suivante" disabled={i + 1 >= histoire.pages.length} onClick={() => aller(i + 1)} className="w-[72px] h-[72px] shrink-0 rounded-full bg-white shadow-[0_6px_0_#DCCFF5] text-[32px] flex items-center justify-center active:translate-y-1 disabled:opacity-30">
               ⏭
@@ -202,14 +203,14 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
       {fini && (
         <div className="flex flex-col items-center gap-5 mt-6 w-full">
           <span className="text-[90px] saute">{histoire.emoji}</span>
-          <h2 className="titre text-[44px] text-[#2E1A5C]">The end!</h2>
+          <h2 className="titre text-[44px] text-[#2E1A5C]">Fine!</h2>
           <button type="button" onClick={() => aller(0)} className="titre w-full h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[28px]">
-            🔁 Again!
+            🔁 Ancora!
           </button>
           <Link href={liste} className="titre w-full h-[64px] rounded-full bg-white shadow-[0_6px_0_#DCCFF5] text-[#5B3A9E] text-[24px] flex items-center justify-center">
-            📖 More stories
+            📖 Altre storie
           </Link>
-          <p className="text-[13px] text-[#5B3A9E] text-center">{histoire.sorte === "comptine" ? "Sung" : "Read"} by {audio.lecteur} · public domain recording</p>
+          <p className="text-[13px] text-[#5B3A9E] text-center">{histoire.sorte === "comptine" ? "Cantata" : "Letta"} da {audio.lecteur} · registrazione di pubblico dominio</p>
         </div>
       )}
     </main>
@@ -240,7 +241,7 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
       if (!encore()) return;
       if (!page) {
         sonFin();
-        await direSuite([[tr("C'est fini ! Bravo !"), tr.langue], ["The end!", "it"]]);
+        await direSuite([[tr("C'est fini ! Bravo !"), tr.langue], ["Fine!", "it"]]);
         return;
       }
       if (page.notes) await jouerMelodie(page.notes);
@@ -295,7 +296,7 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
             {page.francais && mode !== "it" && <span className="text-[16px] font-bold text-[#5B3A9E] text-center -mt-2">{page.francais}</span>}
           </div>
           <p className={`titre text-[24px] text-[#5B3A9E] h-8 transition-opacity ${aToi ? "opacity-100 saute" : "opacity-0"}`}>
-            {mode === "it" ? "Your turn!" : tr("À toi ! Répète !")}
+            {mode === "it" ? "Tocca a te!" : tr("À toi ! Répète !")}
           </p>
           <div className="flex items-center gap-4 w-full">
             <button type="button" aria-label="Recommencer" onClick={recommencer} className="w-[72px] h-[72px] rounded-full bg-white shadow-[0_6px_0_#DCCFF5] text-[32px] flex items-center justify-center active:translate-y-1">
@@ -306,7 +307,7 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
               onClick={() => setEnLecture(!enLecture)}
               className={`titre flex-1 h-[72px] rounded-full text-white text-[24px] active:translate-y-1 active:shadow-none ${enLecture ? "bg-[#7E57C2] shadow-[0_7px_0_#4B2F86]" : "bg-feuille shadow-[0_7px_0_#1C6646]"}`}
             >
-              {enLecture ? "⏸ Pause" : "▶ Play"}
+              {enLecture ? "⏸ Pause" : "▶ Ascolta"}
             </button>
           </div>
         </>
@@ -314,12 +315,12 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
       {fin && (
         <div className="flex flex-col items-center gap-5 mt-6 w-full">
           <span className="text-[90px] saute">{histoire.emoji}</span>
-          <h2 className="titre text-[44px] text-[#2E1A5C]">The end!</h2>
+          <h2 className="titre text-[44px] text-[#2E1A5C]">Fine!</h2>
           <button type="button" onClick={recommencer} className="titre w-full h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[28px]">
-            🔁 Again!
+            🔁 Ancora!
           </button>
           <Link href={liste} className="titre w-full h-[64px] rounded-full bg-white shadow-[0_6px_0_#DCCFF5] text-[#5B3A9E] text-[24px] flex items-center justify-center">
-            📖 More stories
+            📖 Altre storie
           </Link>
         </div>
       )}

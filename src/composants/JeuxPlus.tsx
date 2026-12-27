@@ -10,13 +10,13 @@
  * PUZZLE : le dessin d'un mot coupé en 4 (petit) ou 9 (grand) morceaux mélangés ; on touche deux morceaux pour les
  *   échanger ; dessin refait : le mot est dit.
  * COLORIAGE : la voix dit « Colour the sun yellow. » ; l'enfant choisit la couleur (elle est dite), puis touche la
- *   zone. Quand tout est colorié, il peut continuer librement, puis toucher « Finish ».
+ *   zone. Quand tout est colorié, il peut continuer librement, puis toucher « Fine ».
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BoutonSon } from "@/composants/BoutonSon";
 import { ImageMot } from "@/composants/ImageMot";
 import { COULEURS_MOTS, imageDe } from "@/contenus/images";
-import { consigneZone, simonDit, type Coloriage, type Ordre } from "@/contenus/jeux-plus";
+import { COULEURS_IT, consigneZone, simonDit, type Coloriage, type Ordre } from "@/contenus/jeux-plus";
 import type { Mot } from "@/contenus/vocabulaire";
 import { morceauxConsigne, sousTitre, type ModeConsigne } from "@/metier/consignes";
 import { melanger } from "@/metier/jeu";
@@ -69,23 +69,23 @@ export function JeuSimon({ manches, mode, onFin }: { manches: MancheSimon[]; mod
     <div className="flex flex-col items-center gap-5 w-full" data-simon={m.simon ? "1" : "0"} data-ordre={m.ordre.it}>
       <Barre total={manches.length} index={i} />
       <div className="flex items-center gap-4">
-        <h1 className="titre text-[32px] leading-none text-encre">Simon says…</h1>
+        <h1 className="titre text-[32px] leading-none text-encre">Simone dice…</h1>
         <BoutonSon taille={64} onClick={() => dire(phrase)} etiquette="Réécouter l'ordre" />
       </div>
       {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-3">{sousTitre(pieges ? "simonPiege" : "simon", mode)}</p>}
       <button type="button" onClick={() => dire(phrase)} className={`w-full rounded-[40px] py-8 px-4 flex flex-col items-center gap-3 border-[5px] ${etat === "bon" ? "bg-[#DFF5E8] border-feuille" : etat === "faux" ? "bg-[#FDE7E7] border-[#E53935]" : "bg-white border-transparent shadow-[0_10px_0_#CFE3F5]"}`}>
         <span className="text-[110px] leading-none" aria-hidden="true">{m.ordre.emoji}</span>
-        <span className="titre text-[clamp(24px,7.5vw,34px)] leading-tight text-encre text-center">{etat === "attend" ? "🔊 Listen!" : phrase}</span>
+        <span className="titre text-[clamp(24px,7.5vw,34px)] leading-tight text-encre text-center">{etat === "attend" ? "🔊 Ascolta!" : phrase}</span>
         {mode !== "it" && etat !== "attend" && <span className="text-[17px] font-bold text-[#3D5A78] text-center">{m.simon ? "" : langue === "es" ? "Sin «Simon says»: " : "Sans « Simon says » : "}{m.ordre[langue]}</span>}
       </button>
       <div className="flex gap-3 w-full">
         {pieges && (
           <button type="button" data-immobile onClick={() => repondre(false)} disabled={etat !== "attend"} className="titre flex-1 min-h-[84px] rounded-[30px] bg-[#E53935] shadow-[0_7px_0_#9B1C1A] text-white text-[20px] leading-tight px-2 active:translate-y-1 disabled:opacity-50">
-            ✋ Don&apos;t move!
+            ✋ Non muoverti!
           </button>
         )}
         <button type="button" data-fait onClick={() => repondre(true)} disabled={etat !== "attend"} className="titre flex-1 min-h-[84px] rounded-[30px] bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[20px] leading-tight px-2 active:translate-y-1 disabled:opacity-50">
-          🙌 I did it!
+          🙌 Fatto!
         </button>
       </div>
     </div>
@@ -129,7 +129,7 @@ export function JeuBingo({ mots, mode, onFin }: { mots: Mot[]; mode: ModeConsign
     const ligne = LIGNES.some((l) => l.every((x) => suite.includes(x)));
     if (ligne && !bingo) {
       setBingo(true);
-      plusTard(() => { sonFin(); void dire("Bingo!"); }, 350);
+      plusTard(() => { sonFin(); void dire("Tombola!"); }, 350);
     }
     if (suite.length === mots.length) plusTard(() => onFin({ erreurs: erreurs.current, resultats: resultats.current }), 1600);
     else plusTard(() => setN(n + 1), ligne && !bingo ? 1700 : 300);
@@ -137,7 +137,7 @@ export function JeuBingo({ mots, mode, onFin }: { mots: Mot[]; mode: ModeConsign
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-bingo data-cible={cible?.it ?? ""}>
       <div className="flex items-center gap-4">
-        <h1 className="titre text-[32px] leading-none text-encre">{bingo ? "Bingo! 🎉" : "Bingo"}</h1>
+        <h1 className="titre text-[32px] leading-none text-encre">{bingo ? "Tombola! 🎉" : "Tombola"}</h1>
         {cible && <BoutonSon taille={64} onClick={() => dire(cible.it)} etiquette="Réécouter le mot" />}
       </div>
       {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("bingo", mode)}</p>}
@@ -248,7 +248,7 @@ export function JeuColoriages({ dessins, mode, onFin }: { dessins: Coloriage[]; 
   if (choisi) return <JeuColoriage dessin={choisi} mode={mode} onFin={onFin} />;
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-choix-coloriage>
-      <h1 className="titre text-[30px] leading-none text-encre">Choose a picture!</h1>
+      <h1 className="titre text-[30px] leading-none text-encre">Scegli un disegno!</h1>
       {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("choixColoriage", mode)}</p>}
       <div className="grid grid-cols-2 gap-3 w-full">
         {dessins.map((d) => (
@@ -275,7 +275,7 @@ function JeuColoriage({ dessin, mode, onFin }: { dessin: Coloriage; mode: ModeCo
   useEffect(() => {
     const t = setTimeout(() => {
       if (zone) void direSuite(etape === 0 ? [...morceauxConsigne("coloriage", mode), [consigneZone(zone), "it"]] : [[consigneZone(zone), "it"]]);
-      else { sonFin(); void dire("Well done!"); }
+      else { sonFin(); void dire("Ben fatto!"); }
     }, etape === 0 ? 400 : 700);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une consigne par zone
@@ -300,18 +300,18 @@ function JeuColoriage({ dessin, mode, onFin }: { dessin: Coloriage; mode: ModeCo
     <div className="flex flex-col items-center gap-4 w-full" data-coloriage={dessin.id} data-etape={etape} data-zone={zone?.id ?? ""} data-couleur-voulue={zone?.couleur ?? ""}>
       <Barre total={dessin.zones.length} index={etape} />
       <div className="flex items-center gap-3 w-full justify-center">
-        <p className="titre text-[clamp(20px,6vw,26px)] leading-tight text-encre text-center">{zone ? consigneZone(zone) : "Well done! 🎨"}</p>
+        <p className="titre text-[clamp(20px,6vw,26px)] leading-tight text-encre text-center">{zone ? consigneZone(zone) : "Ben fatto! 🎨"}</p>
         {zone && <BoutonSon taille={56} onClick={() => dire(consigneZone(zone))} etiquette="Réécouter la consigne" />}
       </div>
-      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{zone ? `${zone[langue]} → ${zone.couleur}` : langue === "es" ? "Colorea como quieras, luego toca «Finish»." : "Colorie comme tu veux, puis touche « Finish »."}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{zone ? `${zone[langue]} → ${COULEURS_IT[zone.couleur] ?? zone.couleur}` : langue === "es" ? "Colorea como quieras, luego toca «Fine»." : "Colorie comme tu veux, puis touche « Fine »."}</p>}
       <DessinColoriage dessin={dessin} peint={peint} active={zone?.id} onZone={toucher} className={`w-full max-w-[340px] rounded-[26px] bg-white shadow-[0_8px_0_#CFE3F5] ${secoue ? "animate-[secoue_0.4s]" : ""}`} />
       <div className="grid grid-cols-6 gap-2 w-full" role="radiogroup" aria-label="Couleurs">
         {Object.entries(COULEURS_MOTS).map(([nom, hex]) => (
-          <button key={nom} type="button" role="radio" aria-checked={couleur === nom} aria-label={nom} data-couleur={nom} onClick={() => { setCouleur(nom); void dire(nom); }} className={`aspect-square rounded-full border-[4px] ${couleur === nom ? "border-[#123A63] scale-110" : "border-white"} shadow-[0_3px_0_rgba(0,0,0,0.18)]`} style={{ background: hex }} />
+          <button key={nom} type="button" role="radio" aria-checked={couleur === nom} aria-label={COULEURS_IT[nom] ?? nom} data-couleur={nom} onClick={() => { setCouleur(nom); void dire(COULEURS_IT[nom] ?? nom); }} className={`aspect-square rounded-full border-[4px] ${couleur === nom ? "border-[#123A63] scale-110" : "border-white"} shadow-[0_3px_0_rgba(0,0,0,0.18)]`} style={{ background: hex }} />
         ))}
         {libre && (
           <button type="button" data-finir onClick={() => onFin({ erreurs: erreurs.current })} className="titre col-span-6 h-[64px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[24px] active:translate-y-1">
-            Finish ✓
+            Fine ✓
           </button>
         )}
       </div>

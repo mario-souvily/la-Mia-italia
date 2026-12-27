@@ -58,7 +58,7 @@ export function JeuIntrus({ questions, mode = "fr", onFin }: { questions: Questi
           <span key={i} className={`h-3 flex-1 rounded-full ${i < index ? "bg-feuille" : i === index ? "bg-[#F08A3C]" : "bg-white"}`} />
         ))}
       </div>
-      <h1 className="titre text-[30px] leading-none text-encre text-center">Which one is different?</h1>
+      <h1 className="titre text-[30px] leading-none text-encre text-center">Qual è l'intruso?</h1>
       {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">{tr("Touche le dessin qui ne va pas avec les autres.")}</p>}
       <div className="grid grid-cols-2 gap-4 w-full">
         {q.choix.map((m) => {

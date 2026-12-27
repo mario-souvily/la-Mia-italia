@@ -255,7 +255,7 @@ export function EspaceParent() {
           <SectionSauvegarde />
           <section className="w-full bg-white rounded-[30px] p-5 flex flex-col gap-3 shadow-[0_6px_0_#CFE3F5]">
             <h2 className="titre text-[22px]">{tr("Sans écran")}</h2>
-            <p className="text-[15px] text-[#3D5A78]">{tr("Des cartes de mots à découper, des coloriages avec leurs consignes en anglais et des lignes d'écriture, à imprimer.")}</p>
+            <p className="text-[15px] text-[#3D5A78]">{tr("Des cartes de mots à découper, des coloriages avec leurs consignes en italien et des lignes d'écriture, à imprimer.")}</p>
             <Link href="/imprimer/" data-lien-fiches className="titre self-start h-12 px-6 rounded-full bg-encre text-white text-[18px] flex items-center">{tr("🖨️ Fiches à imprimer")}</Link>
           </section>
           {/* Édition publique (Google Play) : ni partage ni mise à jour hors Play (edition.ts, ADR-028). */}
@@ -279,11 +279,11 @@ export function EspaceParent() {
               <span className="text-[13px] text-[#3D5A78]">{tr("Les consignes, les traductions et les écrans passent dans cette langue. Les deux pages légales restent en français.")}</span>
             </div>
             <Link href="/tutoriel/" data-lien-tutoriel className="self-start h-12 px-5 rounded-full border-2 border-[#9ACFE3] font-bold flex items-center">{tr("📘 Revoir le tutoriel")}</Link>
-            <button type="button" onClick={() => direSuite([[tr("Bonjour !"), tr.langue], ["Hello! How are you?", "it"]])} className="self-start h-12 px-5 rounded-full bg-corail text-white font-extrabold">
+            <button type="button" onClick={() => direSuite([[tr("Bonjour !"), tr.langue], ["Ciao! Come stai?", "it"]])} className="self-start h-12 px-5 rounded-full bg-corail text-white font-extrabold">
               {tr("🔊 Tester la voix")}
             </button>
             <p className="text-[14px] text-[#3D5A78]">
-              {tr("Les consignes ne sont pas dites ? Réglages Android → Accessibilité → Synthèse vocale : choisis « Services vocaux Google » et installe la voix de ta langue. Les mots anglais, eux, sont enregistrés dans l'appli.")}{" "}
+              {tr("Les consignes ne sont pas dites ? Réglages Android → Accessibilité → Synthèse vocale : choisis « Services vocaux Google » et installe la voix de ta langue. Les mots italiens, eux, sont enregistrés dans l'appli.")}{" "}
               {tr("Les progrès sont enregistrés sur cet appareil")}{EDITION_PUBLIQUE ? "." : " ; pour les retrouver sur un autre appareil, utilise « Partager entre appareils »."}
             </p>
           </section>

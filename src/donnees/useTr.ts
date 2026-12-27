@@ -5,7 +5,7 @@
  * Usage, dans un composant :
  *   const tr = useTr();
  *   <p>{tr("Qui joue ? Touche les deux joueurs.")}</p>            texte montré
- *   direSuite([[tr("Bravo !"), tr.langue], ["Well done!", "it"]])   texte dit (la langue va avec le texte)
+ *   direSuite([[tr("Bravo !"), tr.langue], ["Ben fatto!", "it"]])   texte dit (la langue va avec le texte)
  *   tr("Il te manque {0} étoiles.", n)                            {0}, {1}… : valeurs insérées
  * Le texte FRANÇAIS sert de clé ; sa traduction espagnole est dans src/contenus/traductions-es.ts.
  * Texte absent de la table : il reste en français (jamais d'erreur). tests/parcours.test.ts relève tout texte

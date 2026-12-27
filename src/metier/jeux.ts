@@ -4,7 +4,7 @@
  * RÈGLES COMMUNES :
  * - on joue avec les mots DÉJÀ APPRIS (leçons qui ont une étoile) : on ne teste pas un mot jamais présenté.
  *   Il faut au moins MIN_MOTS mots appris pour ouvrir les jeux (comme la révision) ;
- * - deux mots de même image (`signature`) ou de même texte anglais ne sont jamais dans la même manche ;
+ * - deux mots de même image (`signature`) ou de même texte italien ne sont jamais dans la même manche ;
  * - niveau « petit » : moins de cartes ; niveau « grand » : davantage.
  * EXCEPTION : l'intrus est un jeu de LOGIQUE (trois dessins vont ensemble, un non). Si l'enfant n'a pas encore
  * appris de catégorie « concrète » (animaux, fruits…), il utilise quand même les couleurs, chiffres et animaux :
@@ -24,17 +24,17 @@ export const JEUX_LIBRES: readonly string[] = ["simon", "coloriage"];
 export type CleJeu = (typeof JEUX)[number];
 export const estJeu = (x: string): x is CleJeu => (JEUX as readonly string[]).includes(x);
 
-/** Titre anglais, sous-titre français, emoji et couleurs de chaque jeu (menu et en-tête). */
+/** Titre italien, sous-titre français, emoji et couleurs de chaque jeu (menu et en-tête). */
 export const FICHES: Record<CleJeu, { titre: string; fr: string; emoji: string; couleur: string; ombre: string }> = {
   memory: { titre: "Memory", fr: "Trouve les paires", emoji: "🃏", couleur: "#7E57C2", ombre: "#4E3496" },
-  glisser: { titre: "Drag and drop", fr: "Glisse le mot sur le dessin", emoji: "👆", couleur: "#29B6F6", ombre: "#0B7FB8" },
-  intrus: { titre: "Odd one out", fr: "Trouve l'intrus", emoji: "🕵️", couleur: "#EC407A", ombre: "#AD1457" },
-  vraifaux: { titre: "Yes or no?", fr: "Vrai ou faux", emoji: "👍", couleur: "#26875C", ombre: "#1C6646" },
+  glisser: { titre: "Trascina", fr: "Glisse le mot sur le dessin", emoji: "👆", couleur: "#29B6F6", ombre: "#0B7FB8" },
+  intrus: { titre: "L'intruso", fr: "Trouve l'intrus", emoji: "🕵️", couleur: "#EC407A", ombre: "#AD1457" },
+  vraifaux: { titre: "Sì o no?", fr: "Vrai ou faux", emoji: "👍", couleur: "#26875C", ombre: "#1C6646" },
   // Jeux ajoutés le 26/12/2026 (ADR-034, JeuxPlus.tsx)
-  simon: { titre: "Simon says", fr: "Jacques a dit", emoji: "🙌", couleur: "#F08A3C", ombre: "#B85F1C" },
-  bingo: { titre: "Bingo", fr: "Le loto des mots", emoji: "🎱", couleur: "#E0A100", ombre: "#A87900" },
+  simon: { titre: "Simone dice", fr: "Jacques a dit", emoji: "🙌", couleur: "#F08A3C", ombre: "#B85F1C" },
+  bingo: { titre: "Tombola", fr: "Le loto des mots", emoji: "🎱", couleur: "#E0A100", ombre: "#A87900" },
   puzzle: { titre: "Puzzle", fr: "Refais le dessin", emoji: "🧩", couleur: "#3B82F6", ombre: "#2563C7" },
-  coloriage: { titre: "Colouring", fr: "Colorie en anglais", emoji: "🖍️", couleur: "#C2185B", ombre: "#880E4F" },
+  coloriage: { titre: "Coloriamo", fr: "Colorie en italien", emoji: "🖍️", couleur: "#C2185B", ombre: "#880E4F" },
 };
 
 /** Les mots des leçons qui ont au moins une étoile. */
@@ -111,7 +111,7 @@ const FAMILLES: Record<string, string> = {
 export interface QuestionIntrus {
   choix: Mot[];
   intrus: Mot;
-  /** nom anglais de l'île des trois autres (dit après la réponse) */
+  /** nom italien de l'île des trois autres (dit après la réponse) */
   groupe: string;
 }
 export function partieIntrus(pool: Mot[], combien = 6): QuestionIntrus[] {

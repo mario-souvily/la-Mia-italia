@@ -1,8 +1,8 @@
 "use client";
 /**
  * EcranLecon.tsx — Une leçon, en trois temps :
- *   1. Découverte : un mot à la fois (image, mot anglais, traduction), dit à voix haute
- *      (français puis anglais si le réglage « dire le français » est actif, sinon anglais seul) ;
+ *   1. Découverte : un mot à la fois (image, mot italien, traduction), dit à voix haute
+ *      (français puis italien si le réglage « dire le français » est actif, sinon italien seul) ;
  *      l'enfant répète à voix haute, sans micro (ADR-017 : la reconnaissance vocale ne comprend pas
  *      les voix de 4-6 ans) ;
  *   2. Jeu « Listen and find » (JeuEcoute) ;
@@ -44,7 +44,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
   const langue = useLangue(); // « fr » au premier rendu, puis la langue de la famille (pas d'écart avec la page exportée)
   const file: Mot[] = lecon.mots;
   const [faitesAujourdhui, setFaitesAujourdhui] = useState(0);
-  const [partie, setPartie] = useState(0); // change à chaque « Again! » pour repartir de zéro
+  const [partie, setPartie] = useState(0); // change à chaque « Ancora! » pour repartir de zéro
   useEffect(() => {
     setCompagnon(lireCompagnon(enfant));
     setDireFr(lireReglagesCommuns().direFrancais);
@@ -132,7 +132,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
               onClick={() => (etape.i + 1 < file.length ? setEtape({ nom: "decouverte", i: etape.i + 1 }) : lancerJeu())}
               className="titre flex-1 h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[21px] whitespace-nowrap active:translate-y-1 active:shadow-none"
             >
-              {etape.i + 1 < file.length ? "Next →" : "Let's play!"}
+              {etape.i + 1 < file.length ? "Avanti →" : "Giochiamo!"}
             </button>
           </div>
           {mode !== "it" && <p className="text-[15px] font-bold text-[#8A4B14] -mt-2">{etape.i + 1 < file.length ? t("Écoute, répète à voix haute, puis touche la flèche verte.", "Escucha, repite en voz alta y toca la flecha verde.", langue) : t("Touche « Let's play! » pour jouer.", "Toca «Let's play!» para jugar.", langue)}</p>}
@@ -170,7 +170,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
           }}
         />
       )}
-      {etape.nom === "bravo" && !compagnon && <Link href={carte}>Map</Link>}
+      {etape.nom === "bravo" && !compagnon && <Link href={carte}>Mappa</Link>}
     </main>
   );
 }

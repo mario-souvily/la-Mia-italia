@@ -23,7 +23,7 @@ import { pointsAvancement, type PropsActivite } from "./commun";
 
 const LETTRES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 type Sorte = "sons" | "epeler" | "lire" | "phrase";
-const TITRES: Record<Sorte, string> = { sons: "First letter?", epeler: "Spell it!", lire: "Read and find", phrase: "Make the sentence" };
+const TITRES: Record<Sorte, string> = { sons: "Prima lettera?", epeler: "Scrivila!", lire: "Leggi e trova", phrase: "Componi la frase" };
 
 /** Les touches à proposer pour un mot, selon l'activité. */
 function touchesPour(sorte: Sorte, mot: Mot, grand: boolean): string[] {

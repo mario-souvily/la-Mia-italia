@@ -1,17 +1,17 @@
 /**
- * dialogues.ts — Niveau 3 « Let's talk! » : de courts dialogues entre deux amis, Lily la chatte et Max le chien,
+ * dialogues.ts — Niveau 3 « Parliamo! » : de courts dialogues entre deux amis, Lily la chatte et Max le chien,
  * puis « À toi » : une question est posée à l'enfant, qui choisit la bonne réponse (ADR-033).
  *
  * Textes ORIGINAUX écrits pour l'appli (aucun personnage existant), avec les mots et les phrases des niveaux 1 et 2.
  * Un dialogue = une leçon du parcours (identifiant « dialogue-<id> », NE LE CHANGE PAS : il sert dans les progrès).
- * ÉCRITURE : une réplique = "qui|anglais|français|espagnol" (qui = L pour Lily, M pour Max).
+ * ÉCRITURE : une réplique = "qui|italien|français|espagnol" (qui = L pour Lily, M pour Max).
  * QUESTIONS :
- *   - `choix` : la PREMIÈRE réponse est la bonne (elles sont mélangées à l'écran) ; `image` = [mot, catégorie] du
- *     vocabulaire, pour que l'enfant qui ne lit pas reconnaisse la réponse ;
- *   - `montre` : image affichée avec la question (« What colour is it? ») ;
- *   - `libre: true` : question personnelle (« Do you like chocolate? ») : toutes les réponses sont justes.
+ *   - `choix` : la PREMIÈRE réponse est la bonne (elles sont mélangées à l'écran) ; `image` = [CLÉ D'IMAGE, catégorie] du
+ *     vocabulaire (l'ancien mot anglais, ADR-042 : « ball », pas « palla »), pour que l'enfant qui ne lit pas reconnaisse la réponse ;
+ *   - `montre` : image affichée avec la question (« Di che colore è? »), même écriture [clé d'image, catégorie] ;
+ *   - `libre: true` : question personnelle (« Ti piace il cioccolato? ») : toutes les réponses sont justes.
  * RÈGLES : pas de prénom d'enfant (la voix enregistrée ne peut pas le dire), 7 répliques au plus, phrases de 6 mots au plus.
- * VOIX : toutes les phrases anglaises d'ici sont enregistrées (scripts/voix) : après une modification, refais les voix.
+ * VOIX : toutes les phrases italiennes d'ici sont enregistrées (scripts/voix) : après une modification, refais les voix.
  */
 export interface Replique {
   qui: "lily" | "max";
@@ -54,119 +54,119 @@ const c = (it: string, mot?: string, cat?: string): Choix => (mot && cat ? { it,
 
 export const DIALOGUES: Dialogue[] = [
   {
-    id: "bonjour", titreIt: "Hello!", titreFr: "Se dire bonjour", titreEs: "Saludarse", emoji: "👋",
-    repliques: r(["M|Hello!|Bonjour !|¡Hola!", "L|Hello!|Bonjour !|¡Hola!", "M|What's your name?|Comment tu t'appelles ?|¿Cómo te llamas?", "L|My name is Lily. And you?|Je m'appelle Lily. Et toi ?|Me llamo Lily. ¿Y tú?", "M|My name is Max.|Je m'appelle Max.|Me llamo Max.", "L|Nice to meet you, Max!|Ravie de te connaître, Max !|¡Encantada, Max!"]),
+    id: "bonjour", titreIt: "Ciao!", titreFr: "Se dire bonjour", titreEs: "Saludarse", emoji: "👋",
+    repliques: r(["M|Ciao!|Bonjour !|¡Hola!", "L|Ciao!|Bonjour !|¡Hola!", "M|Come ti chiami?|Comment tu t'appelles ?|¿Cómo te llamas?", "L|Mi chiamo Lily. E tu?|Je m'appelle Lily. Et toi ?|Me llamo Lily. ¿Y tú?", "M|Mi chiamo Max.|Je m'appelle Max.|Me llamo Max.", "L|Piacere, Max!|Ravie de te connaître, Max !|¡Encantada, Max!"]),
     questions: [
-      q("Hello!|Bonjour !|¡Hola!", [c("Hello!", "Hello!", "politesse"), c("Good night!", "Good night!", "temps"), c("Thank you!", "Thank you!", "politesse")]),
-      q("What's your name?|Comment tu t'appelles ?|¿Cómo te llamas?", [c("My name is…", "My name is…", "presentation"), c("I'm fine!", "I'm fine!", "presentation"), c("Bye-bye!", "Bye-bye!", "politesse")]),
+      q("Ciao!|Bonjour !|¡Hola!", [c("Ciao!", "Hello!", "politesse"), c("Buonanotte!", "Good night!", "temps"), c("Grazie!", "Thank you!", "politesse")]),
+      q("Come ti chiami?|Comment tu t'appelles ?|¿Cómo te llamas?", [c("Mi chiamo…", "My name is…", "presentation"), c("Sto bene!", "I'm fine!", "presentation"), c("Ciao ciao!", "Bye-bye!", "politesse")]),
     ],
   },
   {
-    id: "age", titreIt: "How old are you?", titreFr: "Dire son âge", titreEs: "Decir la edad", emoji: "🎂",
-    repliques: r(["L|How old are you, Max?|Quel âge as-tu, Max ?|¿Cuántos años tienes, Max?", "M|I am four. And you?|J'ai quatre ans. Et toi ?|Tengo cuatro años. ¿Y tú?", "L|I am six.|J'ai six ans.|Tengo seis años.", "M|Wow! You are big!|Oh ! Tu es grande !|¡Hala! ¡Eres mayor!"]),
+    id: "age", titreIt: "Quanti anni hai?", titreFr: "Dire son âge", titreEs: "Decir la edad", emoji: "🎂",
+    repliques: r(["L|Quanti anni hai, Max?|Quel âge as-tu, Max ?|¿Cuántos años tienes, Max?", "M|Ho quattro anni. E tu?|J'ai quatre ans. Et toi ?|Tengo cuatro años. ¿Y tú?", "L|Ho sei anni.|J'ai six ans.|Tengo seis años.", "M|Wow! Sei grande!|Oh ! Tu es grande !|¡Hala! ¡Eres mayor!"]),
     questions: [
-      q("How old are you?|Quel âge as-tu ?|¿Cuántos años tienes?", [c("I am four.", "I am four.", "presentation"), c("I'm fine!", "I'm fine!", "presentation"), c("My name is…", "My name is…", "presentation")]),
-      q("How old is Lily?|Quel âge a Lily ?|¿Cuántos años tiene Lily?", [c("six", "six", "chiffres"), c("four", "four", "chiffres"), c("ten", "ten", "chiffres")]),
+      q("Quanti anni hai?|Quel âge as-tu ?|¿Cuántos años tienes?", [c("Ho quattro anni.", "I am four.", "presentation"), c("Sto bene!", "I'm fine!", "presentation"), c("Mi chiamo…", "My name is…", "presentation")]),
+      q("Quanti anni ha Lily?|Quel âge a Lily ?|¿Cuántos años tiene Lily?", [c("sei", "six", "chiffres"), c("quattro", "four", "chiffres"), c("dieci", "ten", "chiffres")]),
     ],
   },
   {
-    id: "cava", titreIt: "How are you?", titreFr: "Demander si ça va", titreEs: "Preguntar qué tal", emoji: "🙂",
-    repliques: r(["L|Good morning, Max!|Bonjour, Max !|¡Buenos días, Max!", "M|Good morning, Lily! How are you?|Bonjour, Lily ! Comment ça va ?|¡Buenos días, Lily! ¿Qué tal?", "L|I'm fine, thank you! And you?|Ça va bien, merci ! Et toi ?|¡Muy bien, gracias! ¿Y tú?", "M|I'm tired.|J'ai sommeil.|Tengo sueño.", "L|Oh! Good night, Max!|Oh ! Bonne nuit, Max !|¡Oh! ¡Buenas noches, Max!"]),
+    id: "cava", titreIt: "Come stai?", titreFr: "Demander si ça va", titreEs: "Preguntar qué tal", emoji: "🙂",
+    repliques: r(["L|Buongiorno, Max!|Bonjour, Max !|¡Buenos días, Max!", "M|Buongiorno, Lily! Come stai?|Bonjour, Lily ! Comment ça va ?|¡Buenos días, Lily! ¿Qué tal?", "L|Sto bene, grazie! E tu?|Ça va bien, merci ! Et toi ?|¡Muy bien, gracias! ¿Y tú?", "M|Ho sonno.|J'ai sommeil.|Tengo sueño.", "L|Oh! Buonanotte, Max!|Oh ! Bonne nuit, Max !|¡Oh! ¡Buenas noches, Max!"]),
     questions: [
-      q("How are you?|Comment ça va ?|¿Qué tal?", [c("I'm fine!", "I'm fine!", "presentation"), c("I am four.", "I am four.", "presentation"), c("Yes", "Yes", "politesse")]),
-      q("Good morning!|Bonjour !|¡Buenos días!", [c("Good morning!", "Good morning!", "temps"), c("Good night!", "Good night!", "temps"), c("Bye-bye!", "Bye-bye!", "politesse")]),
+      q("Come stai?|Comment ça va ?|¿Qué tal?", [c("Sto bene!", "I'm fine!", "presentation"), c("Ho quattro anni.", "I am four.", "presentation"), c("Sì", "Yes", "politesse")]),
+      q("Buongiorno!|Bonjour !|¡Buenos días!", [c("Buongiorno!", "Good morning!", "temps"), c("Buonanotte!", "Good night!", "temps"), c("Ciao ciao!", "Bye-bye!", "politesse")]),
     ],
   },
   {
-    id: "quest", titreIt: "What is it?", titreFr: "Qu'est-ce que c'est ?", titreEs: "¿Qué es?", emoji: "❓",
-    repliques: r(["L|Look! What is it?|Regarde ! Qu'est-ce que c'est ?|¡Mira! ¿Qué es?", "M|It's a ball.|C'est un ballon.|Es una pelota.", "L|And what is it?|Et ça, qu'est-ce que c'est ?|Y esto, ¿qué es?", "M|It's a teddy bear.|C'est un nounours.|Es un osito.", "L|Let's play!|On joue !|¡Vamos a jugar!", "M|Yes!|Oui !|¡Sí!"]),
+    id: "quest", titreIt: "Che cos'è?", titreFr: "Qu'est-ce que c'est ?", titreEs: "¿Qué es?", emoji: "❓",
+    repliques: r(["L|Guarda! Che cos'è?|Regarde ! Qu'est-ce que c'est ?|¡Mira! ¿Qué es?", "M|È una palla.|C'est un ballon.|Es una pelota.", "L|E questo, che cos'è?|Et ça, qu'est-ce que c'est ?|Y esto, ¿qué es?", "M|È un orsacchiotto.|C'est un nounours.|Es un osito.", "L|Giochiamo!|On joue !|¡Vamos a jugar!", "M|Sì!|Oui !|¡Sí!"]),
     questions: [
-      q("What is it?|Qu'est-ce que c'est ?|¿Qué es?", [c("It's a ball.", "ball", "objets"), c("It's a book.", "book", "objets"), c("It's a doll.", "doll", "objets")], { montre: ["ball", "objets"] }),
-      q("What is it?|Qu'est-ce que c'est ?|¿Qué es?", [c("It's a teddy bear.", "teddy bear", "objets"), c("It's a box.", "box", "objets"), c("It's a bag.", "bag", "objets")], { montre: ["teddy bear", "objets"] }),
-      q("What is it?|Qu'est-ce que c'est ?|¿Qué es?", [c("It's a cat.", "cat", "animaux"), c("It's a dog.", "dog", "animaux"), c("It's a fish.", "fish", "animaux")], { montre: ["cat", "animaux"] }),
+      q("Che cos'è?|Qu'est-ce que c'est ?|¿Qué es?", [c("È una palla.", "ball", "objets"), c("È un libro.", "book", "objets"), c("È una bambola.", "doll", "objets")], { montre: ["ball", "objets"] }),
+      q("Che cos'è?|Qu'est-ce que c'est ?|¿Qué es?", [c("È un orsacchiotto.", "teddy bear", "objets"), c("È una scatola.", "box", "objets"), c("È uno zaino.", "bag", "objets")], { montre: ["teddy bear", "objets"] }),
+      q("Che cos'è?|Qu'est-ce que c'est ?|¿Qué es?", [c("È un gatto.", "cat", "animaux"), c("È un cane.", "dog", "animaux"), c("È un pesce.", "fish", "animaux")], { montre: ["cat", "animaux"] }),
     ],
   },
   {
-    id: "couleur", titreIt: "What colour is it?", titreFr: "De quelle couleur ?", titreEs: "¿De qué color es?", emoji: "🎨",
-    repliques: r(["L|Look at my hat!|Regarde mon chapeau !|¡Mira mi sombrero!", "M|What colour is it?|Il est de quelle couleur ?|¿De qué color es?", "L|It's red.|Il est rouge.|Es rojo.", "M|And my bag?|Et mon sac ?|¿Y mi mochila?", "L|It's blue. I like blue!|Il est bleu. J'aime le bleu !|Es azul. ¡Me gusta el azul!"]),
+    id: "couleur", titreIt: "Di che colore è?", titreFr: "De quelle couleur ?", titreEs: "¿De qué color es?", emoji: "🎨",
+    repliques: r(["L|Guarda il mio cappello!|Regarde mon chapeau !|¡Mira mi sombrero!", "M|Di che colore è?|Il est de quelle couleur ?|¿De qué color es?", "L|È rosso.|Il est rouge.|Es rojo.", "M|E il mio zaino?|Et mon sac ?|¿Y mi mochila?", "L|È blu. Mi piace il blu!|Il est bleu. J'aime le bleu !|Es azul. ¡Me gusta el azul!"]),
     questions: [
-      q("What colour is it?|C'est de quelle couleur ?|¿De qué color es?", [c("It's green.", "green", "couleurs"), c("It's pink.", "pink", "couleurs"), c("It's yellow.", "yellow", "couleurs")], { montre: ["green", "couleurs"] }),
-      q("What colour is it?|C'est de quelle couleur ?|¿De qué color es?", [c("It's yellow.", "yellow", "couleurs"), c("It's blue.", "blue", "couleurs"), c("It's red.", "red", "couleurs")], { montre: ["yellow", "couleurs"] }),
+      q("Di che colore è?|C'est de quelle couleur ?|¿De qué color es?", [c("È verde.", "green", "couleurs"), c("È rosa.", "pink", "couleurs"), c("È giallo.", "yellow", "couleurs")], { montre: ["green", "couleurs"] }),
+      q("Di che colore è?|C'est de quelle couleur ?|¿De qué color es?", [c("È giallo.", "yellow", "couleurs"), c("È blu.", "blue", "couleurs"), c("È rosso.", "red", "couleurs")], { montre: ["yellow", "couleurs"] }),
     ],
   },
   {
-    id: "combien", titreIt: "How many?", titreFr: "Combien ?", titreEs: "¿Cuántos?", emoji: "🧮",
-    repliques: r(["L|How many cats?|Combien de chats ?|¿Cuántos gatos?", "M|One, two, three. Three cats!|Un, deux, trois. Trois chats !|Uno, dos, tres. ¡Tres gatos!", "L|How many stars?|Combien d'étoiles ?|¿Cuántas estrellas?", "M|One, two, three, four, five. Five stars!|Un, deux, trois, quatre, cinq. Cinq étoiles !|Uno, dos, tres, cuatro, cinco. ¡Cinco estrellas!", "L|Very good, Max!|Très bien, Max !|¡Muy bien, Max!"]),
+    id: "combien", titreIt: "Quanti?", titreFr: "Combien ?", titreEs: "¿Cuántos?", emoji: "🧮",
+    repliques: r(["L|Quanti gatti?|Combien de chats ?|¿Cuántos gatos?", "M|Uno, due, tre. Tre gatti!|Un, deux, trois. Trois chats !|Uno, dos, tres. ¡Tres gatos!", "L|Quante stelle?|Combien d'étoiles ?|¿Cuántas estrellas?", "M|Uno, due, tre, quattro, cinque. Cinque stelle!|Un, deux, trois, quatre, cinq. Cinq étoiles !|Uno, dos, tres, cuatro, cinco. ¡Cinco estrellas!", "L|Bravo, Max!|Très bien, Max !|¡Muy bien, Max!"]),
     questions: [
-      q("How many apples?|Combien de pommes ?|¿Cuántas manzanas?", [c("four", "four", "chiffres"), c("two", "two", "chiffres"), c("six", "six", "chiffres")], { montre: ["four apples", "combien"] }),
-      q("How many dogs?|Combien de chiens ?|¿Cuántos perros?", [c("two", "two", "chiffres"), c("three", "three", "chiffres"), c("five", "five", "chiffres")], { montre: ["two dogs", "combien"] }),
+      q("Quante mele?|Combien de pommes ?|¿Cuántas manzanas?", [c("quattro", "four", "chiffres"), c("due", "two", "chiffres"), c("sei", "six", "chiffres")], { montre: ["four apples", "combien"] }),
+      q("Quanti cani?|Combien de chiens ?|¿Cuántos perros?", [c("due", "two", "chiffres"), c("tre", "three", "chiffres"), c("cinque", "five", "chiffres")], { montre: ["two dogs", "combien"] }),
     ],
   },
   {
-    id: "ou", titreIt: "Where is it?", titreFr: "Où est-il ?", titreEs: "¿Dónde está?", emoji: "🔎",
-    repliques: r(["L|Where is my teddy bear?|Où est mon nounours ?|¿Dónde está mi osito?", "M|Is it in the basket?|Il est dans le panier ?|¿Está dentro de la cesta?", "L|No.|Non.|No.", "M|Is it under the chair?|Il est sous la chaise ?|¿Está debajo de la silla?", "L|No.|Non.|No.", "M|Look! It's on the bed!|Regarde ! Il est sur le lit !|¡Mira! ¡Está encima de la cama!", "L|Thank you, Max!|Merci, Max !|¡Gracias, Max!"]),
+    id: "ou", titreIt: "Dov'è?", titreFr: "Où est-il ?", titreEs: "¿Dónde está?", emoji: "🔎",
+    repliques: r(["L|Dov'è il mio orsacchiotto?|Où est mon nounours ?|¿Dónde está mi osito?", "M|È nel cestino?|Il est dans le panier ?|¿Está dentro de la cesta?", "L|No.|Non.|No.", "M|È sotto la sedia?|Il est sous la chaise ?|¿Está debajo de la silla?", "L|No.|Non.|No.", "M|Guarda! È sul letto!|Regarde ! Il est sur le lit !|¡Mira! ¡Está encima de la cama!", "L|Grazie, Max!|Merci, Max !|¡Gracias, Max!"]),
     questions: [
-      q("Where is the cat?|Où est le chat ?|¿Dónde está el gato?", [c("It's under the chair.", "The cat is under the chair.", "ou"), c("It's on the chair.", "The cat is on the chair.", "ou")], { montre: ["The cat is under the chair.", "ou"] }),
-      q("Where is the ball?|Où est le ballon ?|¿Dónde está la pelota?", [c("It's in the basket.", "The ball is in the basket.", "ou"), c("It's on the box.", "The ball is on the box.", "ou")], { montre: ["The ball is in the basket.", "ou"] }),
+      q("Dov'è il gatto?|Où est le chat ?|¿Dónde está el gato?", [c("È sotto la sedia.", "The cat is under the chair.", "ou"), c("È sulla sedia.", "The cat is on the chair.", "ou")], { montre: ["The cat is under the chair.", "ou"] }),
+      q("Dov'è la palla?|Où est le ballon ?|¿Dónde está la pelota?", [c("È nel cestino.", "The ball is in the basket.", "ou"), c("È sulla scatola.", "The ball is on the box.", "ou")], { montre: ["The ball is in the basket.", "ou"] }),
     ],
   },
   {
-    id: "aimes", titreIt: "Do you like…?", titreFr: "Tu aimes… ?", titreEs: "¿Te gusta…?", emoji: "❤️",
-    repliques: r(["L|Do you like pizza?|Tu aimes la pizza ?|¿Te gusta la pizza?", "M|Yes, I do! I like pizza.|Oui ! J'aime la pizza.|¡Sí! Me gusta la pizza.", "L|Do you like onions?|Tu aimes les oignons ?|¿Te gustan las cebollas?", "M|No, I don't.|Non, je n'aime pas ça.|No, no me gustan.", "L|I like ice cream.|Moi, j'aime la glace.|A mí me gusta el helado.", "M|Me too!|Moi aussi !|¡A mí también!"]),
+    id: "aimes", titreIt: "Ti piace…?", titreFr: "Tu aimes… ?", titreEs: "¿Te gusta…?", emoji: "❤️",
+    repliques: r(["L|Ti piace la pizza?|Tu aimes la pizza ?|¿Te gusta la pizza?", "M|Sì! Mi piace la pizza.|Oui ! J'aime la pizza.|¡Sí! Me gusta la pizza.", "L|Ti piacciono le cipolle?|Tu aimes les oignons ?|¿Te gustan las cebollas?", "M|No, per niente.|Non, je n'aime pas ça.|No, no me gustan.", "L|A me piace il gelato.|Moi, j'aime la glace.|A mí me gusta el helado.", "M|Anche a me!|Moi aussi !|¡A mí también!"]),
     questions: [
-      q("Do you like chocolate?|Tu aimes le chocolat ?|¿Te gusta el chocolate?", [c("Yes, I do!", "Yes", "politesse"), c("No, I don't.", "No", "politesse")], { montre: ["chocolate", "gouter"], libre: true }),
-      q("Do you like spiders?|Tu aimes les araignées ?|¿Te gustan las arañas?", [c("Yes, I do!", "Yes", "politesse"), c("No, I don't.", "No", "politesse")], { montre: ["spider", "petites-betes"], libre: true }),
-      q("Do you like apples?|Tu aimes les pommes ?|¿Te gustan las manzanas?", [c("Yes, I do!", "Yes", "politesse"), c("No, I don't.", "No", "politesse")], { montre: ["apple", "fruits"], libre: true }),
+      q("Ti piace il cioccolato?|Tu aimes le chocolat ?|¿Te gusta el chocolate?", [c("Sì, tanto!", "Yes", "politesse"), c("No, per niente.", "No", "politesse")], { montre: ["chocolate", "gouter"], libre: true }),
+      q("Ti piacciono i ragni?|Tu aimes les araignées ?|¿Te gustan las arañas?", [c("Sì, tanto!", "Yes", "politesse"), c("No, per niente.", "No", "politesse")], { montre: ["spider", "petites-betes"], libre: true }),
+      q("Ti piacciono le mele?|Tu aimes les pommes ?|¿Te gustan las manzanas?", [c("Sì, tanto!", "Yes", "politesse"), c("No, per niente.", "No", "politesse")], { montre: ["apple", "fruits"], libre: true }),
     ],
   },
   {
-    id: "sais", titreIt: "Can you…?", titreFr: "Tu sais… ?", titreEs: "¿Sabes…?", emoji: "💪",
-    repliques: r(["L|Can you jump?|Tu sais sauter ?|¿Sabes saltar?", "M|Yes, I can! Look!|Oui ! Regarde !|¡Sí! ¡Mira!", "L|Can you swim?|Tu sais nager ?|¿Sabes nadar?", "M|No, I can't.|Non, je ne sais pas.|No, no sé.", "L|I can sing. La, la, la!|Moi, je sais chanter. La, la, la !|Yo sé cantar. ¡La, la, la!", "M|Very good, Lily!|Très bien, Lily !|¡Muy bien, Lily!"]),
+    id: "sais", titreIt: "Sai…?", titreFr: "Tu sais… ?", titreEs: "¿Sabes…?", emoji: "💪",
+    repliques: r(["L|Sai saltare?|Tu sais sauter ?|¿Sabes saltar?", "M|Sì! Guarda!|Oui ! Regarde !|¡Sí! ¡Mira!", "L|Sai nuotare?|Tu sais nager ?|¿Sabes nadar?", "M|No, non lo so fare.|Non, je ne sais pas.|No, no sé.", "L|Io so cantare. La, la, la!|Moi, je sais chanter. La, la, la !|Yo sé cantar. ¡La, la, la!", "M|Brava, Lily!|Très bien, Lily !|¡Muy bien, Lily!"]),
     questions: [
-      q("Can you jump?|Tu sais sauter ?|¿Sabes saltar?", [c("Yes, I can!", "Yes", "politesse"), c("No, I can't.", "No", "politesse")], { montre: ["jump", "verbes"], libre: true }),
-      q("Can you sing?|Tu sais chanter ?|¿Sabes cantar?", [c("Yes, I can!", "Yes", "politesse"), c("No, I can't.", "No", "politesse")], { montre: ["sing", "verbes"], libre: true }),
-      q("Can you swim?|Tu sais nager ?|¿Sabes nadar?", [c("Yes, I can!", "Yes", "politesse"), c("No, I can't.", "No", "politesse")], { montre: ["I can swim.", "je-peux"], libre: true }),
+      q("Sai saltare?|Tu sais sauter ?|¿Sabes saltar?", [c("Sì, lo so fare!", "Yes", "politesse"), c("No, non lo so fare.", "No", "politesse")], { montre: ["jump", "verbes"], libre: true }),
+      q("Sai cantare?|Tu sais chanter ?|¿Sabes cantar?", [c("Sì, lo so fare!", "Yes", "politesse"), c("No, non lo so fare.", "No", "politesse")], { montre: ["sing", "verbes"], libre: true }),
+      q("Sai nuotare?|Tu sais nager ?|¿Sabes nadar?", [c("Sì, lo so fare!", "Yes", "politesse"), c("No, non lo so fare.", "No", "politesse")], { montre: ["I can swim.", "je-peux"], libre: true }),
     ],
   },
   {
-    id: "meteo", titreIt: "What's the weather like?", titreFr: "Quel temps fait-il ?", titreEs: "¿Qué tiempo hace?", emoji: "🌦️",
-    repliques: r(["L|Look outside! What's the weather like?|Regarde dehors ! Quel temps fait-il ?|¡Mira fuera! ¿Qué tiempo hace?", "M|It's sunny.|Il y a du soleil.|Hace sol.", "L|Let's go to the park!|Allons au parc !|¡Vamos al parque!", "M|Oh no! Now it's rainy.|Oh non ! Maintenant il pleut.|¡Oh, no! Ahora llueve.", "L|Put on your coat!|Mets ton manteau !|¡Ponte el abrigo!"]),
+    id: "meteo", titreIt: "Che tempo fa?", titreFr: "Quel temps fait-il ?", titreEs: "¿Qué tiempo hace?", emoji: "🌦️",
+    repliques: r(["L|Guarda fuori! Che tempo fa?|Regarde dehors ! Quel temps fait-il ?|¡Mira fuera! ¿Qué tiempo hace?", "M|C'è il sole.|Il y a du soleil.|Hace sol.", "L|Andiamo al parco!|Allons au parc !|¡Vamos al parque!", "M|Oh no! Adesso piove.|Oh non ! Maintenant il pleut.|¡Oh, no! Ahora llueve.", "L|Metti il cappotto!|Mets ton manteau !|¡Ponte el abrigo!"]),
     questions: [
-      q("What's the weather like?|Quel temps fait-il ?|¿Qué tiempo hace?", [c("It's rainy.", "rainy", "meteo"), c("It's sunny.", "sunny", "meteo"), c("It's snowy.", "snowy", "meteo")], { montre: ["rainy", "meteo"] }),
-      q("What's the weather like?|Quel temps fait-il ?|¿Qué tiempo hace?", [c("It's snowy.", "snowy", "meteo"), c("It's windy.", "windy", "meteo"), c("It's sunny.", "sunny", "meteo")], { montre: ["snowy", "meteo"] }),
+      q("Che tempo fa?|Quel temps fait-il ?|¿Qué tiempo hace?", [c("Piove.", "rainy", "meteo"), c("C'è il sole.", "sunny", "meteo"), c("Nevica.", "snowy", "meteo")], { montre: ["rainy", "meteo"] }),
+      q("Che tempo fa?|Quel temps fait-il ?|¿Qué tiempo hace?", [c("Nevica.", "snowy", "meteo"), c("C'è vento.", "windy", "meteo"), c("C'è il sole.", "sunny", "meteo")], { montre: ["snowy", "meteo"] }),
     ],
   },
   {
-    id: "magasin", titreIt: "At the shop", titreFr: "Au magasin", titreEs: "En la tienda", emoji: "🛒",
-    repliques: r(["M|Hello!|Bonjour !|¡Hola!", "L|Hello! Can I have an apple, please?|Bonjour ! Je peux avoir une pomme, s'il vous plaît ?|¡Hola! ¿Me da una manzana, por favor?", "M|Here you are.|Tiens, voilà.|Aquí tienes.", "L|Thank you!|Merci !|¡Gracias!", "M|You're welcome! Goodbye!|De rien ! Au revoir !|¡De nada! ¡Adiós!", "L|Goodbye!|Au revoir !|¡Adiós!"]),
+    id: "magasin", titreIt: "Al negozio", titreFr: "Au magasin", titreEs: "En la tienda", emoji: "🛒",
+    repliques: r(["M|Ciao!|Bonjour !|¡Hola!", "L|Ciao! Una mela, per favore.|Bonjour ! Je peux avoir une pomme, s'il vous plaît ?|¡Hola! ¿Me da una manzana, por favor?", "M|Ecco a te.|Tiens, voilà.|Aquí tienes.", "L|Grazie!|Merci !|¡Gracias!", "M|Prego! Arrivederci!|De rien ! Au revoir !|¡De nada! ¡Adiós!", "L|Arrivederci!|Au revoir !|¡Adiós!"]),
     questions: [
-      q("Here you are.|Tiens, voilà.|Aquí tienes.", [c("Thank you!", "Thank you!", "politesse"), c("No", "No", "politesse"), c("Good night!", "Good night!", "temps")]),
-      q("Thank you!|Merci !|¡Gracias!", [c("You're welcome!", "You're welcome!", "politesse2"), c("Sorry", "Sorry", "politesse2"), c("Hello!", "Hello!", "politesse")]),
-      q("Hello! What do you want?|Bonjour ! Qu'est-ce que tu veux ?|¡Hola! ¿Qué quieres?", [c("Can I have a banana, please?", "banana", "fruits"), c("Can I have an apple, please?", "apple", "fruits"), c("Can I have a cake, please?", "cake", "gouter")], { montre: ["banana", "fruits"] }),
+      q("Ecco a te.|Tiens, voilà.|Aquí tienes.", [c("Grazie!", "Thank you!", "politesse"), c("No", "No", "politesse"), c("Buonanotte!", "Good night!", "temps")]),
+      q("Grazie!|Merci !|¡Gracias!", [c("Prego!", "You're welcome!", "politesse2"), c("Scusa", "Sorry", "politesse2"), c("Ciao!", "Hello!", "politesse")]),
+      q("Ciao! Che cosa vuoi?|Bonjour ! Qu'est-ce que tu veux ?|¡Hola! ¿Qué quieres?", [c("Una banana, per favore.", "banana", "fruits"), c("Una mela, per favore.", "apple", "fruits"), c("Una torta, per favore.", "cake", "gouter")], { montre: ["banana", "fruits"] }),
     ],
   },
   {
-    id: "parc", titreIt: "At the park", titreFr: "Au parc", titreEs: "En el parque", emoji: "🛝",
-    repliques: r(["L|Let's play!|On joue !|¡Vamos a jugar!", "M|Yes! I have a ball.|Oui ! J'ai un ballon.|¡Sí! Tengo una pelota.", "L|Catch!|Attrape !|¡Cógela!", "M|Oh! Sorry!|Oh ! Pardon !|¡Oh! ¡Perdón!", "L|It's OK.|Ce n'est pas grave.|No pasa nada.", "M|I'm thirsty.|J'ai soif.|Tengo sed.", "L|Here. Drink some water.|Tiens. Bois un peu d'eau.|Toma. Bebe un poco de agua."]),
+    id: "parc", titreIt: "Al parco", titreFr: "Au parc", titreEs: "En el parque", emoji: "🛝",
+    repliques: r(["L|Giochiamo!|On joue !|¡Vamos a jugar!", "M|Sì! Ho una palla.|Oui ! J'ai un ballon.|¡Sí! Tengo una pelota.", "L|Prendi!|Attrape !|¡Cógela!", "M|Oh! Scusa!|Oh ! Pardon !|¡Oh! ¡Perdón!", "L|Non fa niente.|Ce n'est pas grave.|No pasa nada.", "M|Ho sete.|J'ai soif.|Tengo sed.", "L|Tieni. Bevi un po' d'acqua.|Tiens. Bois un peu d'eau.|Toma. Bebe un poco de agua."]),
     questions: [
-      q("Let's play!|On joue !|¡Vamos a jugar!", [c("Yes!", "Yes", "politesse"), c("Good night!", "Good night!", "temps")]),
-      q("I'm thirsty.|J'ai soif.|Tengo sed.", [c("Drink some water.", "water", "gouter"), c("Put on your coat!", "coat", "vetements"), c("Brush your teeth!", "brush my teeth", "verbes")]),
+      q("Giochiamo!|On joue !|¡Vamos a jugar!", [c("Sì!", "Yes", "politesse"), c("Buonanotte!", "Good night!", "temps")]),
+      q("Ho sete.|J'ai soif.|Tengo sed.", [c("Bevi un po' d'acqua.", "water", "gouter"), c("Metti il cappotto!", "coat", "vetements"), c("Lavati i denti!", "brush my teeth", "verbes")]),
     ],
   },
   {
-    id: "table", titreIt: "At the table", titreFr: "À table", titreEs: "En la mesa", emoji: "🍽️",
-    repliques: r(["M|I'm hungry!|J'ai faim !|¡Tengo hambre!", "L|Do you want some soup?|Tu veux de la soupe ?|¿Quieres sopa?", "M|Yes, please!|Oui, s'il te plaît !|¡Sí, por favor!", "L|Here you are.|Tiens, voilà.|Aquí tienes.", "M|Thank you! Mmm, it's good!|Merci ! Miam, c'est bon !|¡Gracias! ¡Mmm, qué rico!", "L|Do you want some more?|Tu en veux encore ?|¿Quieres más?", "M|No, thank you.|Non, merci.|No, gracias."]),
+    id: "table", titreIt: "A tavola", titreFr: "À table", titreEs: "En la mesa", emoji: "🍽️",
+    repliques: r(["M|Ho fame!|J'ai faim !|¡Tengo hambre!", "L|Vuoi un po' di zuppa?|Tu veux de la soupe ?|¿Quieres sopa?", "M|Sì, grazie!|Oui, s'il te plaît !|¡Sí, por favor!", "L|Ecco a te.|Tiens, voilà.|Aquí tienes.", "M|Grazie! Mmm, che buono!|Merci ! Miam, c'est bon !|¡Gracias! ¡Mmm, qué rico!", "L|Ne vuoi ancora?|Tu en veux encore ?|¿Quieres más?", "M|No, grazie.|Non, merci.|No, gracias."]),
     questions: [
-      q("Do you want some cake?|Tu veux du gâteau ?|¿Quieres tarta?", [c("Yes, please!", "Yes", "politesse"), c("No, thank you.", "No", "politesse")], { montre: ["cake", "gouter"], libre: true }),
-      q("I'm hungry!|J'ai faim !|¡Tengo hambre!", [c("Do you want some bread?", "bread", "aliments"), c("Put on your shoes!", "shoes", "vetements"), c("Good night!", "Good night!", "temps")]),
+      q("Vuoi un po' di torta?|Tu veux du gâteau ?|¿Quieres tarta?", [c("Sì, grazie!", "Yes", "politesse"), c("No, grazie.", "No", "politesse")], { montre: ["cake", "gouter"], libre: true }),
+      q("Ho fame!|J'ai faim !|¡Tengo hambre!", [c("Vuoi un po' di pane?", "bread", "aliments"), c("Metti le scarpe!", "shoes", "vetements"), c("Buonanotte!", "Good night!", "temps")]),
     ],
   },
   {
-    id: "dodo", titreIt: "Good night!", titreFr: "Bonne nuit !", titreEs: "¡Buenas noches!", emoji: "🌙",
-    repliques: r(["M|I'm tired.|J'ai sommeil.|Tengo sueño.", "L|It's night. Look at the moon!|C'est la nuit. Regarde la lune !|Es de noche. ¡Mira la luna!", "M|Brush your teeth!|Brosse-toi les dents !|¡Cepíllate los dientes!", "L|OK!|D'accord !|¡Vale!", "M|Good night, Lily!|Bonne nuit, Lily !|¡Buenas noches, Lily!", "L|Good night, Max! Sweet dreams!|Bonne nuit, Max ! Fais de beaux rêves !|¡Buenas noches, Max! ¡Dulces sueños!"]),
+    id: "dodo", titreIt: "Buonanotte!", titreFr: "Bonne nuit !", titreEs: "¡Buenas noches!", emoji: "🌙",
+    repliques: r(["M|Ho sonno.|J'ai sommeil.|Tengo sueño.", "L|È notte. Guarda la luna!|C'est la nuit. Regarde la lune !|Es de noche. ¡Mira la luna!", "M|Lavati i denti!|Brosse-toi les dents !|¡Cepíllate los dientes!", "L|Va bene!|D'accord !|¡Vale!", "M|Buonanotte, Lily!|Bonne nuit, Lily !|¡Buenas noches, Lily!", "L|Buonanotte, Max! Sogni d'oro!|Bonne nuit, Max ! Fais de beaux rêves !|¡Buenas noches, Max! ¡Dulces sueños!"]),
     questions: [
-      q("Good night!|Bonne nuit !|¡Buenas noches!", [c("Good night!", "Good night!", "temps"), c("Good morning!", "Good morning!", "temps"), c("Hello!", "Hello!", "politesse")]),
-      q("What is it?|Qu'est-ce que c'est ?|¿Qué es?", [c("It's the moon.", "moon", "temps"), c("It's the sun.", "sun", "temps"), c("It's a star.", "star", "temps")], { montre: ["moon", "temps"] }),
+      q("Buonanotte!|Bonne nuit !|¡Buenas noches!", [c("Buonanotte!", "Good night!", "temps"), c("Buongiorno!", "Good morning!", "temps"), c("Ciao!", "Hello!", "politesse")]),
+      q("Che cos'è?|Qu'est-ce que c'est ?|¿Qué es?", [c("È la luna.", "moon", "temps"), c("È il sole.", "sun", "temps"), c("È una stella.", "star", "temps")], { montre: ["moon", "temps"] }),
     ],
   },
 ];

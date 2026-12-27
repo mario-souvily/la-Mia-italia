@@ -68,16 +68,16 @@ ok(distincts([...TOUS_LES_MOTS, ...TOUS_LES_MOTS], 9999).length <= TOUS_LES_MOTS
 
 // Bilan
 const jour = (d: number) => `2026-12-${d}`;
-const pb = { lecons: {}, mots: { cat: { ok: 3, ko: 0 } }, jours: [jour(20), jour(24), jour(25), jour(10)], journal: { [jour(10)]: { lecons: 5, ok: ["lion"], ko: [] }, [jour(20)]: { lecons: 1, ok: ["cat", "red"], ko: ["dog"] }, [jour(25)]: { lecons: 2, ok: ["dog", "apple"], ko: ["one", "red"] } } };
+const pb = { lecons: {}, mots: { gatto: { ok: 3, ko: 0 } }, jours: [jour(20), jour(24), jour(25), jour(10)], journal: { [jour(10)]: { lecons: 5, ok: ["leone"], ko: [] }, [jour(20)]: { lecons: 1, ok: ["gatto", "rosso"], ko: ["cane"] }, [jour(25)]: { lecons: 2, ok: ["cane", "mela"], ko: ["uno", "rosso"] } } };
 const bl = bilanSemaine(pb, new Date(2026, 11, 25), () => 0.3);
 ok(bl.jours === 3 && bl.lecons === 3, `jours ${bl.jours} leçons ${bl.lecons}`);
-ok(bl.acquis.map((m) => m.it).sort().join() === "apple,cat,dog", bl.acquis.map((m) => m.it).join());
-ok(bl.bloquent.map((m) => m.it).sort().join() === "one,red");
+ok(bl.acquis.map((m) => m.it).sort().join() === "cane,gatto,mela", bl.acquis.map((m) => m.it).join());
+ok(bl.bloquent.map((m) => m.it).sort().join() === "rosso,uno");
 ok(bl.phrases.length === 3 && new Set(bl.phrases.map((x) => x.it)).size === 3);
 const vide = bilanSemaine({ lecons: {}, mots: {}, jours: [] }, new Date(2026, 11, 25));
 ok(vide.jours === 0 && vide.phrases.length === 0 && vide.acquis.length === 0);
-ok(bilanSemaine({ lecons: {}, mots: { cat: { ok: 2, ko: 0 } }, jours: [] }).phrases.length === 1, "phrases de secours avec les mots connus");
-for (const m of TOUS_LES_MOTS) { const ph = phrasePour(m); ok(ph.it.includes(m.it.replace(/\bmy\b/g, "your")) || ph.it.toLowerCase().includes(m.it.toLowerCase()), m.it); ok(!/undefined/.test(ph.it + ph.fr) && !ph.it.includes("("), ph.fr); }
+ok(bilanSemaine({ lecons: {}, mots: { gatto: { ok: 2, ko: 0 } }, jours: [] }).phrases.length === 1, "phrases de secours avec les mots connus");
+for (const m of TOUS_LES_MOTS) { const ph = phrasePour(m); ok(ph.it.includes(m.it) || ph.it.toLowerCase().includes(m.it.toLowerCase()), m.it); ok(!/undefined/.test(ph.it + ph.fr) && !ph.it.includes("("), ph.fr); }
 ok(ILES.length > 0);
 
 // Navigation
@@ -122,7 +122,7 @@ for (const animal of ANIMAUX) for (const couleur of ["pink", "purple", "green", 
     ok(tout.includes("Léa") && !/content |contente|fatigué|heureux|heureuse/.test(tout), "français sans genre : " + h.id);
   }
 ok(amiFr({ animal: "unicorn", couleur: "purple" }) === "la licorne violette" && amiFr({ animal: "bee", couleur: "green" }) === "l'abeille verte" && amiFr({ animal: "cat", couleur: "blue" }) === "le chat bleu");
-for (const h of HISTOIRES_PERSO) { ok(h.pages.length <= 6 && !!h.pages[h.pages.length - 1].dire); for (const pg of h.pages) for (const [mot, cat] of pg.images) ok(mot === "@ami" || TOUS_LES_MOTS.some((m) => m.it === mot && m.cat === cat), `image inconnue ${mot}|${cat} dans ${h.id}`); }
+for (const h of HISTOIRES_PERSO) { ok(h.pages.length <= 6 && !!h.pages[h.pages.length - 1].dire); for (const pg of h.pages) for (const [mot, cat] of pg.images) ok(mot === "@ami" || TOUS_LES_MOTS.some((m) => m.img === mot && m.cat === cat), `image inconnue ${mot}|${cat} dans ${h.id}`); }
 // Mot du jour : fichier du widget à jour, même mot toute la journée, tous différents d'un jour à l'autre
 const liste = listeMotsDuJour();
 ok(JSON.stringify(liste.map(({ it, fr, image }) => ({ it, fr, image }))) + "\n" === readFileSync(new URL("../public/mot-du-jour.json", import.meta.url), "utf8"), "public/mot-du-jour.json n'est pas à jour : lance npx tsx scripts/mot-du-jour.ts");

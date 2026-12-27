@@ -37,7 +37,7 @@ export function Chasse({ enfant }: { enfant: string }) {
     lire();
     const p = lireProgres(enfant);
     const fini = chasseDuJour(p).length >= MISSIONS_PAR_JOUR;
-    const t = setTimeout(() => direSuite(fini ? [[tr("Bravo, tu as tout trouvé aujourd'hui ! Reviens demain."), tr.langue]] : [[tr("Voici ta chasse au trésor. Cherche dans la maison, et montre à un parent !"), tr.langue], ["Treasure hunt!", "it"]]), 400);
+    const t = setTimeout(() => direSuite(fini ? [[tr("Bravo, tu as tout trouvé aujourd'hui ! Reviens demain."), tr.langue]] : [[tr("Voici ta chasse au trésor. Cherche dans la maison, et montre à un parent !"), tr.langue], ["Caccia al tesoro!", "it"]]), 400);
     return () => clearTimeout(t);
   }, [enfant, lire]);
   if (profil === undefined || !missions) return <main className="min-h-screen bg-[#FFF6D6]" />;
@@ -51,7 +51,7 @@ export function Chasse({ enfant }: { enfant: string }) {
     if (gain > 1) {
       sonFin();
       setFete(true);
-      void direSuite([[tr("Bravo ! Tu as trouvé les trois trésors !"), tr.langue], ["Well done!", "it"]]);
+      void direSuite([[tr("Bravo ! Tu as trouvé les trois trésors !"), tr.langue], ["Ben fatto!", "it"]]);
     } else {
       sonBravo();
       void direSuite([[x.mot.it, "it"]]);
@@ -63,7 +63,7 @@ export function Chasse({ enfant }: { enfant: string }) {
       {fete && <Celebration niveau={3} />}
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[28px] text-encre">Treasure hunt</h1>
+        <h1 className="titre text-[28px] text-encre">Caccia al tesoro</h1>
         <span className="titre h-[52px] px-4 rounded-full bg-white shadow-[0_4px_0_#F1DFA0] text-[20px] text-encre flex items-center" data-faits={faits.length}>
           {faits.length} / {MISSIONS_PAR_JOUR}
         </span>
@@ -80,10 +80,10 @@ export function Chasse({ enfant }: { enfant: string }) {
               <div className="flex items-center gap-3">
                 <BoutonSon taille={52} onClick={() => direSuite(voixMission(x, mode === "it"))} etiquette="Réécouter la mission" />
                 {fait ? (
-                  <span className="titre text-[20px] text-feuille">✓ Found!</span>
+                  <span className="titre text-[20px] text-feuille">✓ Trovato!</span>
                 ) : (
                   <button type="button" onClick={() => valider(x)} className="titre h-[52px] px-5 rounded-full bg-feuille shadow-[0_5px_0_#1C6646] text-white text-[19px] active:translate-y-1">
-                    ✓ Found it!
+                    ✓ Trovato!
                   </button>
                 )}
               </div>
@@ -93,10 +93,10 @@ export function Chasse({ enfant }: { enfant: string }) {
       })}
       {tout && (
         <div className="flex flex-col items-center gap-3 mt-2">
-          <p className="titre text-[26px] text-feuille text-center">All found! + 5 ⭐</p>
+          <p className="titre text-[26px] text-feuille text-center">Tutto trovato! + 5 ⭐</p>
           <p className="text-[15px] font-bold text-[#8A6A00] text-center">{tr("Bravo ! De nouveaux trésors t'attendent demain.")}</p>
           <Link href={`/maison/${enfant}/`} className="titre h-[60px] px-8 rounded-full bg-[#26875C] shadow-[0_6px_0_#1C6646] text-white text-[22px] flex items-center">
-            🏠 My house
+            🏠 La mia casa
           </Link>
         </div>
       )}

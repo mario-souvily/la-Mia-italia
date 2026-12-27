@@ -2,7 +2,7 @@
 /**
  * SectionBilan.tsx — Espace parent : « Bilan de la semaine » de chaque enfant (ADR-027, calcul dans bilan.ts).
  * Pour les 7 derniers jours : jours joués, leçons finies, mots acquis, mots qui bloquent, et trois phrases
- * anglaises à dire à la maison (avec bouton pour les écouter). Texte en français : c'est pour le parent.
+ * italiennes à dire à la maison (avec bouton pour les écouter). Texte en français : c'est pour le parent.
  */
 import { traduction } from "@/metier/langue";
 import { useTr } from "@/donnees/useTr";

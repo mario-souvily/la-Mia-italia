@@ -1,9 +1,9 @@
 "use client";
 /**
- * Fiches.tsx — « Fiches à imprimer » (espace parent, ADR-035) : pour continuer l'anglais sans écran.
- *   - Cartes de mots : les mots d'une île, une image et le mot anglais par carte, à découper (jeu de memory, loto,
+ * Fiches.tsx — « Fiches à imprimer » (espace parent, ADR-035) : pour continuer l'italien sans écran.
+ *   - Cartes de mots : les mots d'une île, une image et le mot italien par carte, à découper (jeu de memory, loto,
  *     affichage dans la chambre) ;
- *   - Coloriages : les six dessins du jeu de coloriage, avec leurs consignes en anglais ;
+ *   - Coloriages : les six dessins du jeu de coloriage, avec leurs consignes en italien ;
  *   - Écriture : les lettres en gris clair, à repasser au crayon.
  * IMPRESSION : bouton « Imprimer » (imprimer.ts : service d'impression d'Android, ou boîte du navigateur sur PC).
  * Mise en page papier : classes « feuille » et « non-imprime », règles @media print de globals.css.

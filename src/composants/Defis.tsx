@@ -36,7 +36,7 @@ export function Defis({ enfant }: { enfant: string }) {
   }, [lire]);
   useEffect(() => {
     const s = semaineDe(lireProgres(enfant));
-    const t = setTimeout(() => direSuite(s.reussie && !s.reclamee ? [[tr("Bravo ! Tu as réussi tes trois défis. Touche la médaille !"), tr.langue]] : [[tr("Voici tes défis de la semaine."), tr.langue], ["My challenges!", "it"]]), 400);
+    const t = setTimeout(() => direSuite(s.reussie && !s.reclamee ? [[tr("Bravo ! Tu as réussi tes trois défis. Touche la médaille !"), tr.langue]] : [[tr("Voici tes défis de la semaine."), tr.langue], ["Le mie sfide!", "it"]]), 400);
     return () => clearTimeout(t);
   }, [enfant]);
   if (profil === undefined || !semaine) return <main className="min-h-screen bg-[#EAF6FF]" />;
@@ -46,7 +46,7 @@ export function Defis({ enfant }: { enfant: string }) {
     if (!semaine || !semaine.reussie || !reclamerMedaille(enfant, semaine.id)) return;
     sonFin();
     setFete(true);
-    void direSuite([[tr("Bravo ! Voici ta médaille de la semaine !"), tr.langue], ["A medal for you!", "it"]]);
+    void direSuite([[tr("Bravo ! Voici ta médaille de la semaine !"), tr.langue], ["Una medaglia per te!", "it"]]);
   }
 
   return (
@@ -54,7 +54,7 @@ export function Defis({ enfant }: { enfant: string }) {
       {fete && <Celebration niveau={3} />}
       <div className="self-stretch flex items-center justify-between">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[28px] text-encre">My challenges</h1>
+        <h1 className="titre text-[28px] text-encre">Le mie sfide</h1>
         <span className="titre h-[52px] px-4 rounded-full bg-white shadow-[0_4px_0_#CFE3F5] text-[20px] text-encre flex items-center" aria-label={`${semaine.medailles} médailles`} data-medailles={semaine.medailles}>
           🏅 {semaine.medailles}
         </span>
@@ -79,14 +79,14 @@ export function Defis({ enfant }: { enfant: string }) {
         );
       })}
       {semaine.reclamee ? (
-        <p className="titre text-[24px] text-feuille text-center" data-etat="reclamee">🏅 Medal won this week!</p>
+        <p className="titre text-[24px] text-feuille text-center" data-etat="reclamee">🏅 Medaglia vinta questa settimana!</p>
       ) : (
         <button type="button" disabled={!semaine.reussie} onClick={reclamer} data-etat={semaine.reussie ? "prete" : "attente"} className="titre w-full h-[72px] rounded-full bg-[#F5C842] shadow-[0_7px_0_#C9A227] text-encre text-[24px] disabled:opacity-40 disabled:shadow-none active:translate-y-1">
-          🏅 {semaine.reussie ? `Get my medal! + ${ETOILES_MEDAILLE} ⭐` : "Finish the 3 challenges"}
+          🏅 {semaine.reussie ? `La mia medaglia! + ${ETOILES_MEDAILLE} ⭐` : "Finisci le 3 sfide"}
         </button>
       )}
       <section className="self-stretch bg-white rounded-[28px] p-4 flex flex-col gap-3 shadow-[0_6px_0_#CFE3F5]">
-        <h2 className="titre text-[20px] text-encre">Rare gifts</h2>
+        <h2 className="titre text-[20px] text-encre">Regali rari</h2>
         {mode !== "it" && <p className="text-[14px] font-bold text-[#3D5A78] -mt-2">{tr("Des cadeaux rares pour la maison de ton ami, à gagner avec tes médailles.")}</p>}
         <div className="grid grid-cols-3 gap-3">
           {RARES.map((r) => {
@@ -101,7 +101,7 @@ export function Defis({ enfant }: { enfant: string }) {
           })}
         </div>
         <Link href={`/maison/${enfant}/`} className="titre self-center h-[52px] px-6 rounded-full bg-[#26875C] shadow-[0_5px_0_#1C6646] text-white text-[19px] flex items-center">
-          🏠 My house
+          🏠 La mia casa
         </Link>
       </section>
     </main>

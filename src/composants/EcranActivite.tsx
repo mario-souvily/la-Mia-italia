@@ -78,7 +78,7 @@ export function EcranActivite({ enfant, id }: { enfant: string; id: string }) {
           rejouer={() => { setPartie(partie + 1); setEtoiles(null); }}
         />
       )}
-      {etoiles !== null && !compagnon && <Link href={carte}>Map</Link>}
+      {etoiles !== null && !compagnon && <Link href={carte}>Mappa</Link>}
     </main>
   );
 }

@@ -10,7 +10,7 @@ const nunito = Nunito({ variable: "--font-texte", subsets: ["latin"], weight: ["
 
 export const metadata: Metadata = {
   title: "La mia Italia",
-  description: "Apprendre l’anglais en s’amusant",
+  description: "Apprendre l’italien en s’amusant",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1, userScalable: false, viewportFit: "cover" };

@@ -1,6 +1,6 @@
 "use client";
 /**
- * Carte.tsx — « Where to? » : les îles (catégories) et leurs leçons.
+ * Carte.tsx — « Dove andiamo? » : les îles (catégories) et leurs leçons.
  * Une leçon s'ouvre quand la précédente a au moins une étoile (vocabulaire.ts, estOuverte) :
  * l'enfant avance du plus facile au plus difficile. Les leçons faites peuvent être refaites.
  * La prochaine leçon à faire est mise en avant et la carte défile jusqu'à elle.
@@ -60,7 +60,7 @@ export function Carte({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#BFE6F5] flex flex-col items-center px-4 pt-5 pb-10 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between sticky top-[env(safe-area-inset-top)] z-10 bg-[#BFE6F5]/90 py-2">
         <BoutonRetour vers={`/enfant/${enfant}/`} />
-        <h1 className="titre text-[32px] text-encre">Where to?</h1>
+        <h1 className="titre text-[32px] text-encre">Dove andiamo?</h1>
         <Link href={`/compagnon/${enfant}/`} aria-label="Changer de compagnon" className="w-[56px] h-[56px] rounded-full bg-white flex items-center justify-center shadow-[0_4px_0_#9ACFE3]">
           {compagnon && <CompagnonHabille animal={compagnon.animal} couleur={hexDe(compagnon.couleur)} taille={46} accessoires={accessoiresPortes(progres)} />}
         </Link>
@@ -71,12 +71,12 @@ export function Carte({ enfant }: { enfant: string }) {
       <div className="grid grid-cols-3 gap-2 self-stretch">
         {(
           [
-            [`/histoires/${enfant}/`, "📖", "Stories", "#7E57C2", "#4E3496"],
-            [`/jeux/${enfant}/`, "🎮", "Games", "#F08A3C", "#B85F1C"],
-            [`/chasse/${enfant}/`, "🔎", "Treasure hunt", "#E0A100", "#A87900"],
-            [`/maison/${enfant}/`, "🏠", "My house", "#26875C", "#1C6646"],
-            [`/album/${enfant}/`, "📒", "Stickers", "#EC407A", "#AD1457"],
-            [`/defis/${enfant}/`, "🏅", "Challenges", "#3B82F6", "#2563C7"],
+            [`/histoires/${enfant}/`, "📖", "Storie", "#7E57C2", "#4E3496"],
+            [`/jeux/${enfant}/`, "🎮", "Giochi", "#F08A3C", "#B85F1C"],
+            [`/chasse/${enfant}/`, "🔎", "Caccia al tesoro", "#E0A100", "#A87900"],
+            [`/maison/${enfant}/`, "🏠", "La mia casa", "#26875C", "#1C6646"],
+            [`/album/${enfant}/`, "📒", "Figurine", "#EC407A", "#AD1457"],
+            [`/defis/${enfant}/`, "🏅", "Sfide", "#3B82F6", "#2563C7"],
           ] as const
         ).map(([vers, emoji, nom, fond, ombre]) => (
           <Link key={vers} href={vers} className="titre h-[80px] rounded-[24px] text-white flex flex-col items-center justify-center gap-0.5 active:translate-y-1" style={{ background: fond, boxShadow: `0 6px 0 ${ombre}` }}>
@@ -86,12 +86,12 @@ export function Carte({ enfant }: { enfant: string }) {
         ))}
       </div>
       <p className="titre text-[18px] text-[#1F4E6B] -mb-2" data-etoiles={solde(progres)}>
-        ⭐ {solde(progres)} · {motsAppris} words
+        ⭐ {solde(progres)} · {motsAppris} parole
       </p>
 
       {/* Les niveaux (ADR-032) : un onglet par niveau, plus les îles de saison. */}
       <div className="self-stretch grid grid-cols-5 gap-1.5" role="tablist" aria-label="Niveaux">
-        {[...NIVEAUX.map((n) => ({ n: n.n as number, emoji: n.emoji, nom: n.titreIt })), { n: 0, emoji: saison[0]?.emoji ?? "🎉", nom: "Seasons" }].map((n) => {
+        {[...NIVEAUX.map((n) => ({ n: n.n as number, emoji: n.emoji, nom: n.titreIt })), { n: 0, emoji: saison[0]?.emoji ?? "🎉", nom: "Le stagioni" }].map((n) => {
           const ferme = n.n > 0 && !niveauOuvert(n.n, progres.lecons, toutOuvert);
           return (
             <button key={n.n} type="button" role="tab" aria-selected={niveauVu === n.n} data-niveau={n.n} onClick={() => setOnglet(n.n)} className={`titre min-h-[64px] rounded-[18px] px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 leading-none ${niveauVu === n.n ? "bg-[#123A63] text-white shadow-[0_4px_0_#0B2743]" : "bg-white text-encre shadow-[0_4px_0_#9ACFE3]"} ${n.n === 0 && saison.length ? "ring-2 ring-[#F5C842]" : ""}`}>
@@ -155,7 +155,7 @@ export function Carte({ enfant }: { enfant: string }) {
           </section>
         );
       })}
-      {!prochaine && <p className="titre text-[24px] text-encre text-center">You finished everything! 🎉</p>}
+      {!prochaine && <p className="titre text-[24px] text-encre text-center">Hai finito tutto! 🎉</p>}
     </main>
   );
 }

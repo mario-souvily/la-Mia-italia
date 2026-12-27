@@ -7,7 +7,7 @@
  * - chaque mot de la leçon est demandé une fois ; un mot raté revient à la fin (une seule fois de plus) ;
  * - des mots déjà appris reviennent (rappel espacé) : 1 au niveau « petit », 2 au niveau « grand ».
  * Les intrus viennent de la même île d'abord (plus difficile à distinguer), puis de tout le vocabulaire.
- * Deux mots ayant la même image, ou le même mot anglais, ne sont jamais proposés ensemble.
+ * Deux mots ayant la même image, ou le même mot italien, ne sont jamais proposés ensemble.
  */
 import { imageDe } from "@/contenus/images";
 import { LECONS, TOUS_LES_MOTS, ileDe, type Lecon, type Mot } from "@/contenus/vocabulaire";
@@ -40,7 +40,7 @@ export function nombreDeChoix(niveau: Niveau, ileCle: string | null): number {
 export function questionPour(mot: Mot, n: number, ileCle: string | null): Question {
   const proches = ileCle ? (ileDe(ileCle)?.lecons.flatMap((l) => l.mots) ?? []) : [];
   const vus = new Set([signature(mot)]);
-  const motsVus = new Set([mot.it.toLowerCase()]); // jamais deux fois le même mot anglais (orange couleur / fruit)
+  const motsVus = new Set([mot.it.toLowerCase()]); // jamais deux fois le même mot italien (orange couleur / fruit)
   const intrus: Mot[] = [];
   for (const m of [...melanger(proches), ...melanger(TOUS_LES_MOTS)]) {
     if (intrus.length >= n - 1) break;

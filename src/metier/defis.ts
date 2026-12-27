@@ -55,9 +55,9 @@ export function semaineDe(p: Progres, maintenant = new Date()): Semaine {
   }
   const joues = jours.filter((j) => (p.jours ?? []).includes(j)).length;
   const defis: Defi[] = [
-    { cle: "jours", emoji: "📅", it: `Play ${JOURS_BUT} days`, fr: `Joue ${JOURS_BUT} jours cette semaine`, es: `Juega ${JOURS_BUT} días esta semana`, fait: Math.min(joues, JOURS_BUT), but: JOURS_BUT },
-    { cle: "lecons", emoji: "🏝️", it: `Finish ${LECONS_BUT} lessons`, fr: `Termine ${LECONS_BUT} leçons`, es: `Termina ${LECONS_BUT} lecciones`, fait: Math.min(lecons, LECONS_BUT), but: LECONS_BUT },
-    { cle: "mots", emoji: "⭐", it: `Get ${MOTS_BUT} words right`, fr: `Réussis ${MOTS_BUT} mots différents`, es: `Acierta ${MOTS_BUT} palabras diferentes`, fait: Math.min(mots.size, MOTS_BUT), but: MOTS_BUT },
+    { cle: "jours", emoji: "📅", it: `Gioca ${JOURS_BUT} giorni`, fr: `Joue ${JOURS_BUT} jours cette semaine`, es: `Juega ${JOURS_BUT} días esta semana`, fait: Math.min(joues, JOURS_BUT), but: JOURS_BUT },
+    { cle: "lecons", emoji: "🏝️", it: `Finisci ${LECONS_BUT} lezioni`, fr: `Termine ${LECONS_BUT} leçons`, es: `Termina ${LECONS_BUT} lecciones`, fait: Math.min(lecons, LECONS_BUT), but: LECONS_BUT },
+    { cle: "mots", emoji: "⭐", it: `Indovina ${MOTS_BUT} parole`, fr: `Réussis ${MOTS_BUT} mots différents`, es: `Acierta ${MOTS_BUT} palabras diferentes`, fait: Math.min(mots.size, MOTS_BUT), but: MOTS_BUT },
   ];
   const trophees = p.trophees ?? [];
   return { id: jours[0], defis, reussie: defis.every((d) => d.fait >= d.but), reclamee: trophees.includes(jours[0]), medailles: trophees.length };

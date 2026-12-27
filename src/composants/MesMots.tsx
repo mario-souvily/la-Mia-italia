@@ -65,7 +65,7 @@ export function MesMots({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-[#FFF1E2] flex flex-col items-center px-5 pt-5 pb-8 gap-5 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center justify-between gap-3">
         <BoutonRetour vers={menu} />
-        <span className="titre text-[20px] text-[#8A4B14] text-center">📸 My family words</span>
+        <span className="titre text-[20px] text-[#8A4B14] text-center">📸 Le parole della mia famiglia</span>
         <span className="w-[52px]" />
       </div>
       {mots.length === 0 && <p className="text-[18px] font-bold text-center mt-10 text-[#8A4B14]">{tr("Pas encore de mots. Demande à papa ou maman d'en ajouter dans l'espace parent !")}</p>}
@@ -88,11 +88,11 @@ export function MesMots({ enfant }: { enfant: string }) {
             <BoutonSon taille={72} onClick={() => direSuite([[mot.it, "it"]], 0.6)} etiquette="Écouter lentement" />
             {etape.i + 1 < mots.length ? (
               <button type="button" onClick={() => setEtape({ nom: "decouverte", i: etape.i + 1 })} className="titre flex-1 h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px] active:translate-y-1">
-                Next →
+                Avanti →
               </button>
             ) : mots.length >= 2 ? (
               <button type="button" onClick={lancerJeu} className="titre flex-1 h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px] active:translate-y-1">
-                Let&apos;s play!
+                Giochiamo!
               </button>
             ) : (
               <span className="flex-1" />
@@ -122,7 +122,7 @@ export function MesMots({ enfant }: { enfant: string }) {
           compagnon={compagnon}
           accessoires={accessoires}
           carte={menu}
-          retour="Games"
+          retour="Giochi"
           message={tr("+ {0} ⭐ pour la maison de ton ami !", etape.etoiles)}
           rejouer={() => {
             setPartie(partie + 1);

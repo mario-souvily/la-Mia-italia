@@ -1,6 +1,6 @@
 # La mia Italia
 
-Appli d'apprentissage de l'anglais pour les enfants de Mario (4 ans et bientôt 6 ans), d'abord niveaux
+Appli d'apprentissage de l'italien pour les enfants de Mario (4 ans et bientôt 6 ans), d'abord niveaux
 Découverte (3-5 ans) et Construction (6-8 ans). Étude de conception : document « La mia Italia —
 Étude de conception (phase 1) ».
 
@@ -10,7 +10,7 @@ Une seule base de code, trois façons de l'ouvrir (ADR-001) :
 | --- | --- |
 | Téléphone Android | APK construit par GitHub Actions, installé à la main (sans Play Store) |
 | PC de la maison | la même appli dans Chrome, installée comme appli (PWA) |
-| Clara | plaque « Anglais », appli en plein écran en mode enfant |
+| Clara | plaque « Italien », appli en plein écran en mode enfant |
 
 ## État
 

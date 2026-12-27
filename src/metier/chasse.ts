@@ -2,7 +2,7 @@
  * chasse.ts — La chasse au trésor du jour (ADR-030, idée 1 retenue par Mario le 25/12/2026).
  *
  * PRINCIPE : chaque jour, trois missions à faire EN VRAI dans la maison (« Find something red! », « Show me your
- * nose! », « Let's find: socks! »). L'enfant cherche, un parent valide d'un appui. L'anglais sort de l'écran.
+ * nose! », « Let's find: socks! »). L'enfant cherche, un parent valide d'un appui. L'italien sort de l'écran.
  * - Les missions sont les mêmes toute la journée pour un enfant (tirage fixé par la date et la clé de l'enfant),
  *   et changent le lendemain.
  * - On pioche d'abord dans les mots APPRIS des catégories qu'on trouve dans une maison ; s'il en manque, on
@@ -32,11 +32,11 @@ export interface Mission {
 const frSimple = (m: Mot) => m.fr.replace(/\s*\(.*\)/, "");
 const esSimple = (m: Mot) => (m.es ?? m.fr).replace(/\s*\(.*\)/, "");
 export function missionPour(m: Mot): Mission {
-  if (m.cat === "couleurs") return { mot: m, it: `Find something ${m.it}!`, fr: `Trouve quelque chose de cette couleur : ${frSimple(m)} !`, es: `Busca algo de este color: ${esSimple(m)}.` };
-  if (m.cat === "corps") return { mot: m, it: `Show me your ${m.it}!`, fr: `Montre-moi : ${frSimple(m)} !`, es: `Enséñame: ${esSimple(m)}.` };
-  return { mot: m, it: `Let's find: ${m.it}!`, fr: `Cherche dans la maison : ${frSimple(m)} !`, es: `Busca por la casa: ${esSimple(m)}.` };
+  if (m.cat === "couleurs") return { mot: m, it: `Trova qualcosa di colore ${m.it}!`, fr: `Trouve quelque chose de cette couleur : ${frSimple(m)} !`, es: `Busca algo de este color: ${esSimple(m)}.` };
+  if (m.cat === "corps") return { mot: m, it: `Fammi vedere: ${m.it}!`, fr: `Montre-moi : ${frSimple(m)} !`, es: `Enséñame: ${esSimple(m)}.` };
+  return { mot: m, it: `Cerchiamo: ${m.it}!`, fr: `Cherche dans la maison : ${frSimple(m)} !`, es: `Busca por la casa: ${esSimple(m)}.` };
 }
-/** Ce que dit la voix pour une mission (français d'abord, sauf si l'enfant est passé aux consignes en anglais). */
+/** Ce que dit la voix pour une mission (français d'abord, sauf si l'enfant est passé aux consignes en italien). */
 export const voixMission = (x: Mission, italienSeul: boolean): [string, Langue][] => (italienSeul ? [[x.it, "it"]] : [langueFamille() === "es" ? [x.es, "es"] : [x.fr, "fr"], [x.it, "it"]]);
 
 /** Petit générateur pseudo-aléatoire reproductible (même graine = même suite). */

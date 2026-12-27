@@ -81,7 +81,7 @@ export function JeuGlisser({ manches, mode = "fr", onFin }: { manches: Mot[][]; 
           <span key={i} className={`h-3 flex-1 rounded-full ${i < n ? "bg-feuille" : i === n ? "bg-[#F08A3C]" : "bg-white"}`} />
         ))}
       </div>
-      <h1 className="titre text-[30px] leading-none text-encre text-center">Drag the word!</h1>
+      <h1 className="titre text-[30px] leading-none text-encre text-center">Trascina la parola!</h1>
       {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Touche un mot pour l'écouter, puis glisse-le sur le bon dessin.")}</p>}
       <div className={`grid gap-3 w-full ${dessins.length > 2 ? "grid-cols-3" : "grid-cols-2"}`}>
         {dessins.map((m) => {
