@@ -559,9 +559,10 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **L'identifiant public devient définitif à la première publication sur Google Play** : il peut encore changer d'ici là, plus après.
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
 
-## ADR-041 — Voix italienne : essais du 27/12/2026 et voix proposée (À CONFIRMER À L'OREILLE PAR MARIO)
+## ADR-041 — Voix italienne : Serena seule, pour tout (essais du 27/12/2026, choix de Mario après écoute)
 
-- **Proposition** : voix principale **Piper `it_IT-serena-medium`** (voix de femme). Pour Max, dans les dialogues (il ne dit que des phrases) : **Kokoro `im_nicola`** (voix d'homme). Rien n'est encore fabriqué : `public/voix/` contient toujours la voix anglaise, et il n'y a pas de textes italiens à dire.
+- **Décision de Mario (27/12/2026, après écoute des fichiers d'essai)** : UNE SEULE voix, **Piper `it_IT-serena-medium`** (voix de femme), pour tout : mots, phrases, histoires, et les deux personnages des dialogues (Lily et Max). Pas de Kokoro, pas de voix d'homme. Rien n'est encore fabriqué : `public/voix/` contient toujours la voix anglaise, et il n'y a pas de textes italiens à dire.
+- **Conséquence à traiter dans les dialogues** : Lily et Max ont la même voix. L'écran doit montrer qui parle (il le fait déjà : bulle et personnage). Si cela ne suffit pas à l'usage, rends la voix de Max un peu plus grave à la fabrication (même modèle, son retouché) : n'ajoute pas un second moteur.
 - **Essais** (mêmes règles que l'ADR-031 : 30 mots isolés et 6 phrases, réécoutés par Whisper « small » en italien ; script `scripts/voix/essai_voix_italien.py`) :
 
   | Voix | Mots reconnus | Phrases reconnues | Licence |
@@ -577,4 +578,4 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Licence de Serena, lue le 27/12/2026** : modèle publié dans `rhasspy/piper-voices` ; entraîné sur le jeu de données `committa/serena-synthetic-it-27h`, **CC BY 4.0**. C'est une voix **synthétique** (fabriquée avec Qwen3-TTS à partir d'un extrait de référence lui-même synthétique, d'après sa fiche), pas la voix d'une comédienne. La diffusion dans une appli publique est permise avec un crédit dans la page Crédits (PAS ENCORE AJOUTÉ : la page cite encore la voix anglaise).
 - **Alternatives écartées** : paola (libre de tout crédit, mais 17/30 sur les mots isolés) ; serena-high (deux fois plus lourde à faire tourner et moins bien reconnue) ; riccardo pour Max (qualité « x_low », 12/30, licence à relire) ; une seule voix pour Lily et Max (on ne saurait plus qui parle).
 - **Limites** : personne n'a écouté ces voix à l'oreille avant Mario ; la reconnaissance vocale ne juge ni l'accent ni le naturel ; il n'existe aucune voix d'homme italienne de bonne qualité sur les mots isolés, donc Max ne doit dire QUE des phrases ; Kokoro n'a été essayé que par `kokoro-onnx` (fichiers pris sur `huggingface.co/fastrtc/kokoro-onnx`).
-- **NE PAS REVENIR SUR CE CHOIX sans validation humaine** une fois que Mario l'aura confirmé. Ne change ni de moteur ni de voix sans refaire les essais.
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.** Ne change ni de moteur ni de voix sans refaire les essais.
