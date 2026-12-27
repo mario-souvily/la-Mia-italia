@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Identité visuelle (maquettes « My Little English World — maquettes ») */
+@theme inline {
+  --font-titre: var(--font-titre);
+  --font-texte: var(--font-texte);
+  --color-ciel: #eaf6ff;
+  --color-encre: #123a63;
+  --color-corail: #d9512f;
+  --color-corail-ombre: #a93a20;
+  --color-feuille: #26875c;
+  --color-feuille-ombre: #1c6646;
+  --color-lilas: #f4eeff;
+}
+
+body {
+  background: #eaf6ff;
+  color: #123a63;
+  font-family: var(--font-texte), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  /* APK Android 15+ : l'appli s'affiche sous la barre d'état ; on laisse la place. */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  user-select: none;
+  touch-action: manipulation; /* pas d'attente « double-tap » : les boutons répondent tout de suite */
+  overscroll-behavior: none;
+}
+
+/* Fluidité (25/12/2026) : chaque écran apparaît en fondu court au lieu de « sauter ». */
+@keyframes apparait {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+main { animation: apparait 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}
+
+.titre {
+  font-family: var(--font-titre), system-ui, sans-serif;
+  font-weight: 800;
+}
+
+@keyframes secoue {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@keyframes saute {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.saute { animation: saute 1.6s ease-in-out infinite; }
+
+/* Fin de jeu à 1 étoile (Bravo.tsx) : de petits cœurs qui montent doucement, sans feu d'artifice. */
+@keyframes flotte {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-190px) scale(1.1); opacity: 0; }
+}
+.coeur-flotte { animation: flotte 3.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .coeur-flotte { animation: none; opacity: 0; }
+}
+
+/* Pages légales (confidentialité, crédits) : texte courant lisible, sélectionnable. */
+.mentions { font-size: 16px; line-height: 1.55; -webkit-user-select: text; user-select: text; }
+.mentions h2 { font-family: var(--font-titre), sans-serif; font-size: 20px; line-height: 1.2; margin-top: 6px; }
+.mentions ul { list-style: disc; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ---------- Tous les écrans (ADR-037) ----------
+   L'appli est dessinée pour un téléphone de 360 à 430 px de large (colonne de 520 px au plus). Plutôt que de refaire
+   chaque écran pour les tablettes, on AGRANDIT TOUT d'un même facteur quand l'écran est plus grand (zoom), et on
+   réduit un peu sur les très petits téléphones. Les seuils regardent la largeur ET la hauteur, pour qu'un écran
+   reste entier en mode paysage. NE REMPLACE PAS ce zoom par des tailles en dur écran par écran.
+   PIÈGE : zoom agrandit aussi les hauteurs « 100vh » ; les écrans utilisent min-height (pas height) : au pire, un
+   peu de fond en plus à faire défiler, jamais de contenu coupé. */
+@media (max-width: 349px) { html { zoom: 0.88; } }
+@media (min-width: 600px) and (min-height: 800px) { html { zoom: 1.2; } }
+@media (min-width: 740px) and (min-height: 950px) { html { zoom: 1.4; } }
+@media (min-width: 900px) and (min-height: 1150px) { html { zoom: 1.7; } }
+@media (min-width: 1000px) and (min-height: 700px) and (max-height: 949px) { html { zoom: 1.12; } }
+
+/* ---------- Impression des fiches (Fiches.tsx, ADR-035) ---------- */
+@media print {
+  html { zoom: 1 !important; }
+  body { background: #fff !important; }
+  .non-imprime { display: none !important; }
+  main { background: #fff !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; }
+  .feuille { break-after: page; border-radius: 0 !important; padding: 0 !important; }
+  .feuille:last-child { break-after: auto; }
+  .carte { break-inside: avoid; }
+  @page { margin: 12mm; }
+}
