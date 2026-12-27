@@ -3,10 +3,10 @@
  *
  * QUATRE NIVEAUX, dans l'ordre où on apprend une langue : écouter et comprendre des mots, puis de petites phrases,
  * puis parler (questions et réponses), puis lire et écrire.
- *   1. « My first words »      : un mot, une image (vocabulaire.ts, niveau 1)          — dès 3 ans
- *   2. « My little sentences » : groupes de mots et phrases courtes (vocabulaire.ts, niveau 2)
- *   3. « Let's talk! »         : dialogues et « À toi » (dialogues.ts)
- *   4. « Read and write »      : premiers sons, tracer les lettres, épeler, lire, construire une phrase — 6-8 ans
+ *   1. « Le mie prime parole »      : un mot, une image (vocabulaire.ts, niveau 1)          — dès 3 ans
+ *   2. « Le mie piccole frasi » : groupes de mots et phrases courtes (vocabulaire.ts, niveau 2)
+ *   3. « Parliamo! »         : dialogues et « À toi » (dialogues.ts)
+ *   4. « Leggo e scrivo »      : premiers sons, tracer les lettres, épeler, lire, construire une phrase — 6-8 ans
  * plus les îles de saison (bonus, toujours ouvertes).
  *
  * DEUX SORTES D'ÉTAPES :
@@ -58,15 +58,15 @@ export interface Groupe {
 }
 
 export const NIVEAUX = [
-  { n: 1, titreIt: "My first words", titreFr: "Mes premiers mots", titreEs: "Mis primeras palabras", emoji: "🌱" },
-  { n: 2, titreIt: "My little sentences", titreFr: "Mes petites phrases", titreEs: "Mis frases cortas", emoji: "🧩" },
-  { n: 3, titreIt: "Let's talk!", titreFr: "Je parle", titreEs: "Hablo", emoji: "💬" },
-  { n: 4, titreIt: "Read and write", titreFr: "Je lis et j'écris", titreEs: "Leo y escribo", emoji: "✏️" },
+  { n: 1, titreIt: "Le mie prime parole", titreFr: "Mes premiers mots", titreEs: "Mis primeras palabras", emoji: "🌱" },
+  { n: 2, titreIt: "Le mie piccole frasi", titreFr: "Mes petites phrases", titreEs: "Mis frases cortas", emoji: "🧩" },
+  { n: 3, titreIt: "Parliamo!", titreFr: "Je parle", titreEs: "Hablo", emoji: "💬" },
+  { n: 4, titreIt: "Leggo e scrivo", titreFr: "Je lis et j'écris", titreEs: "Leo y escribo", emoji: "✏️" },
 ] as const;
 
-/** Retrouve un mot du vocabulaire : m("cat", "animaux"). Erreur au build si le mot n'existe pas (faute de frappe). */
+/** Retrouve un mot du vocabulaire par sa CLÉ D'IMAGE (ancien mot anglais, ADR-042) : m("cat", "animaux") donne « gatto ». Erreur au build si le mot n'existe pas (faute de frappe). */
 function m(it: string, cat: string): Mot {
-  const mot = ILES.find((i) => i.cle === cat)?.lecons.flatMap((l) => l.mots).find((x) => x.it === it);
+  const mot = ILES.find((i) => i.cle === cat)?.lecons.flatMap((l) => l.mots).find((x) => x.img === it);
   if (!mot) throw new Error(`parcours.ts : mot inconnu « ${it} » dans « ${cat} »`);
   return mot;
 }
@@ -74,47 +74,58 @@ const liste = (texte: string): Mot[] => texte.split(",").map((x) => { const [it,
 
 /* ---------- Niveau 3 : dialogues ---------- */
 const GROUPES_DIALOGUES: [string, string, string, string, string, string, string[]][] = [
-  ["rencontre", "Hello, friends!", "Faire connaissance", "Conocerse", "#FF9F6B", "👋", ["bonjour", "age", "cava"]],
-  ["decouvrir", "Look!", "Regarde !", "¡Mira!", "#5BA8F0", "🔎", ["quest", "couleur", "combien", "ou"]],
-  ["moi", "About me", "Je parle de moi", "Hablo de mí", "#EC407A", "🙋", ["aimes", "sais", "meteo"]],
-  ["sorties", "Out and about", "Dans la vie de tous les jours", "En el día a día", "#26875C", "🛒", ["magasin", "parc", "table", "dodo"]],
+  ["rencontre", "Ciao, amici!", "Faire connaissance", "Conocerse", "#FF9F6B", "👋", ["bonjour", "age", "cava"]],
+  ["decouvrir", "Guarda!", "Regarde !", "¡Mira!", "#5BA8F0", "🔎", ["quest", "couleur", "combien", "ou"]],
+  ["moi", "Parlo di me", "Je parle de moi", "Hablo de mí", "#EC407A", "🙋", ["aimes", "sais", "meteo"]],
+  ["sorties", "In giro", "Dans la vie de tous les jours", "En el día a día", "#26875C", "🛒", ["magasin", "parc", "table", "dodo"]],
 ];
 
 /* ---------- Niveau 4 : lire et écrire ---------- */
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const paquets = <T,>(l: T[], n: number): T[][] => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, i * n + n));
-/** Premiers sons : on entend le mot, on choisit sa première lettre. Mots dont la première lettre se prononce « comme attendu ». */
+/**
+ * Les listes ci-dessous désignent les mots par leur CLÉ D'IMAGE (ancien mot anglais, ADR-042), suivie de « @catégorie » :
+ * « cat@animaux » est le mot « gatto ». Le mot italien est écrit en commentaire au bout de chaque ligne.
+ * Elles ont été REFAITES pour l'italien le 27/12/2026 (celles de l'appli d'anglais étaient choisies pour l'anglais).
+ */
+/**
+ * Premiers sons : on entend le mot, on choisit sa première lettre. Dans chaque groupe, cinq premières lettres DIFFÉRENTES.
+ * À ÉVITER en italien : un mot qui commence par H (muette), par « sc », « gn », « gl » (deux lettres pour un son) ou par
+ * une lettre accentuée.
+ */
 const SONS = [
-  "sun@temps, apple@fruits, tiger@sauvages, pig@ferme, banana@fruits",
-  "milk@gouter, nose@corps, dog@animaux, fish@animaux, hat@vetements",
-  "goat@ferme, cat@animaux, key@maison, lion@sauvages, rabbit@animaux",
-  "bed@maison, egg@aliments, juice@gouter, water@gouter, zebra@sauvages",
-  "octopus@mer, yellow@couleurs, window@maison, carrot@legumes, monkey@sauvages",
-  "train@transports, duck@ferme, horse@ferme, frog@petites-betes, lemon@fruits",
+  "sun@temps, apple@fruits, tiger@sauvages, banana@fruits, moon@temps", // sole, mela, tigre, banana, luna
+  "milk@gouter, nose@corps, dog@animaux, fish@animaux, frog@petites-betes", // latte, naso, cane, pesce, rana
+  "cat@animaux, goat@ferme, butterfly@petites-betes, lion@sauvages, grapes@fruits", // gatto, capra, farfalla, leone, uva
+  "bed@maison, egg@aliments, juice@gouter, water@gouter, zebra@sauvages", // letto, uovo, succo, acqua, zebra
+  "bear@sauvages, green@couleurs, window@maison, carrot@legumes, elephant@sauvages", // orso, verde, finestra, carota, elefante
+  "train@transports, duck@ferme, horse@ferme, red@couleurs, lemon@fruits", // treno, anatra, cavallo, rosso, limone
 ];
+/** Épeler : des mots courts, de plus en plus longs (3 lettres, puis 4, puis 5 et plus), SANS accent ni apostrophe. */
 const EPELER = [
-  "cat@animaux, dog@animaux, sun@temps, bed@maison",
-  "hat@vetements, pig@ferme, bus@transports, egg@aliments",
-  "red@couleurs, six@chiffres, ten@chiffres, box@objets",
-  "bag@objets, cup@repas, key@maison, bee@petites-betes",
-  "fish@animaux, milk@gouter, blue@couleurs, frog@petites-betes",
-  "book@objets, door@maison, star@temps, moon@temps",
-  "cake@gouter, bird@animaux, duck@ferme, nose@corps",
-  "apple@fruits, green@couleurs, horse@ferme, bread@aliments",
+  "one@chiffres, two@chiffres, three@chiffres, six@chiffres", // uno, due, tre, sei
+  "blue@couleurs, grapes@fruits, bee@petites-betes, nose@corps", // blu, uva, ape, naso
+  "dog@animaux, apple@fruits, sun@temps, moon@temps", // cane, mela, sole, luna
+  "house@maison, bread@aliments, frog@petites-betes, mouse@animaux", // casa, pane, rana, topo
+  "bear@sauvages, wolf@sauvages, pear@fruits, rice@aliments", // orso, lupo, pera, riso
+  "cat@animaux, fish@animaux, book@objets, milk@gouter", // gatto, pesce, libro, latte
+  "red@couleurs, green@couleurs, train@transports, cake@gouter", // rosso, verde, treno, torta
+  "bed@maison, door@maison, star@temps, horse@ferme", // letto, porta, stella, cavallo
 ];
 const LIRE = [
-  "cat@animaux, sun@temps, red@couleurs, dog@animaux, hat@vetements",
-  "bus@transports, egg@aliments, pig@ferme, bed@maison, box@objets",
-  "fish@animaux, milk@gouter, book@objets, moon@temps, frog@petites-betes",
-  "apple@fruits, horse@ferme, green@couleurs, bread@aliments, water@gouter",
-  "banana@fruits, rabbit@animaux, yellow@couleurs, monkey@sauvages, carrot@legumes",
-  "a red apple@couleur-nom, a black cat@couleur-nom, three cats@combien, two dogs@combien",
-  "I like pizza.@j-aime, I can jump.@je-peux, I see a star.@je-vois, I'm happy.@je-suis",
+  "cat@animaux, sun@temps, red@couleurs, dog@animaux, moon@temps", // gatto, sole, rosso, cane, luna
+  "grapes@fruits, apple@fruits, bread@aliments, house@maison, bear@sauvages", // uva, mela, pane, casa, orso
+  "fish@animaux, milk@gouter, book@objets, star@temps, frog@petites-betes", // pesce, latte, libro, stella, rana
+  "horse@ferme, green@couleurs, train@transports, water@gouter, cake@gouter", // cavallo, verde, treno, acqua, torta
+  "banana@fruits, rabbit@animaux, yellow@couleurs, monkey@sauvages, carrot@legumes", // banana, coniglio, giallo, scimmia, carota
+  "a red apple@couleur-nom, a black cat@couleur-nom, three cats@combien, two dogs@combien", // una mela rossa, un gatto nero, tre gatti, due cani
+  "I like pizza.@j-aime, I can jump.@je-peux, I see a star.@je-vois, I'm happy.@je-suis", // Mi piace la pizza. So saltare. Vedo una stella. Sono felice.
   "The cat is on the chair.@ou, The ball is in the basket.@ou, I don't like soup.@j-aime, I see the moon.@je-vois",
 ];
+// Remettre des mots en ordre : des phrases d'AU MOINS 3 mots (« So correre. » n'en a que deux : trop facile).
 const PHRASES = [
-  "I like apples.@j-aime, I can run.@je-peux, I see a bird.@je-vois, I'm happy.@je-suis",
-  "I like ice cream.@j-aime, I can sing.@je-peux, I see the moon.@je-vois, I don't like onions.@j-aime",
+  "I like apples.@j-aime, I see a train.@je-vois, I see a bird.@je-vois, I like chocolate.@j-aime", // Mi piacciono le mele. Vedo un treno. Vedo un uccello. Mi piace il cioccolato.
+  "I like ice cream.@j-aime, I see a butterfly.@je-vois, I see the moon.@je-vois, I don't like onions.@j-aime",
   "The cat is on the chair.@ou, The ball is in the basket.@ou, The mouse is under the bed.@ou, I see a rainbow.@je-vois",
 ];
 
@@ -139,11 +150,11 @@ export const activiteDe = (id: string) => ACTIVITES.find((a) => a.id === id);
 
 const etapesDe = (cle: string): Etape[] => ACTIVITES.filter((a) => a.groupe === cle).map((a) => ({ id: a.id, numero: a.numero, type: "activite" as const }));
 const GROUPES_LECTURE: [string, string, string, string, string, string][] = [
-  ["sons", "First sounds", "Les premiers sons", "Los primeros sonidos", "#EF5350", "👂"],
-  ["tracer", "Write the letters", "J'écris les lettres", "Escribo las letras", "#7E57C2", "✍️"],
-  ["epeler", "Spell the word", "J'écris les mots", "Escribo las palabras", "#26A69A", "🔡"],
-  ["lire", "Read", "Je lis", "Leo", "#F08A3C", "📖"],
-  ["phrase", "Make a sentence", "Je construis une phrase", "Construyo una frase", "#3B82F6", "🧱"],
+  ["sons", "I primi suoni", "Les premiers sons", "Los primeros sonidos", "#EF5350", "👂"],
+  ["tracer", "Scrivo le lettere", "J'écris les lettres", "Escribo las letras", "#7E57C2", "✍️"],
+  ["epeler", "Scrivo le parole", "J'écris les mots", "Escribo las palabras", "#26A69A", "🔡"],
+  ["lire", "Leggo", "Je lis", "Leo", "#F08A3C", "📖"],
+  ["phrase", "Costruisco una frase", "Je construis une phrase", "Construyo una frase", "#3B82F6", "🧱"],
 ];
 
 /** Tous les groupes (îles) du parcours, dans l'ordre : niveaux 1 à 4, puis les îles de saison. */

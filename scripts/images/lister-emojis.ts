@@ -11,7 +11,7 @@ for (const ile of ILES)
         if ((specDe(ile.cle, m.it) ?? "").split("|").length !== 2) continue; // exemple = un mot existant : son image existe déjà
         i = i.exemple;
       }
-      if (i.type === "emoji" && aUneImage(m.it, ile.cle)) r[`${ile.cle}|${m.it}`] = i.valeur;
-      else if (i.type === "animal" && !(ile.cle === "alphabet")) r[`${ile.cle}|${m.it}`] = `ANIMAL:${i.valeur}`;
+      if (i.type === "emoji" && aUneImage(m.it, ile.cle)) r[`${ile.cle}|${m.img ?? m.it}`] = i.valeur;
+      else if (i.type === "animal" && !(ile.cle === "alphabet")) r[`${ile.cle}|${m.img ?? m.it}`] = `ANIMAL:${i.valeur}`;
     }
 console.log(JSON.stringify(r));

@@ -9,7 +9,7 @@
  * - une leçon = 2 à 4 mots (4 au plus : des enfants de 4 ans retiennent mal davantage d'un coup) ; une catégorie longue est coupée en leçons de taille égale ;
  * - l'identifiant d'une leçon est « <catégorie>-<numéro> » (ex. politesse-1) : il sert dans les adresses
  *   et dans les progrès enregistrés. NE CHANGE PAS ces identifiants sans migrer les progrès.
- * - l'identifiant d'un mot est son texte anglais : il sert dans les progrès (mots réussis / ratés).
+ * - l'identifiant d'un mot est son texte italien : il sert dans les progrès (mots réussis / ratés).
  * Pour ajouter des mots : modifie le fichier JSON ; les leçons se recalculent au build.
  * PIÈGE : ajouter un mot au milieu d'une catégorie redécoupe ses leçons (les étoiles restent attachées
  * aux identifiants, donc une leçon peut sembler « faite » avec un mot nouveau). Ajoute plutôt en fin.
@@ -19,7 +19,14 @@ import brut2 from "../../contenus/niveau-2-phrases.json";
 import saisons from "../../contenus/iles-de-saison.json";
 
 export interface Mot {
+  /** le mot en italien : ce que l'enfant voit, entend et écrit */
   it: string;
+  /**
+   * Clé d'image STABLE (ADR-042) : l'ancien mot anglais du vocabulaire (« cat », « a red apple »). Elle sert à retrouver
+   * l'image (images.ts, images-3d.ts, public/images/mots/) et à désigner un mot dans parcours.ts. NE LA TRADUIS PAS.
+   * Absente (mots de la famille, contes) : la clé est le mot lui-même.
+   */
+  img?: string;
   fr: string;
   /** traduction espagnole (familles hispanophones, ADR-035) */
   es?: string;
@@ -49,38 +56,38 @@ export interface Ile {
   mois?: number[];
 }
 const TITRES_IT: Record<string, [string, string, string]> = {
-  politesse: ["Hello!", "#FF9F6B", "👋"],
-  politesse2: ["Magic words", "#FF8A65", "✨"],
-  presentation: ["Me!", "#F58FB5", "🙋"],
-  couleurs: ["Colours", "#A77BE0", "🎨"],
-  chiffres: ["Numbers", "#5BA8F0", "🔢"],
-  animaux: ["My pets", "#5CC08A", "🐾"],
-  ferme: ["On the farm", "#A1887F", "🐄"],
-  sauvages: ["Wild animals", "#FFA726", "🦁"],
-  mer: ["In the sea", "#26C6DA", "🐬"],
-  "petites-betes": ["Little bugs", "#9CCC65", "🐞"],
-  fruits: ["Fruit", "#F25C54", "🍓"],
-  legumes: ["Vegetables", "#43A047", "🥕"],
-  aliments: ["Food", "#F5A65B", "🍞"],
-  gouter: ["Snack time", "#EC407A", "🍪"],
-  repas: ["At the table", "#8D6E63", "🍽️"],
-  maison: ["Home", "#E07A5F", "🏠"],
-  objets: ["My things", "#4DB6AC", "🎒"],
-  vetements: ["Clothes", "#7E57C2", "👕"],
-  transports: ["Let's go!", "#29B6F6", "🚗"],
-  corps: ["My body", "#F28AB2", "🙌"],
-  famille: ["Family", "#9575CD", "👨‍👩‍👧‍👧"],
-  temps: ["Day and night", "#5C6BC0", "🌙"],
-  meteo: ["Weather", "#4FC3F7", "🌈"],
-  emotions: ["Feelings", "#FFB74D", "😀"],
-  verbes: ["Let's move!", "#66BB6A", "🏃"],
+  politesse: ["Ciao!", "#FF9F6B", "👋"],
+  politesse2: ["Le parole magiche", "#FF8A65", "✨"],
+  presentation: ["Io!", "#F58FB5", "🙋"],
+  couleurs: ["I colori", "#A77BE0", "🎨"],
+  chiffres: ["I numeri", "#5BA8F0", "🔢"],
+  animaux: ["I miei animali", "#5CC08A", "🐾"],
+  ferme: ["In fattoria", "#A1887F", "🐄"],
+  sauvages: ["Gli animali selvaggi", "#FFA726", "🦁"],
+  mer: ["Nel mare", "#26C6DA", "🐬"],
+  "petites-betes": ["Le bestioline", "#9CCC65", "🐞"],
+  fruits: ["La frutta", "#F25C54", "🍓"],
+  legumes: ["La verdura", "#43A047", "🥕"],
+  aliments: ["Il cibo", "#F5A65B", "🍞"],
+  gouter: ["La merenda", "#EC407A", "🍪"],
+  repas: ["A tavola", "#8D6E63", "🍽️"],
+  maison: ["La casa", "#E07A5F", "🏠"],
+  objets: ["Le mie cose", "#4DB6AC", "🎒"],
+  vetements: ["I vestiti", "#7E57C2", "👕"],
+  transports: ["Andiamo!", "#29B6F6", "🚗"],
+  corps: ["Il mio corpo", "#F28AB2", "🙌"],
+  famille: ["La famiglia", "#9575CD", "👨‍👩‍👧‍👧"],
+  temps: ["Giorno e notte", "#5C6BC0", "🌙"],
+  meteo: ["Il tempo", "#4FC3F7", "🌈"],
+  emotions: ["Le emozioni", "#FFB74D", "😀"],
+  verbes: ["Muoviamoci!", "#66BB6A", "🏃"],
   // Îles ajoutées le 26/12/2026 (ADR-032)
-  formes: ["Shapes", "#26A69A", "🔷"],
+  formes: ["Le forme", "#26A69A", "🔷"],
   alphabet: ["ABC", "#EF5350", "🔤"],
-  jours: ["Days of the week", "#5C6BC0", "📅"],
-  ecole: ["At school", "#F9A825", "🏫"],
-  metiers: ["Jobs", "#00897B", "🧑‍🚒"],
-  nombres: ["Numbers 11 to 20", "#5BA8F0", "🔢"],
+  jours: ["I giorni della settimana", "#5C6BC0", "📅"],
+  ecole: ["A scuola", "#F9A825", "🏫"],
+  metiers: ["I mestieri", "#00897B", "🧑‍🚒"],
+  nombres: ["I numeri da 11 a 20", "#5BA8F0", "🔢"],
 };
 
 function decouper<T>(liste: T[], max = 4): T[][] {
@@ -91,7 +98,7 @@ function decouper<T>(liste: T[], max = 4): T[][] {
   return morceaux;
 }
 
-type CategorieBrute = { cle: string; titre: string; titre_es?: string; titre_it?: string; couleur?: string; emoji?: string; ordre: number; mois?: number[]; mots: { it: string; fr: string; es?: string }[] };
+type CategorieBrute = { cle: string; titre: string; titre_es?: string; titre_it?: string; couleur?: string; emoji?: string; ordre: number; mois?: number[]; mots: { it: string; img?: string; fr: string; es?: string }[] };
 const iles = (categories: CategorieBrute[], niveau: 1 | 2, bonus = false): Ile[] =>
   [...categories]
     .sort((a, b) => a.ordre - b.ordre)
@@ -106,7 +113,7 @@ const iles = (categories: CategorieBrute[], niveau: 1 | 2, bonus = false): Ile[]
         emoji,
         niveau,
         ...(bonus ? { bonus: true, mois: c.mois ?? [] } : {}),
-        lecons: decouper(c.mots.map((m) => ({ it: m.it, fr: m.fr, es: m.es, cat: c.cle }))).map((mots, i) => ({ id: `${c.cle}-${i + 1}`, ile: c.cle, numero: i + 1, mots })),
+        lecons: decouper(c.mots.map((m) => ({ it: m.it, img: m.img ?? m.it, fr: m.fr, es: m.es, cat: c.cle }))).map((mots, i) => ({ id: `${c.cle}-${i + 1}`, ile: c.cle, numero: i + 1, mots })),
       };
     });
 /** Toutes les îles « de mots » : niveau 1, puis niveau 2, puis les îles de saison (bonus). */

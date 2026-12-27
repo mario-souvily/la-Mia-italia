@@ -1,5 +1,5 @@
 /**
- * images.ts — L'image de chaque mot, par mot anglais (tel qu'écrit dans contenus/vocabulaire-decouverte.json).
+ * images.ts — L'image de chaque mot, par CLÉ D'IMAGE : l'ancien mot anglais, gardé dans le champ `img` de contenus/*.json (ADR-042).
  *
  * Sortes d'images (voir ImageMot.tsx) :
  * - "fichier" : image 3D réaliste (Fluent Emoji 3D, MIT) dans public/images/mots/, PRIORITAIRE ; elle est
@@ -8,7 +8,7 @@
  * - "chiffre" : le chiffre et autant de points à compter ;
  * - "emoji"   : secours si l'image 3D manque : un emoji (police du système : Noto sur Android, Segoe sur Windows ; aucun fichier à télécharger).
  * Les 9 animaux des compagnons sont dessinés avec Compagnon.tsx pour rester cohérents avec l'écran de choix.
- * PIÈGE : un même mot anglais dans deux catégories (orange) : ajoute son image dans PAR_CATEGORIE.
+ * PIÈGE : un même mot italien dans deux catégories (orange) : ajoute son image dans PAR_CATEGORIE.
  * PIÈGE : un mot ajouté au vocabulaire sans image ici s'affiche avec ⭐ (voir imageDe) — ajoute-le.
  */
 import type { CleAnimal } from "@/metier/compagnons";
@@ -39,8 +39,20 @@ export type Image =
  * Les mots plus anciens n'ont pas ce champ : leur emoji est dans EMOJIS ci-dessous.
  */
 const SPECS: Record<string, string> = {};
-for (const fichier of [niveau1, niveau2, saisons] as { categories: { cle: string; mots: { it: string; image?: string }[] }[] }[])
-  for (const c of fichier.categories) for (const m of c.mots) if (m.image) SPECS[`${c.cle}|${m.it}`] = m.image;
+/**
+ * « catégorie|mot italien » → clé d'image (champ `img` des JSON : l'ancien mot anglais, ADR-042). Toutes les tables de ce
+ * fichier (COULEURS_MOTS, CHIFFRES, EMOJIS, SPECS…), images-3d.ts et les fichiers de public/images/mots/ sont rangés
+ * par cette clé : on a traduit les mots sans refaire une seule image. imageDe() accepte le mot italien OU la clé.
+ */
+const CLES: Record<string, string> = {};
+for (const fichier of [niveau1, niveau2, saisons] as { categories: { cle: string; mots: { it: string; img?: string; image?: string }[] }[] }[])
+  for (const c of fichier.categories)
+    for (const m of c.mots) {
+      CLES[`${c.cle}|${m.it}`] = m.img ?? m.it;
+      if (m.image) SPECS[`${c.cle}|${m.img ?? m.it}`] = m.image;
+    }
+/** La clé d'image d'un mot (italien ou déjà une clé). Sans catégorie (mots des contes) : le mot lui-même. */
+export const cleImage = (it: string, categorie?: string): string => (categorie ? CLES[`${categorie}|${it}`] : undefined) ?? it;
 
 export const COULEURS_MOTS: Record<string, string> = {
   pink: "#F58FB5", purple: "#A77BE0", green: "#3FAE6E", blue: "#4A90E2", yellow: "#F5C842", red: "#E53935",
@@ -100,14 +112,14 @@ const PAR_CATEGORIE: Record<string, Record<string, string>> = {
  * par le compagnon de l'enfant, qui « dit » le pictogramme dans une bulle (choix « 5B », ADR-029).
  */
 const CATEGORIES_PHRASES = ["politesse", "politesse2", "presentation"];
-const estPhrase = (it: string, categorie?: string) => (!!categorie && CATEGORIES_PHRASES.includes(categorie)) || it === "Good morning!" || it === "Good night!";
+const estPhrase = (cle: string, categorie?: string) => (!!categorie && CATEGORIES_PHRASES.includes(categorie)) || cle === "Good morning!" || cle === "Good night!";
 
 /** La spécification d'image écrite dans le JSON (champ `image`), ou undefined : pour scripts/images/lister-emojis.ts. */
-export const specDe = (categorie: string, it: string): string | undefined => SPECS[`${categorie}|${it}`];
+export const specDe = (categorie: string, it: string): string | undefined => SPECS[`${categorie}|${cleImage(it, categorie)}`];
 
 /** `avec3d = false` : l'image « source » (emoji ou dessin), utilisée par scripts/images/lister-emojis.ts. */
 export function imageDe(it: string, categorie?: string, avec3d = true): Image {
-  const cle = it; // les clés sont écrites exactement comme dans le vocabulaire
+  const cle = cleImage(it, categorie); // les tables sont rangées par clé d'image (ancien mot anglais), pas par mot italien
   const base = `${process.env.NEXT_PUBLIC_BASE ?? ""}/images/mots/`;
   const spec = categorie ? SPECS[`${categorie}|${cle}`] : undefined;
   if (spec?.startsWith("FORME:")) return { type: "forme", valeur: spec.slice(6) };
@@ -134,4 +146,7 @@ export function imageDe(it: string, categorie?: string, avec3d = true): Image {
 }
 
 /** Pour les tests : les mots du vocabulaire qui n'ont pas d'image. */
-export const aUneImage = (it: string, categorie?: string) => it in COULEURS_MOTS || it in CHIFFRES || it in ANIMAUX_DESSINES || it in EMOJIS || (!!categorie && `${categorie}|${it}` in SPECS);
+export const aUneImage = (mot: string, categorie?: string) => {
+  const it = cleImage(mot, categorie);
+  return it in COULEURS_MOTS || it in CHIFFRES || it in ANIMAUX_DESSINES || it in EMOJIS || (!!categorie && `${categorie}|${it}` in SPECS);
+};

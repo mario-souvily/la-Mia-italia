@@ -1,6 +1,6 @@
 /**
  * images-3d.ts — FICHIER GÉNÉRÉ par scripts/images/generer_images.py : ne le modifie pas à la main.
- * « catégorie|mot anglais » → fichier dans public/images/mots/ (Fluent Emoji « Color », Microsoft, licence MIT).
+ * « catégorie|mot italien » → fichier dans public/images/mots/ (Fluent Emoji « Color », Microsoft, licence MIT).
  */
 export const IMAGES_3D: Record<string, string> = {
  "aliments|bread": "aliments-bread.webp",
@@ -214,9 +214,6 @@ export const IMAGES_3D: Record<string, string> = {
  "vetements|shoes": "vetements-shoes.webp",
  "vetements|socks": "vetements-socks.webp",
  "vetements|trousers": "vetements-trousers.webp",
- "alphabet|Q is for queen.": "alphabet-q-is-for-queen.webp",
- "alphabet|U is for umbrella.": "alphabet-u-is-for-umbrella.webp",
- "alphabet|V is for van.": "alphabet-v-is-for-van.webp",
  "alphabet|Y is for yo-yo.": "alphabet-y-is-for-yo-yo.webp",
  "combien|eight sweets": "combien-eight-sweets.webp",
  "combien|five stars": "combien-five-stars.webp",
@@ -330,5 +327,9 @@ export const IMAGES_3D: Record<string, string> = {
  "plage|sunglasses": "plage-sunglasses.webp",
  "plage|swimsuit": "plage-swimsuit.webp",
  "ou|The ball is in the basket.": "ou-the-ball-is-in-the-basket.webp",
- "temps|star": "temps-star.webp"
+ "temps|star": "temps-star.webp",
+ "alphabet|H come hotel.": "alphabet-h-come-hotel.webp",
+ "alphabet|I come isola.": "alphabet-i-come-isola.webp",
+ "alphabet|W come würstel.": "alphabet-w-come-wurstel.webp",
+ "alphabet|X è in taxi.": "alphabet-x-e-in-taxi.webp"
 };

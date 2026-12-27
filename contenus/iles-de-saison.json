@@ -8,49 +8,57 @@
    "titre_es": "Halloween",
    "mots": [
     {
-     "it": "ghost",
+     "it": "fantasma",
+     "img": "ghost",
      "fr": "fantôme",
      "es": "fantasma",
      "image": "👻"
     },
     {
-     "it": "bat",
+     "it": "pipistrello",
+     "img": "bat",
      "fr": "chauve-souris",
      "es": "murciélago",
      "image": "🦇"
     },
     {
-     "it": "witch",
+     "it": "strega",
+     "img": "witch",
      "fr": "sorcière",
      "es": "bruja",
      "image": "🧙‍♀️"
     },
     {
-     "it": "owl",
+     "it": "gufo",
+     "img": "owl",
      "fr": "hibou",
      "es": "búho",
      "image": "🦉"
     },
     {
-     "it": "spider web",
+     "it": "ragnatela",
+     "img": "spider web",
      "fr": "toile d'araignée",
      "es": "telaraña",
      "image": "🕸️"
     },
     {
-     "it": "candle",
+     "it": "candela",
+     "img": "candle",
      "fr": "bougie",
      "es": "vela",
      "image": "🕯️"
     },
     {
-     "it": "broom",
+     "it": "scopa",
+     "img": "broom",
      "fr": "balai",
      "es": "escoba",
      "image": "🧹"
     },
     {
-     "it": "mask",
+     "it": "maschera",
+     "img": "mask",
      "fr": "masque",
      "es": "máscara",
      "image": "🎭"
@@ -70,55 +78,63 @@
    "titre_es": "Navidad",
    "mots": [
     {
-     "it": "Christmas tree",
+     "it": "albero di Natale",
+     "img": "Christmas tree",
      "fr": "sapin de Noël",
      "es": "árbol de Navidad",
      "image": "🎄"
     },
     {
-     "it": "present",
+     "it": "regalo",
+     "img": "present",
      "fr": "cadeau",
      "es": "regalo",
      "image": "🎁"
     },
     {
-     "it": "Father Christmas",
+     "it": "Babbo Natale",
+     "img": "Father Christmas",
      "fr": "père Noël",
      "es": "Papá Noel",
      "image": "🎅"
     },
     {
-     "it": "snowman",
+     "it": "pupazzo di neve",
+     "img": "snowman",
      "fr": "bonhomme de neige",
      "es": "muñeco de nieve",
      "image": "⛄"
     },
     {
-     "it": "reindeer",
+     "it": "renna",
+     "img": "reindeer",
      "fr": "renne",
      "es": "reno",
      "image": "🦌"
     },
     {
-     "it": "bell",
+     "it": "campana",
+     "img": "bell",
      "fr": "cloche",
      "es": "campana",
      "image": "🔔"
     },
     {
-     "it": "sleigh",
+     "it": "slitta",
+     "img": "sleigh",
      "fr": "traîneau",
      "es": "trineo",
      "image": "🛷"
     },
     {
-     "it": "elf",
+     "it": "elfo",
+     "img": "elf",
      "fr": "lutin",
      "es": "duende",
      "image": "🧝"
     }
    ],
-   "titre_it": "Christmas",
+   "titre_it": "Natale",
    "couleur": "#C62828",
    "emoji": "🎄",
    "mois": [
@@ -132,49 +148,56 @@
    "titre_es": "Pascua y la primavera",
    "mots": [
     {
-     "it": "bunny",
+     "it": "coniglietto",
+     "img": "bunny",
      "fr": "petit lapin",
      "es": "conejito",
      "image": "🐰"
     },
     {
-     "it": "chick",
+     "it": "pulcino",
+     "img": "chick",
      "fr": "poussin",
      "es": "pollito",
      "image": "🐥"
     },
     {
-     "it": "basket",
+     "it": "cestino",
+     "img": "basket",
      "fr": "panier",
      "es": "cesta",
      "image": "🧺"
     },
     {
-     "it": "flower",
+     "it": "fiore",
+     "img": "flower",
      "fr": "fleur",
      "es": "flor",
      "image": "🌷"
     },
     {
-     "it": "nest",
+     "it": "nido",
+     "img": "nest",
      "fr": "nid",
      "es": "nido",
      "image": "🪺"
     },
     {
-     "it": "garden",
+     "it": "giardino",
+     "img": "garden",
      "fr": "jardin",
      "es": "jardín",
      "image": "🏡"
     },
     {
-     "it": "spring",
+     "it": "primavera",
+     "img": "spring",
      "fr": "printemps",
      "es": "primavera",
      "image": "🌱"
     }
    ],
-   "titre_it": "Easter and spring",
+   "titre_it": "Pasqua e primavera",
    "couleur": "#7CB342",
    "emoji": "🐣",
    "mois": [
@@ -189,49 +212,56 @@
    "titre_es": "El verano en la playa",
    "mots": [
     {
-     "it": "beach",
+     "it": "spiaggia",
+     "img": "beach",
      "fr": "plage",
      "es": "playa",
      "image": "🏖️"
     },
     {
-     "it": "sea",
+     "it": "mare",
+     "img": "sea",
      "fr": "mer",
      "es": "mar",
      "image": "🌊"
     },
     {
-     "it": "shell",
+     "it": "conchiglia",
+     "img": "shell",
      "fr": "coquillage",
      "es": "concha",
      "image": "🐚"
     },
     {
-     "it": "bucket",
+     "it": "secchiello",
+     "img": "bucket",
      "fr": "seau",
      "es": "cubo",
      "image": "🪣"
     },
     {
-     "it": "sunglasses",
+     "it": "occhiali da sole",
+     "img": "sunglasses",
      "fr": "lunettes de soleil",
      "es": "gafas de sol",
      "image": "🕶️"
     },
     {
-     "it": "swimsuit",
+     "it": "costume da bagno",
+     "img": "swimsuit",
      "fr": "maillot de bain",
      "es": "bañador",
      "image": "🩱"
     },
     {
-     "it": "sun cream",
+     "it": "crema solare",
+     "img": "sun cream",
      "fr": "crème solaire",
      "es": "crema solar",
      "image": "🧴"
     }
    ],
-   "titre_it": "Summer at the beach",
+   "titre_it": "L'estate in spiaggia",
    "couleur": "#00ACC1",
    "emoji": "🏖️",
    "mois": [
