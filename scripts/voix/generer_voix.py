@@ -6,12 +6,13 @@ POURQUOI : la synthèse vocale du téléphone change d'un appareil à l'autre et
 veut pas enregistrer les mots lui-même. On génère donc UNE FOIS, sur l'ordinateur, tous les mots et toutes les
 phrases avec une voix de synthèse neuronale libre, puis on embarque les fichiers : même voix partout, hors ligne.
 
-VOIX : Piper (logiciel libre, MIT), modèle « en_GB-aru-medium » (anglais britannique, 12 locuteurs), entraîné sur le
-corpus ARU de l'université de Liverpool, licence CC BY 4.0 → il faut CRÉDITER (page Crédits de l'appli).
-  - voix principale : locutrice n° 6 (voix de femme) ; Max (dialogues) : locuteur n° 3 (voix d'homme).
-CHOIX DU MODÈLE (essais du 26/12/2026, 30 mots isolés, vérifiés par reconnaissance vocale) : Kokoro (bf_emma) 18/30
-avec des bruits parasites au début des mots courts ; Piper cori 18/30, ljspeech 20/30, vctk 21/30, alba 28/30 (accent
-écossais), kristin 27/30 (américaine), aru n° 3 : 29/30, aru n° 6 : 28/30. NE CHANGE PAS de voix sans refaire ces essais.
+VOIX (ADR-041, choix de Mario du 27/12/2026) : Piper, modèle « it_IT-serena-medium » (italien, UNE SEULE voix de femme),
+entraîné sur le jeu de données committa/serena-synthetic-it-27h, licence CC BY 4.0 → il faut CRÉDITER (page Crédits).
+  - Lily, Max et tout le reste ont la même voix : le modèle n'a qu'une locutrice. Les entrées « m » (Max) gardent leur
+    clé « m|texte » dans la table (le code de l'appli les demande ainsi), mais c'est la même voix.
+CHOIX DU MODÈLE (essais du 27/12/2026, 30 mots isolés + 6 phrases, scripts/voix/essai_voix_italien.py) : serena-medium
+28/30 et 6/6 ; serena-high 26/30 ; paola 17/30 ; Kokoro if_sara 13/30 ; riccardo 12/30 ; Kokoro im_nicola 10/30.
+NE CHANGE PAS de voix sans refaire ces essais.
 
 CONTRÔLE DE CHAQUE FICHIER (« générer puis vérifier ») : chaque enregistrement est réécouté par un logiciel de
 reconnaissance vocale (Whisper). S'il n'entend pas le bon texte, on refait une prise (jusqu'à 5, avec de légères
@@ -19,10 +20,10 @@ variations). Les textes jamais reconnus sont listés dans scripts/voix/rapport.j
 mot isolé d'une demi-seconde est difficile à reconnaître même dit par une personne, donc « non reconnu » ne veut pas
 dire « faux » ; ces fichiers sont gardés (meilleure prise) et signalés.
 
-USAGE (à refaire après tout changement d'un texte anglais ; ne refait que ce qui manque, `--tout` refait tout) :
+USAGE (à refaire après tout changement d'un texte italien ; ne refait que ce qui manque, `--tout` refait tout) :
   pip install piper-tts faster-whisper soundfile scipy
   npx tsx scripts/voix/textes.ts > /tmp/textes-voix.json
-  python3 scripts/voix/generer_voix.py <dossier contenant en_GB-aru-medium.onnx et .onnx.json> /tmp/textes-voix.json
+  python3 scripts/voix/generer_voix.py <dossier contenant it_IT-serena-medium.onnx et .onnx.json> /tmp/textes-voix.json
 FICHIERS : mp3 mono 22 kHz 48 kb/s, silences coupés, volume normalisé ; nom = empreinte du texte (12 caractères).
 """
 import difflib, hashlib, json, os, re, subprocess, sys, tempfile
@@ -37,30 +38,28 @@ RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 SORTIE = os.path.join(RACINE, "public", "voix")
 TABLE = os.path.join(RACINE, "src", "contenus", "voix-enregistrees.json")
 RAPPORT = os.path.join(RACINE, "scripts", "voix", "rapport.json")
-LOCUTEURS = {"f": 6, "m": 3}
-# Si la voix prévue n'est pas reconnue après toutes ses prises (mots courts surtout), on essaie les autres voix du même
-# modèle : mieux vaut un mot bien dit par une voix voisine qu'un mot douteux. Le rapport note la voix utilisée.
-SECOURS = {"f": [0, 11, 10, 3], "m": [7, 8, 9, 6]}
+import unicodedata
+MODELE = "it_IT-serena-medium"
 PRISES = 5
 
-NOMBRES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
-# Ce que la reconnaissance vocale peut écrire pour un mot juste (homophones, orthographe américaine, lettres).
-EQUIVALENTS = {
-    "mommy": "mummy", "son": "sun", "be": "bee", "read": "red", "nos": "nose", "knows": "nose", "ate": "eight", "won": "one", "years": "ears",
-    "bred": "bread", "icecream": "ice cream", "color": "colour", "colors": "colours", "gray": "grey", "tshirt": "t shirt", "yoyo": "yo yo", "pyjamas": "pajamas",
-    "to": "two", "too": "two", "for": "four", "pair": "pear", "meet": "meat", "i": "eye", "no": "no", "know": "no", "see": "sea", "flour": "flower",
-    "byebye": "bye bye", "goodbye": "good bye", "ok": "okay", "mum": "mum", "hi": "high", "plain": "plane", "bare": "bear", "hare": "hair", "tee": "tea", "ant": "aunt", "peace": "peas", "sisses": "scissors", "scissor": "scissors",
-}
-LETTRES = {"a": "a ay eh hey", "b": "b bee be", "c": "c see sea", "d": "d dee", "e": "e ee he", "f": "f eff ef", "g": "g gee jee", "h": "h aitch age hch", "i": "i eye aye",
-           "j": "j jay", "k": "k kay okay", "l": "l el elle", "m": "m em am", "n": "n en and an", "o": "o oh", "p": "p pee pea", "q": "q queue cue", "r": "r are ah",
-           "s": "s es as", "t": "t tea tee", "u": "u you", "v": "v vee", "w": "w double u doubleu", "x": "x ex", "y": "y why", "z": "z zed zee set said zet"}
+NOMBRES = "zero uno due tre quattro cinque sei sette otto nove dieci undici dodici tredici quattordici quindici sedici diciassette diciotto diciannove venti".split()
+# Ce que la reconnaissance vocale peut écrire pour un mot juste (consonnes doubles, homophones, mots étrangers).
+EQUIVALENTS = {"mama": "mamma", "papa": "papà", "the": "tè", "te": "tè", "si": "sì", "yoyo": "yo yo", "wurstel": "würstel", "taxi": "taxi", "bebe": "bebè", "bè": "bebè", "ok": "okay"}
+# Nom italien des lettres, tel que Whisper peut l'écrire.
+LETTRES = {"a": "a ah ha", "b": "b bi", "c": "c ci", "d": "d di", "e": "e eh è", "f": "f effe", "g": "g gi", "h": "h acca", "i": "i", "j": "j i lunga gei jay",
+           "k": "k kappa cappa", "l": "l elle", "m": "m emme", "n": "n enne", "o": "o oh ho", "p": "p pi", "q": "q cu qu", "r": "r erre", "s": "s esse", "t": "t ti",
+           "u": "u", "v": "v vu vi", "w": "w doppia vu vu doppia", "x": "x ics", "y": "y ipsilon", "z": "z zeta"}
+
+
+def sans_accent(t: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
 def normaliser(t: str) -> str:
-    t = t.lower().replace("’", "'").replace("-", " ")
+    t = sans_accent(t.lower().replace("’", "'").replace("-", " ").replace("'", " "))
     t = re.sub(r"\d+", lambda m: NOMBRES[int(m.group())] if int(m.group()) < len(NOMBRES) else m.group(), t)
     t = re.sub(r"[^a-z0-9 ]", "", t)
-    mots = [EQUIVALENTS.get(m, m) for m in t.split()]
+    mots = [sans_accent(EQUIVALENTS.get(m, m)) for m in t.split()]
     return " ".join(mots)
 
 
@@ -68,7 +67,7 @@ def reconnu(attendu: str, entendu: str) -> float:
     """1.0 = le texte entendu est le bon ; sinon un score de ressemblance entre 0 et 1."""
     a, e = normaliser(attendu), normaliser(entendu)
     if len(attendu.strip()) == 1 and attendu.strip().isalpha():
-        return 1.0 if re.sub(r"[^a-z ]", "", entendu.lower()).strip() in LETTRES[attendu.strip().lower()].split() + [f"the {x}" for x in LETTRES[attendu.strip().lower()].split()] else 0.0
+        return 1.0 if re.sub(r"[^a-zè ]", "", entendu.lower()).strip() in LETTRES[attendu.strip().lower()].split() else 0.0
     if a == e or a.replace(" ", "") == e.replace(" ", ""):
         return 1.0
     return difflib.SequenceMatcher(None, a, e).ratio()
@@ -99,10 +98,10 @@ def main(dossier: str, liste: str) -> None:
     table = {} if "--tout" in sys.argv or not os.path.exists(TABLE) else json.load(open(TABLE, encoding="utf-8"))
     rapport = {} if "--tout" in sys.argv or not os.path.exists(RAPPORT) else json.load(open(RAPPORT, encoding="utf-8"))
     os.makedirs(SORTIE, exist_ok=True)
-    voix = PiperVoice.load(os.path.join(dossier, "en_GB-aru-medium.onnx"))
+    voix = PiperVoice.load(os.path.join(dossier, MODELE + ".onnx"))
     sr = voix.config.sample_rate
-    fin = WhisperModel("small.en", device="cpu", compute_type="int8")
-    rapide = WhisperModel("base.en", device="cpu", compute_type="int8")
+    fin = WhisperModel("small", device="cpu", compute_type="int8")  # modèles multilingues : « small.en » ne comprend que l'anglais
+    rapide = WhisperModel("base", device="cpu", compute_type="int8")
 
     def ecouter(a: np.ndarray, attendu: str) -> tuple[float, str]:
         """Réécoute en deux temps : le petit modèle (rapide) d'abord ; s'il n'entend pas le bon texte, le grand tranche."""
@@ -110,7 +109,7 @@ def main(dossier: str, liste: str) -> None:
         son = resample_poly(np.concatenate([silence, a, silence]), 16000, sr).astype("float32")
         meilleur = (-1.0, "")
         for modele in (rapide, fin):
-            seg, _ = modele.transcribe(son, language="en", beam_size=2, without_timestamps=True, condition_on_previous_text=False)
+            seg, _ = modele.transcribe(son, language="it", beam_size=2, without_timestamps=True, condition_on_previous_text=False)
             entendu = " ".join(x.text.strip() for x in seg)
             score = reconnu(attendu, entendu)
             if score > meilleur[0]:
@@ -119,8 +118,6 @@ def main(dossier: str, liste: str) -> None:
                 break
         return meilleur
 
-    AUTRES = os.path.join(RACINE, "scripts", "voix", "autres-voix.json")  # texte → n° du locuteur de secours utilisé
-    autres = {} if "--tout" in sys.argv or not os.path.exists(AUTRES) else json.load(open(AUTRES, encoding="utf-8"))
     voulues = set()
     faits = 0
     for n, e in enumerate(textes):
@@ -133,16 +130,13 @@ def main(dossier: str, liste: str) -> None:
         lenteur = 1.22 if sorte == "mot" else 1.12 if sorte == "phrase" else 1.08  # plus lent pour un mot seul
         meilleur = (-1.0, None, "")
         seuil = 1.0 if court else 0.9
-        autre = None
-        essais = [(LOCUTEURS[qui], p) for p in range(PRISES if court else 3)] + [(l, p) for l in SECOURS[qui] for p in range(2)]
-        for locuteur, prise in essais:
-            cfg = SynthesisConfig(speaker_id=locuteur, length_scale=lenteur + 0.04 * (prise % 3), noise_scale=0.45 + 0.08 * prise, noise_w_scale=0.6 + 0.08 * prise)
+        # Une seule voix (ADR-041) : pas de voix de secours. On refait seulement des prises, avec de légères variations.
+        for prise in range(PRISES if court else 3):
+            cfg = SynthesisConfig(length_scale=lenteur + 0.04 * (prise % 3), noise_scale=0.45 + 0.08 * prise, noise_w_scale=0.6 + 0.08 * prise)
             a = nettoyer(np.concatenate([c.audio_float_array for c in voix.synthesize(pour_la_voix(texte), cfg)]), sr)
             score, entendu = ecouter(a, texte)
-            # Une voix de secours n'est retenue que si elle est RECONNUE ; sinon on garde la meilleure prise de la voix prévue.
-            if (locuteur == LOCUTEURS[qui] and score > meilleur[0]) or score >= seuil:
+            if score > meilleur[0]:
                 meilleur = (score, a, entendu)
-                autre = locuteur if locuteur != LOCUTEURS[qui] else None
             if score >= seuil:
                 break
         score, a, entendu = meilleur
@@ -154,8 +148,6 @@ def main(dossier: str, liste: str) -> None:
         table[cle] = nom
         if score >= seuil:
             rapport.pop(cle, None)
-            if autre is not None:
-                autres[cle] = autre
         else:
             rapport[cle] = {"entendu": entendu, "score": round(score, 2)}
         faits += 1
@@ -171,7 +163,6 @@ def main(dossier: str, liste: str) -> None:
         rapport.pop(cle, None)
     json.dump(table, open(TABLE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     json.dump(rapport, open(RAPPORT, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
-    json.dump({c: v for c, v in autres.items() if c in table}, open(AUTRES, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     print(f"FINI : {len(table)} enregistrements, {faits} nouveaux, {len(rapport)} non reconnus (scripts/voix/rapport.json)")
 
 

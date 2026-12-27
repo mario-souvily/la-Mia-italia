@@ -15,7 +15,7 @@ export function TextePolitique() {
       <p className="text-[14px] text-[#3D5A78]">Dernière mise à jour : {DATE_POLITIQUE}. Éditeur : {EDITEUR}.</p>
       <h2>En bref</h2>
       <p>
-        La mia Italia est une appli pour apprendre l’anglais aux jeunes enfants. <b>Elle ne collecte aucune donnée, ne contient aucune publicité et aucun traceur.</b> Tout ce que vous y
+        La mia Italia est une appli pour apprendre l’italien aux jeunes enfants. <b>Elle ne collecte aucune donnée, ne contient aucune publicité et aucun traceur.</b> Tout ce que vous y
         saisissez reste sur votre appareil.
       </p>
       <h2>Ce qui est enregistré, et où</h2>
@@ -64,9 +64,8 @@ export function TextePolitique() {
 
 /** Œuvres et outils utilisés, avec leur licence. Ajoute une ligne à chaque nouvelle source (images, sons, polices). */
 export const CREDITS: { quoi: string; source: string; licence: string }[] = [
-  { quoi: "Voix anglaise des mots, des phrases, des dialogues et des histoires", source: "Voix de synthèse Piper « en_GB-aru-medium » (projet Rhasspy / Open Home Foundation), entraînée sur le corpus de parole ARU de l’université de Liverpool (Acoustics Research Unit)", licence: "Logiciel : licence MIT · voix : Creative Commons Attribution 4.0 (CC BY 4.0)" },
+  { quoi: "Voix italienne des mots, des phrases, des dialogues et des histoires", source: "Voix de synthèse Piper « it_IT-serena-medium » (Open Home Foundation), entraînée sur le jeu de données « serena-synthetic-it-27h » (Committa) ; les fichiers sont fabriqués à l’avance, le logiciel Piper n’est pas dans l’appli", licence: "Voix : Creative Commons Attribution 4.0 (CC BY 4.0)" },
   { quoi: "Histoires, dialogues et consignes", source: `${EDITEUR}, écrits pour cette appli`, licence: "Tous droits réservés" },
-  { quoi: "Comptines et chansons", source: "LibriVox : « The Baby’s Songbook » (Carol Stripling), « The Baby’s Opera » (Jenn Broda), « Christmas Carol Collection » 2009 et 2010", licence: "Domaine public" },
   { quoi: "Images dessinées des mots", source: "Fluent Emoji, Microsoft", licence: "Licence MIT" },
   { quoi: "Polices d’écriture", source: "Baloo 2 (Ek Type) et Nunito (Vernon Adams et contributeurs)", licence: "SIL Open Font License 1.1" },
   { quoi: "Compagnons, décors, jeux et textes des leçons", source: `${EDITEUR}, créés pour cette appli`, licence: "Tous droits réservés" },
