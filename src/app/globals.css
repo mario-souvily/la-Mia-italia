@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Identité visuelle (maquettes « My Little English World — maquettes ») */
+/* Identité visuelle (maquettes « La mia Italia — maquettes ») */
 @theme inline {
   --font-titre: var(--font-titre);
   --font-texte: var(--font-texte);

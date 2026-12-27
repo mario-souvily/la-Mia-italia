@@ -46,7 +46,7 @@ def chercher(cle: str, requete: str) -> list[dict]:
     url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode({"query": requete, "per_page": PAR_MOT, "orientation": "square"})
     for essai in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": cle, "User-Agent": "my-little-english-world"}), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"Authorization": cle, "User-Agent": "la-mia-italia"}), timeout=30) as r:
                 return json.load(r).get("photos", [])
         except Exception as e:  # limite de débit ou coupure : on attend et on réessaie
             print("  nouvel essai :", e, file=sys.stderr)
@@ -73,7 +73,7 @@ def main(sortie: str) -> None:
             vignettes[cle_mot] = []
             for p in photos:
                 try:
-                    with urllib.request.urlopen(urllib.request.Request(p["src"]["medium"], headers={"User-Agent": "my-little-english-world"}), timeout=30) as r:
+                    with urllib.request.urlopen(urllib.request.Request(p["src"]["medium"], headers={"User-Agent": "la-mia-italia"}), timeout=30) as r:
                         im = Image.open(BytesIO(r.read())).convert("RGB")
                 except Exception as e:
                     print("  image perdue :", e, file=sys.stderr)

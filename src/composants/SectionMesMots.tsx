@@ -7,7 +7,7 @@
  * spéciale), puis RÉDUITE ici à 320 px de côté (carré centré, JPEG) avant d'être enregistrée : une photo de
  * téléphone ferait plusieurs Mo et remplirait le stockage de l'appli.
  * VIE PRIVÉE : les photos restent sur CET appareil. Elles ne sont jamais envoyées au partage entre appareils
- * (stockage.ts : clé mlew.mesmots, hors instantané). Ne les ajoute pas au partage sans décision de Mario.
+ * (stockage.ts : clé lmi.mesmots, hors instantané). Ne les ajoute pas au partage sans décision de Mario.
  */
 import { useTr } from "@/donnees/useTr";
 import { useEffect, useRef, useState } from "react";

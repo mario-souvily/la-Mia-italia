@@ -5,13 +5,13 @@ Chaque affirmation ci-dessous est vraie dans l'appli au 25/12/2026 (ADR-030 comp
 
 ## Français (langue par défaut)
 
-**Titre** (23) : My Little English World
+**Titre** (23) : La mia Italia
 
 **Description courte** (77) : L'anglais pour les 3-8 ans : mots, jeux, histoires, chansons. Sans publicité.
 
 **Description longue**
 
-My Little English World fait découvrir l'anglais aux enfants de 3 à 8 ans, tout en douceur, dix minutes par jour.
+La mia Italia fait découvrir l'anglais aux enfants de 3 à 8 ans, tout en douceur, dix minutes par jour.
 
 Votre enfant choisit son compagnon (licorne, chat, papillon, tortue…) et part explorer une carte d'îles : les couleurs, les chiffres, les animaux, les fruits, la famille, la maison, la météo… Sur chaque île, il écoute, répète, puis joue. Il ne peut pas perdre : une erreur, et il réessaie.
 
@@ -49,13 +49,13 @@ Les mots anglais sont dits par une voix enregistrée dans l'appli (anglais brita
 
 ## English
 
-**Title**: My Little English World
+**Title**: La mia Italia
 
 **Short description** (76): English for kids aged 3-8: words, games, stories and songs. No ads, no data.
 
 **Full description**
 
-My Little English World introduces English to children aged 3 to 8, gently, ten minutes a day. Instructions are spoken in French: the app is designed for French-speaking families.
+La mia Italia introduces English to children aged 3 to 8, gently, ten minutes a day. Instructions are spoken in French: the app is designed for French-speaking families.
 
 Your child picks a companion (unicorn, cat, butterfly, turtle…) and explores a map of islands: colours, numbers, animals, fruit, family, home, weather… On each island they listen, repeat, then play. There is no losing: one mistake, and they simply try again.
 

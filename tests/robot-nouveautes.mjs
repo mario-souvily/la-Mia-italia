@@ -22,15 +22,15 @@ async function ouvrir(graine) {
   p.on("console", (m) => { if (m.type() === "error" && !/favicon|404/.test(m.text())) erreurs.push(`${p.url()} console : ${m.text()}`); });
   await p.addInitScript(FAUSSE_VOIX, VOIX);
   await p.addInitScript((g) => {
-    if (!localStorage.getItem("mlew.reglages")) localStorage.setItem("mlew.reglages", JSON.stringify({ tutorielVu: true })); // le tutoriel a son propre test (robot-parcours)
-    if (g && !localStorage.getItem("mlew.graine")) { localStorage.setItem("mlew.graine", "1"); for (const [k, v] of Object.entries(g)) localStorage.setItem(k, JSON.stringify(v)); }
+    if (!localStorage.getItem("lmi.reglages")) localStorage.setItem("lmi.reglages", JSON.stringify({ tutorielVu: true })); // le tutoriel a son propre test (robot-parcours)
+    if (g && !localStorage.getItem("lmi.graine")) { localStorage.setItem("lmi.graine", "1"); for (const [k, v] of Object.entries(g)) localStorage.setItem(k, JSON.stringify(v)); }
   }, graine);
   return p;
 }
-const progres = (p, e) => p.evaluate((x) => JSON.parse(localStorage.getItem(`mlew.progres.${x}`) ?? "{}"), e);
+const progres = (p, e) => p.evaluate((x) => JSON.parse(localStorage.getItem(`lmi.progres.${x}`) ?? "{}"), e);
 const photo = async (p, nom) => { if (CAPTURES) await p.screenshot({ path: `${CAPTURES}/${nom}.png`, fullPage: true }); };
 const LECONS = ["politesse-1", "politesse-2", "couleurs-1", "couleurs-2", "couleurs-3", "chiffres-1", "chiffres-2", "chiffres-3", "animaux-1", "animaux-2", "animaux-3"];
-const graine = { "mlew.progres.alessia": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { red: { ok: 4, ko: 0 } }, jours: [] } };
+const graine = { "lmi.progres.alessia": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { red: { ok: 4, ko: 0 } }, jours: [] } };
 const fin = (p) => p.getByRole("button", { name: "Again!" }).waitFor({ timeout: 60000 });
 
 // ---------- A. Carte ----------
@@ -206,7 +206,7 @@ for (const [it, fr, c] of [["Minou", "notre chat", "#c33"], ["grandma Rosa", "ma
   await p.locator(`[data-mot="${it}"]`).waitFor();
 }
 ok((await p.locator("[data-mot]").count()) === 3, "3 mots de la famille");
-const poids = await p.evaluate(() => localStorage.getItem("mlew.mesmots").length);
+const poids = await p.evaluate(() => localStorage.getItem("lmi.mesmots").length);
 ok(poids < 120000, `photos réduites (${poids} caractères pour 3)`);
 // doublon refusé, image illisible refusée
 await p.locator("#mot-it").fill("minou");
@@ -322,7 +322,7 @@ await p.context().close();
   const lundi = new Date(); lundi.setDate(lundi.getDate() - ((lundi.getDay() + 6) % 7));
   const jour = (i) => { const d = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + i); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const quinze = ["Hello!", "Bye-bye!", "Yes", "No", "Thank you!", "red", "blue", "yellow", "green", "pink", "purple", "orange", "white", "black", "brown"];
-  const g = { "mlew.progres.alessia": { lecons: { "politesse-1": 3, "politesse-2": 3, "couleurs-1": 2, "couleurs-2": 2, "couleurs-3": 2 }, mots: {}, jours: [jour(0), jour(1), jour(2), jour(3)], journal: { [jour(0)]: { lecons: 3, ok: quinze, ko: [] } } } };
+  const g = { "lmi.progres.alessia": { lecons: { "politesse-1": 3, "politesse-2": 3, "couleurs-1": 2, "couleurs-2": 2, "couleurs-3": 2 }, mots: {}, jours: [jour(0), jour(1), jour(2), jour(3)], journal: { [jour(0)]: { lecons: 3, ok: quinze, ko: [] } } } };
   const q = await ouvrir(g);
   await q.goto(`${BASE}/enfant/alessia/`);
   await q.waitForSelector("[data-mot-du-jour]");

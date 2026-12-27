@@ -11,13 +11,13 @@ const SORTIE = new URL("../../store/captures/", import.meta.url).pathname;
 mkdirSync(SORTIE, { recursive: true });
 const LECONS = ["politesse-1", "politesse-2", "couleurs-1", "couleurs-2", "couleurs-3", "chiffres-1", "chiffres-2", "chiffres-3", "animaux-1", "animaux-2", "animaux-3", "fruits-1", "fruits-2"];
 const graine = {
-  "mlew.famille": { liste: [{ cle: "enfant1", prenom: "Léa" }, { cle: "enfant2", prenom: "Tom" }], maj: 1 },
-  "mlew.compagnon.enfant1": { animal: "unicorn", couleur: "pink", maj: 1 },
-  "mlew.compagnon.enfant2": { animal: "turtle", couleur: "green", maj: 1 },
-  "mlew.reglages.enfant2": { niveau: "grand", maj: 1 },
-  "mlew.reglages": { tutorielVu: true }, // sinon le tutoriel du parent couvre l'accueil
-  "mlew.reglages.enfant1": { niveau: "petit", toutOuvert: true, maj: 1 }, // tous les niveaux ouverts, pour montrer les dialogues et l'écriture
-  "mlew.progres.enfant1": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { red: { ok: 4, ko: 0 }, cat: { ok: 3, ko: 0 } }, jours: [], bonus: 14, achats: ["a-bow", "m-window", "m-plant", "m-teddy", "m-sofa"], tenue: { liste: ["a-bow"], maj: 1 } },
+  "lmi.famille": { liste: [{ cle: "enfant1", prenom: "Léa" }, { cle: "enfant2", prenom: "Tom" }], maj: 1 },
+  "lmi.compagnon.enfant1": { animal: "unicorn", couleur: "pink", maj: 1 },
+  "lmi.compagnon.enfant2": { animal: "turtle", couleur: "green", maj: 1 },
+  "lmi.reglages.enfant2": { niveau: "grand", maj: 1 },
+  "lmi.reglages": { tutorielVu: true }, // sinon le tutoriel du parent couvre l'accueil
+  "lmi.reglages.enfant1": { niveau: "petit", toutOuvert: true, maj: 1 }, // tous les niveaux ouverts, pour montrer les dialogues et l'écriture
+  "lmi.progres.enfant1": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { red: { ok: 4, ko: 0 }, cat: { ok: 3, ko: 0 } }, jours: [], bonus: 14, achats: ["a-bow", "m-window", "m-plant", "m-teddy", "m-sofa"], tenue: { liste: ["a-bow"], maj: 1 } },
 };
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const p = await (await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true })).newPage();

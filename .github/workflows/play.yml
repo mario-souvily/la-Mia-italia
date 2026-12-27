@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MLEW_APP_ID: com.mariosouvily.mylittleenglishworld # identifiant public DÉFINITIF sur Google Play : ne le change jamais
+      MLEW_APP_ID: com.mariosouvily.lamiaitalia # identifiant public DÉFINITIF sur Google Play : ne le change jamais
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -78,7 +78,7 @@ jobs:
       - name: Nom du fichier
         run: |
           suffixe=""; [ "$SIGNE" = "non" ] && suffixe="-NON-SIGNE"
-          cp android/app/build/outputs/bundle/release/app-release.aab "my-little-english-world-play-$((1000 + ${{ github.run_number }}))$suffixe.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "la-mia-italia-play-$((1000 + ${{ github.run_number }}))$suffixe.aab"
           ls -la *.aab
       - uses: actions/upload-artifact@v7
         with:

@@ -15,7 +15,7 @@ export function TextePolitique() {
       <p className="text-[14px] text-[#3D5A78]">Dernière mise à jour : {DATE_POLITIQUE}. Éditeur : {EDITEUR}.</p>
       <h2>En bref</h2>
       <p>
-        My Little English World est une appli pour apprendre l’anglais aux jeunes enfants. <b>Elle ne collecte aucune donnée, ne contient aucune publicité et aucun traceur.</b> Tout ce que vous y
+        La mia Italia est une appli pour apprendre l’anglais aux jeunes enfants. <b>Elle ne collecte aucune donnée, ne contient aucune publicité et aucun traceur.</b> Tout ce que vous y
         saisissez reste sur votre appareil.
       </p>
       <h2>Ce qui est enregistré, et où</h2>
@@ -55,7 +55,7 @@ export function TextePolitique() {
       <p>Une question sur cette politique : {contact}.</p>
       <h2 lang="en">Summary in English</h2>
       <p lang="en">
-        My Little English World collects no data, shows no ads and contains no trackers. Children’s first names, progress, settings and the family photos a parent may add are stored on the device
+        La mia Italia collects no data, shows no ads and contains no trackers. Children’s first names, progress, settings and the family photos a parent may add are stored on the device
         only and are never sent to the publisher or to anyone else. There is no account. A parent can erase everything from the parent area or by uninstalling the app. Contact: {contact}.
       </p>
     </>

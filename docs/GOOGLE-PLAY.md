@@ -5,7 +5,7 @@ Ce qui est marqué **[Mario]** ne peut être fait que par toi (compte, paiement,
 
 ## 1. Ce qui est prêt dans le dépôt
 - **Édition publique** (`NEXT_PUBLIC_EDITION=play`, `src/metier/edition.ts`) : aucun partage, aucune mise à jour hors Play, aucune adresse de serveur ni clé dans l'appli, pas de prénoms par défaut (écran « Welcome! »), clés d'enfants neutres (`enfant1`…).
-- **Fichier .aab** : workflow « Google Play (AAB) » (`.github/workflows/play.yml`), identifiant `com.mariosouvily.mylittleenglishworld`, API cible 37 (Google exige 36 ou plus pour une nouvelle appli).
+- **Fichier .aab** : workflow « Google Play (AAB) » (`.github/workflows/play.yml`), identifiant `com.mariosouvily.lamiaitalia`, API cible 37 (Google exige 36 ou plus pour une nouvelle appli).
 - **Politique de confidentialité** : dans l'appli (espace parent → Vie privée) et en page publique (`store/politique-de-confidentialite.html`).
 - **Crédits et licences**, **effacement complet des données** : espace parent.
 - **Textes de la fiche** : `store/fiche-google-play.md` (français et anglais).
@@ -20,7 +20,7 @@ Ce qui est marqué **[Mario]** ne peut être fait que par toi (compte, paiement,
    puis `base64 -w0 mlew-play.keystore` (PowerShell : `[Convert]::ToBase64String([IO.File]::ReadAllBytes("mlew-play.keystore"))`).
    Crée 4 **secrets** du dépôt : `MLEW_KEYSTORE_BASE64`, `MLEW_KEYSTORE_PASSWORD`, `MLEW_KEY_ALIAS` (= `mlew`), `MLEW_KEY_PASSWORD`.
    Garde une copie du fichier et des mots de passe dans ton gestionnaire de mots de passe. Dans la Play Console, accepte « Signature d'application Play » : si tu perds cette clé d'envoi, Google peut la remplacer.
-4. **[Mario] Mettre la politique en ligne** à une adresse publique stable (ton site mariosouvily.com, par exemple `/my-little-english-world/confidentialite`). Google refuse une appli pour enfants sans cette adresse.
+4. **[Mario] Mettre la politique en ligne** à une adresse publique stable (ton site mariosouvily.com, par exemple `/la-mia-italia/confidentialite`). Google refuse une appli pour enfants sans cette adresse.
 5. Lancer le workflow « Google Play (AAB) », télécharger le `.aab` (Artifacts).
 6. **[Mario] Créer l'appli dans la Play Console** et remplir les déclarations (section 3), la fiche (textes, icône 512 px, bannière 1024 × 500, au moins 2 captures de téléphone).
 7. **[Mario] Test fermé obligatoire** : un compte personnel créé après le 13/11/2023 doit faire un test fermé avec **au moins 12 testeurs inscrits pendant 14 jours d'affilée** avant de demander la mise en production. Les testeurs installent depuis Google Play avec le lien du test (pas l'APK). N'envoie pas de nouvelle version pendant les 14 jours sauf bogue grave.
@@ -56,7 +56,7 @@ Règles « Familles » respectées : contenu adapté aux enfants, pas de publici
 ## 6. Points de contenu à trancher avant la sortie publique
 - *Pierre Lapin* et *Benjamin Lapin* : RETIRÉS (décisions de Mario, 26/12/2026).
 - Chansons de Noël aux paroles chrétiennes : GARDÉES (décision de Mario, 26/12/2026).
-- Le nom « My Little English World » : vérifie sur Google Play et à l'INPI qu'aucune appli ou marque ne le porte déjà.
+- Le nom « La mia Italia » : vérifie sur Google Play et à l'INPI qu'aucune appli ou marque ne le porte déjà.
 
 
 ## Mise à jour du 26/12/2026 (ADR-031 à ADR-037) : ce qui change pour la fiche Google Play

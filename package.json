@@ -1,11 +1,11 @@
 {
-  "name": "my-little-english-world",
+  "name": "la-mia-italia",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:clara": "NEXT_PUBLIC_BASE=/anglais next build",
+    "build:clara": "NEXT_PUBLIC_BASE=/italien next build",
     "start": "next start",
     "lint": "eslint"
   },

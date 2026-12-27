@@ -13,7 +13,7 @@
 const EDITION_PUBLIQUE = process.env.NEXT_PUBLIC_EDITION === "play";
 
 export const NUMERO_VERSION: string = process.env.NEXT_PUBLIC_BUILD ?? "";
-export const PAGE_VERSIONS = EDITION_PUBLIQUE ? "" : "https://github.com/mario-souvily/my-little-english-world/releases"; // absent de l'édition publique (ADR-028)
+export const PAGE_VERSIONS = EDITION_PUBLIQUE ? "" : "https://github.com/mario-souvily/la-mia-italia/releases"; // absent de l'édition publique (ADR-028)
 export const libelleVersion = () => (NUMERO_VERSION ? `test-${NUMERO_VERSION}` : "développement");
 
 /**
@@ -23,7 +23,7 @@ export const libelleVersion = () => (NUMERO_VERSION ? `test-${NUMERO_VERSION}` :
  * La clé doit être « fine-grained », limitée à CE dépôt, droit « Contents : lecture seule » : elle ne peut rien modifier.
  */
 export const JETON_LECTURE: string = EDITION_PUBLIQUE ? "" : (process.env.NEXT_PUBLIC_LECTURE_TOKEN ?? "");
-const API_VERSIONS = EDITION_PUBLIQUE ? "" : "https://api.github.com/repos/mario-souvily/my-little-english-world/releases?per_page=10";
+const API_VERSIONS = EDITION_PUBLIQUE ? "" : "https://api.github.com/repos/mario-souvily/la-mia-italia/releases?per_page=10";
 
 export type EtatVersion =
   | { etat: "inconnu" }

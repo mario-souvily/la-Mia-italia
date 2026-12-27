@@ -1,7 +1,7 @@
-# My Little English World
+# La mia Italia
 
 Appli d'apprentissage de l'anglais pour les enfants de Mario (4 ans et bientôt 6 ans), d'abord niveaux
-Découverte (3-5 ans) et Construction (6-8 ans). Étude de conception : document « My Little English World —
+Découverte (3-5 ans) et Construction (6-8 ans). Étude de conception : document « La mia Italia —
 Étude de conception (phase 1) ».
 
 Une seule base de code, trois façons de l'ouvrir (ADR-001) :
@@ -19,7 +19,7 @@ Les écrans réels viennent après la phase 2 (identité visuelle et maquettes),
 
 ## Installer l'APK sur le téléphone
 
-1. Sur le téléphone, ouvre github.com/mario-souvily/my-little-english-world/releases (connecté à ton compte).
+1. Sur le téléphone, ouvre github.com/mario-souvily/la-mia-italia/releases (connecté à ton compte).
 2. Télécharge le fichier `.apk` de la dernière « Version de test ».
 3. Ouvre-le ; la première fois, autorise le navigateur à « installer des applis inconnues ».
 4. Pour une mise à jour, refais la même chose : la nouvelle version s'installe par-dessus.

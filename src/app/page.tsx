@@ -45,7 +45,7 @@ export default function Accueil() {
   return (
     <main className="min-h-screen bg-ciel flex flex-col items-center px-6 pt-14 pb-8 gap-7">
       <div className="flex flex-col items-center gap-1 mt-6">
-        <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">My Little English World</p>
+        <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">La mia Italia</p>
         <h1 className="titre text-[46px] leading-none text-encre text-center">Who&apos;s playing?</h1>
         <p className="text-[17px] font-bold text-[#3D5A78] mt-1">{t("Qui joue ? Touche ton image.", "¿Quién juega? Toca tu dibujo.", langue)}</p>
       </div>

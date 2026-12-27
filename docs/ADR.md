@@ -522,8 +522,7 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Consignes** : en français seulement (l'espagnol de l'ADR-035 sera retiré de cette appli ; PAS ENCORE FAIT).
 - **Alternatives écartées par Mario** : une seule appli avec deux langues ; deux applis avec un moteur commun.
 - **Conséquence** : une correction du moteur faite dans une appli doit être reportée à la main dans l'autre.
-- **Pas encore décidé** : le nom de l'appli (pistes de Mario : « La mia Italia », « Italiano in famiglia »,
-  « Piccola Italia »), donc l'identifiant Android, l'icône et la fiche Google Play.
+- **Nom** : « La mia Italia » (choisi par Mario le 27/12/2026, voir ADR-040).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
 
 ## ADR-039 — La langue apprise s'écrit « it » dans le code (27/12/2026)
@@ -543,4 +542,19 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
   construction des deux éditions, `robot-parcours.mjs` (290), `robot-nouveautes.mjs` (96), `robot-public.mjs` (13).
 - **Non vérifié** : `tests/partage-deux-appareils.py` (non lancé), la construction de l'APK (widget Java modifié :
   `getString("it")`), tout essai sur téléphone.
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-040 — Identité de l'appli : « La mia Italia » (27/12/2026, nom choisi par Mario)
+
+- **Décision**
+  - Nom affiché partout : **La mia Italia** (écrans, diplôme, Android, lanceur PC, fiche du Store, fichiers des versions `la-mia-italia-…`).
+  - Dépôt : `mario-souvily/la-mia-italia` (privé). Le bouton de mise à jour de l'édition famille pointe sur ses Releases.
+  - Android : code Java et `namespace` `com.mariosouvily.lamiaitalia`. Identifiant installé : **famille** `com.mariosouvily.lamiaitalia.famille`, **publique** `com.mariosouvily.lamiaitalia` (`MLEW_APP_ID` dans `play.yml`). Les deux éditions cohabitent sur un téléphone, et aucune ne remplace l'appli d'anglais.
+  - Stockage de l'appareil : préfixe `lmi.` (avant : `mlew.`) et événements `lmi-…`.
+  - Version PC : port **3334** (l'appli d'anglais garde 3333). Clara : servie sous `/italien`.
+- **Pourquoi changer l'identifiant, le préfixe et le port** : avec les valeurs de l'appli d'anglais, l'APK d'italien se serait installé PAR-DESSUS l'appli d'anglais (même identifiant, même clé de test), et sur le PC ou dans Clara les deux applis auraient lu et écrit les mêmes progrès (même adresse, mêmes clés de stockage).
+- **Gardé tel quel, volontairement** : les noms des secrets GitHub (`MLEW_KEYSTORE_FILE`, `MLEW_LECTURE_TOKEN`…) et des fonctions de la base (`mlew_lire`, `mlew_ecrire`, table `mlew_familles`) : ce sont des noms techniques, et la base de partage n'est pas branchée (`config-partage.ts` vide).
+- **Alternatives écartées** : garder l'identifiant de l'appli d'anglais (elle serait écrasée) ; renommer aussi les secrets (rien à y gagner, et la documentation Google Play les cite).
+- **Non vérifié** : la disponibilité du nom « La mia Italia » sur Google Play ; la construction Android après le déplacement du dossier Java (elle se vérifie par le workflow GitHub) ; l'icône et les captures du Store, qui sont encore celles de l'appli d'anglais ; les textes de `store/` et de `docs/GOOGLE-PLAY.md`, où seul le nom a été remplacé.
+- **L'identifiant public devient définitif à la première publication sur Google Play** : il peut encore changer d'ici là, plus après.
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

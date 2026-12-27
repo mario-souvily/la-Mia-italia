@@ -219,5 +219,7 @@
 - **`small.en` et `base.en` sont des noms de modèles Whisper** (commentaires, scripts) : ce ne sont pas des champs.
 - **`scripts/voix/` n'a pas été touché** : il fabrique encore la voix anglaise (Piper `en_GB-aru-medium`). À refaire avec une voix italienne, après les essais de l'ADR-031.
 - **Voix du téléphone** : il n'y a plus de voix de secours (l'anglais avait `en-US`) ; si la voix italienne n'est pas installée, le texte sans enregistrement n'est pas dit.
-- **Le dossier Java s'appelle encore `com/mariosouvily/littleenglish`** et `package.json` « my-little-english-world » : à renommer quand le nom de l'appli sera choisi, pas avant.
+- **Identité (ADR-040)** : identifiant famille `com.mariosouvily.lamiaitalia.famille`, public `com.mariosouvily.lamiaitalia`, stockage `lmi.`, port PC 3334. Ne remets JAMAIS `littleenglish`, `mlew.` ni 3333 : l'appli d'italien écraserait l'appli d'anglais ou mélangerait leurs progrès.
+- **Les secrets GitHub gardent le préfixe `MLEW_`** et la base les noms `mlew_…` : c'est voulu (ADR-040).
+- **Dans les ADR-001 à 037 et les sections anciennes de ce fichier**, les noms `mlew.`, `littleenglish`, 3333 et `/anglais` sont ceux de l'appli d'anglais : lis `lmi.`, `lamiaitalia`, 3334 et `/italien`.
 - **Les textes français des écrans disent encore « anglais »** (« Mot en anglais »…) : la clé de `traductions-es.ts` est le texte français EXACT, change les deux ensemble.

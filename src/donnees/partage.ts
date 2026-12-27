@@ -19,8 +19,8 @@ import { EMPLACEMENTS } from "@/donnees/enfants";
 import { fusionner } from "@/donnees/fusion";
 import { EVENEMENT_CHANGEMENT, appliquerInstantane, instantane, type Instantane } from "@/donnees/stockage";
 
-const CLE_CODE = "mlew.partage.code";
-const CLE_ETAT = "mlew.partage.etat";
+const CLE_CODE = "lmi.partage.code";
+const CLE_ETAT = "lmi.partage.etat";
 const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sans 0/O ni 1/I : plus facile à recopier
 
 export const partageConfigure = () => !!(CONFIG_PARTAGE.url && CONFIG_PARTAGE.cle);
@@ -57,7 +57,7 @@ export function lireEtat(): EtatPartage {
 function ecrireEtat(e: EtatPartage) {
   try {
     localStorage.setItem(CLE_ETAT, JSON.stringify(e));
-    window.dispatchEvent(new Event("mlew-partage"));
+    window.dispatchEvent(new Event("lmi-partage"));
   } catch {
     /* rien */
   }

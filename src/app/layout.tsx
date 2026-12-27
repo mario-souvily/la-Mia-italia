@@ -9,7 +9,7 @@ const baloo = Baloo_2({ variable: "--font-titre", subsets: ["latin"], weight: ["
 const nunito = Nunito({ variable: "--font-texte", subsets: ["latin"], weight: ["600", "800"] });
 
 export const metadata: Metadata = {
-  title: "My Little English World",
+  title: "La mia Italia",
   description: "Apprendre l’anglais en s’amusant",
 };
 

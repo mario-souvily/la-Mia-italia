@@ -58,7 +58,7 @@ export function Diplome({ enfant }: { enfant: string }) {
         </div>
         <article data-diplome={ile.cle} className="w-full bg-white rounded-[26px] p-3 shadow-[0_8px_0_#F1DFA0] print:shadow-none print:rounded-none">
           <div className="rounded-[18px] border-[6px] border-double px-4 py-6 flex flex-col items-center gap-3 text-center" style={{ borderColor: ile.couleur }}>
-            <p className="titre text-[17px] tracking-[0.2em] text-[#8A6A00]">MY LITTLE ENGLISH WORLD</p>
+            <p className="titre text-[17px] tracking-[0.2em] text-[#8A6A00]">LA MIA ITALIA</p>
             <h2 className="titre text-[44px] leading-none text-encre">Diploma</h2>
             <p className="text-[16px] font-bold text-[#3D5A78]">{tr("Ce diplôme est décerné à")}</p>
             <p className="titre text-[46px] leading-none" style={{ color: ile.couleur }}>{profil.prenom}</p>

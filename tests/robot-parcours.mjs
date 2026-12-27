@@ -26,14 +26,14 @@ async function ouvrir(graine, { tutoriel = false, taille = { width: 390, height:
   await p.addInitScript(([g, tuto]) => {
     window.__imprime = 0;
     window.print = () => { window.__imprime += 1; };
-    if (localStorage.getItem("mlew.graine")) return;
-    localStorage.setItem("mlew.graine", "1");
-    if (!tuto) localStorage.setItem("mlew.reglages", JSON.stringify({ tutorielVu: true }));
+    if (localStorage.getItem("lmi.graine")) return;
+    localStorage.setItem("lmi.graine", "1");
+    if (!tuto) localStorage.setItem("lmi.reglages", JSON.stringify({ tutorielVu: true }));
     for (const [k, v] of Object.entries(g ?? {})) localStorage.setItem(k, JSON.stringify(v));
   }, [graine, tutoriel]);
   return p;
 }
-const progres = (p, e) => p.evaluate((x) => JSON.parse(localStorage.getItem(`mlew.progres.${x}`) ?? "{}"), e);
+const progres = (p, e) => p.evaluate((x) => JSON.parse(localStorage.getItem(`lmi.progres.${x}`) ?? "{}"), e);
 const photo = async (p, nom) => { if (CAPTURES) await p.screenshot({ path: `${CAPTURES}/${nom}.png`, fullPage: true }); };
 const dit = (p) => p.evaluate(() => window.__dit.join(" | "));
 const vider = (p) => p.evaluate(() => { window.__dit = []; window.__joue = []; });
@@ -43,7 +43,7 @@ const bravo = (p) => p.getByRole("button", { name: /Again/ }).first().waitFor({ 
 // ---------- A. Voix enregistrées ----------
 ok(NOMBRE_DE_VOIX > 800, `${NOMBRE_DE_VOIX} enregistrements dans la table`);
 const DEBUT = ["politesse-1", "politesse-2", "couleurs-1", "couleurs-2", "couleurs-3", "chiffres-1", "chiffres-2", "chiffres-3"];
-const graine = { "mlew.progres.alessia": { lecons: Object.fromEntries(DEBUT.map((l) => [l, 3])), mots: {}, jours: [] }, "mlew.reglages.alessia": { niveau: "petit" } };
+const graine = { "lmi.progres.alessia": { lecons: Object.fromEntries(DEBUT.map((l) => [l, 3])), mots: {}, jours: [] }, "lmi.reglages.alessia": { niveau: "petit" } };
 let p = await ouvrir(graine);
 for (const nom of Object.keys(VOIX).slice(0, 40)) ok((await p.request.head(`${BASE}/voix/${nom}.mp3`)).status() === 200, `fichier voix ${nom}`);
 
@@ -286,7 +286,7 @@ await neuf.locator("[data-code-recu]").fill(code); await neuf.locator("[data-res
 await neuf.waitForFunction(() => document.querySelector("[data-message-sauvegarde]")?.textContent.includes("C'est fait"));
 const recu = await progres(neuf, "alessia");
 ok(recu.lecons["dialogue-bonjour"] === 2 && recu.lecons["formes-1"] === 3 && recu.lecons["tracer-1"] >= 2, "les progrès sont arrivés sur l'autre appareil");
-ok((await neuf.evaluate(() => JSON.parse(localStorage.getItem("mlew.reglages.alessia")).toutOuvert)) === true, "les réglages aussi");
+ok((await neuf.evaluate(() => JSON.parse(localStorage.getItem("lmi.reglages.alessia")).toutOuvert)) === true, "les réglages aussi");
 await neuf.context().close();
 
 // ---------- H. Fiches à imprimer ----------
@@ -319,7 +319,7 @@ ok((await premier.locator("[data-tutoriel]").count()) === 0, "le tutoriel n'est 
 await premier.context().close();
 
 // ---------- J. Espagnol ----------
-const es = await ouvrir({ "mlew.reglages": { tutorielVu: true, langue: "es", direFrancais: true } });
+const es = await ouvrir({ "lmi.reglages": { tutorielVu: true, langue: "es", direFrancais: true } });
 await es.goto(`${BASE}/lecon/alessia/politesse-1/`);
 await es.waitForSelector("text=¡Hola!");
 await es.waitForTimeout(2500);
@@ -350,7 +350,7 @@ await es.context().close();
 // ---------- K. Tous les écrans, sur 7 tailles d'appareil : rien ne dépasse en largeur ----------
 const TAILLES = [[320, 568, "petit-telephone"], [360, 740, "telephone"], [412, 915, "grand-telephone"], [600, 960, "petite-tablette"], [800, 1280, "tablette"], [1280, 800, "tablette-paysage"], [1024, 1366, "grande-tablette"]];
 const ECRANS = ["/", "/enfant/alessia/", "/carte/alessia/", "/lecon/alessia/alphabet-1/", "/lecon/alessia/ou-1/", "/activite/alessia/dialogue-magasin/", "/activite/alessia/tracer-2/", "/activite/alessia/epeler-8/", "/activite/alessia/phrase-3/", "/activite/alessia/lire-8/", "/jeux/alessia/", "/jeux/alessia/bingo/", "/jeux/alessia/coloriage/", "/jeux/alessia/simon/", "/jeux/alessia/puzzle/", "/histoires/alessia/", "/histoires/alessia/pique-nique/", "/maison/alessia/", "/album/alessia/", "/parents/", "/imprimer/", "/tutoriel/", "/chasse/alessia/", "/defis/alessia/", "/duo/", "/voiture/alessia/"];
-const etat = await p.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith("mlew.") && k !== "mlew.graine").map((k) => [k, JSON.parse(localStorage.getItem(k))])));
+const etat = await p.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith("lmi.") && k !== "lmi.graine").map((k) => [k, JSON.parse(localStorage.getItem(k))])));
 for (const [w, h, nom] of TAILLES) {
   const q = await ouvrir(etat, { taille: { width: w, height: h } });
   for (const e of ECRANS) {

@@ -18,8 +18,8 @@ export function SectionPartage() {
       setEtat(lireEtat());
     };
     lire();
-    window.addEventListener("mlew-partage", lire);
-    return () => window.removeEventListener("mlew-partage", lire);
+    window.addEventListener("lmi-partage", lire);
+    return () => window.removeEventListener("lmi-partage", lire);
   }, []);
   const agir = async (f: () => Promise<void>) => {
     setOccupe(true);

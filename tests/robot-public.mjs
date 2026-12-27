@@ -26,7 +26,7 @@ await p.locator("#prenom-enfant").fill("  Léa  ");
 await p.getByRole("button", { name: "6 à 8 ans" }).click();
 await p.getByRole("button", { name: "Let's go!" }).click();
 await p.waitForURL("**/compagnon/enfant1/");
-ok(JSON.parse(await p.evaluate(() => localStorage.getItem("mlew.reglages.enfant1"))).niveau === "grand", "niveau selon l'âge");
+ok(JSON.parse(await p.evaluate(() => localStorage.getItem("lmi.reglages.enfant1"))).niveau === "grand", "niveau selon l'âge");
 await p.goto(`${BASE}/`);
 // Premier lancement : le tutoriel du parent s'affiche une fois (ADR-035), puis l'accueil.
 await p.waitForSelector('[data-tutoriel="0"]');
@@ -58,11 +58,11 @@ const [x2, y2] = (await p.getByText(/Combien font/).innerText()).match(/\d+/g).m
 await p.locator("#rep").fill(String(x2 * y2)); await p.locator("#rep").press("Enter");
 await p.getByRole("button", { name: /Effacer toutes les données/ }).click();
 await p.getByRole("button", { name: "Annuler" }).click();
-ok(await p.evaluate(() => !!localStorage.getItem("mlew.famille")), "annuler n'efface rien");
+ok(await p.evaluate(() => !!localStorage.getItem("lmi.famille")), "annuler n'efface rien");
 await p.getByRole("button", { name: /Effacer toutes les données/ }).click();
 await p.getByRole("button", { name: "Oui, tout effacer" }).click();
 await p.waitForSelector('[data-ecran="bienvenue"]');
-ok(await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("mlew.")).length === 0), "tout est effacé");
+ok(await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("lmi.")).length === 0), "tout est effacé");
 ok(dehors.length === 0, "aucune requête vers l'extérieur : " + dehors.slice(0, 3).join(", "));
 await b.close();
 if (erreurs.length) throw new Error("erreurs JavaScript : " + erreurs.join(" | "));

@@ -1,4 +1,4 @@
-package com.mariosouvily.littleenglish;
+package com.mariosouvily.lamiaitalia;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;

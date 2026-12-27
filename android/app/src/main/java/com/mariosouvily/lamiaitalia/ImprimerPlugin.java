@@ -1,4 +1,4 @@
-package com.mariosouvily.littleenglish;
+package com.mariosouvily.lamiaitalia;
 
 import android.content.Context;
 import android.print.PrintAttributes;
@@ -23,7 +23,7 @@ public class ImprimerPlugin extends Plugin {
 
     @PluginMethod
     public void imprimer(PluginCall call) {
-        final String nom = call.getString("nom", "My Little English World");
+        final String nom = call.getString("nom", "La mia Italia");
         getActivity().runOnUiThread(() -> {
             try {
                 PrintManager service = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);

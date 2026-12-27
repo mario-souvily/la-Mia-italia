@@ -16,7 +16,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Règles du projet My Little English World
+## Règles du projet La mia Italia
 
 - Lis `docs/ADR.md` et `docs/PIEGES.md` avant de toucher à la construction, à l'APK ou à la base.
 - Écris la documentation et les commentaires en français.

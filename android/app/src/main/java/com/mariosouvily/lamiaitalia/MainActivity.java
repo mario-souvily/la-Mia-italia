@@ -1,4 +1,4 @@
-package com.mariosouvily.littleenglish;
+package com.mariosouvily.lamiaitalia;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;

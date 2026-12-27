@@ -28,7 +28,7 @@ export function Bienvenue() {
   return (
     <main className="min-h-screen bg-ciel flex flex-col items-center px-6 pt-14 pb-8 gap-6 max-w-[520px] mx-auto w-full" data-ecran="bienvenue">
       <div className="flex flex-col items-center gap-2 mt-4 text-center">
-        <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">My Little English World</p>
+        <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">La mia Italia</p>
         <h1 className="titre text-[44px] leading-none text-encre">Welcome!</h1>
         <p className="text-[17px] font-bold text-[#3D5A78]">{t("Bienvenue ! Un parent prépare l’appli en dix secondes.", "¡Bienvenidos! Un adulto prepara la app en diez segundos.", langue)}</p>
         {/* Langue de la famille (ADR-035) : consignes et traductions en français ou en espagnol. */}

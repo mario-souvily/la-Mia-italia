@@ -51,14 +51,14 @@ export function Fiches() {
             </select>
           </label>
         )}
-        <button type="button" data-imprimer onClick={async () => setEchec(!(await imprimer(`My Little English World - ${sorte}`)))} className="titre h-14 rounded-full bg-feuille shadow-[0_6px_0_#1C6646] text-white text-[22px] active:translate-y-1">{tr("🖨️ Imprimer")}</button>
+        <button type="button" data-imprimer onClick={async () => setEchec(!(await imprimer(`La mia Italia - ${sorte}`)))} className="titre h-14 rounded-full bg-feuille shadow-[0_6px_0_#1C6646] text-white text-[22px] active:translate-y-1">{tr("🖨️ Imprimer")}</button>
         {echec && <p className="text-[15px] font-bold text-corail" role="status">{tr("L'impression n'a pas pu être lancée sur cet appareil. Ouvre l'appli sur un ordinateur, ou vérifie qu'un service d'impression est installé.")}</p>}
         <p className="text-[14px] text-[#3D5A78]">{tr("Aperçu ci-dessous. Sur le téléphone, « Enregistrer en PDF » permet d'envoyer la fiche à une imprimante plus tard.")}</p>
       </div>
 
       {sorte === "cartes" && paquets(mots, 12).map((page, p) => (
         <section key={p} className="feuille w-full bg-white rounded-[20px] p-4">
-          <h2 className="titre text-[20px] text-encre mb-3">{choisie.emoji} {choisie.titreIt} <span className="text-[14px] font-bold text-[#3D5A78]">· {choisie.titreFr} · My Little English World</span></h2>
+          <h2 className="titre text-[20px] text-encre mb-3">{choisie.emoji} {choisie.titreIt} <span className="text-[14px] font-bold text-[#3D5A78]">· {choisie.titreFr} · La mia Italia</span></h2>
           <div className="grid grid-cols-3 gap-0">
             {page.map((m) => (
               <div key={m.it} className="carte flex flex-col items-center justify-center gap-1 p-3 border border-dashed border-[#9AA8B8] text-center" style={{ minHeight: 150 }}>

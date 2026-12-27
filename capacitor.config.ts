@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.mariosouvily.littleenglish',
-  appName: 'My Little English World',
+  appId: 'com.mariosouvily.lamiaitalia',
+  appName: 'La mia Italia',
   webDir: 'out'
 };
 

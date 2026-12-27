@@ -9,14 +9,14 @@
  * rend la valeur par défaut, jamais une erreur à l'écran.
  * Récompenses (ADR-027) : étoiles bonus, achats et tenue du compagnon sont rangés DANS les progrès de l'enfant
  * (une remise à zéro efface tout d'un coup, et le partage les fusionne avec le reste).
- * Mots de la famille (ADR-027) : mlew.mesmots, avec les photos ; JAMAIS envoyés au partage (photos de famille).
- * Clés : mlew.mesmots, mlew.famille (liste des enfants, ADR-010), mlew.compagnon.<enfant>, mlew.progres.<enfant>,
- * mlew.reglages.<enfant>, mlew.reglages.
+ * Mots de la famille (ADR-027) : lmi.mesmots, avec les photos ; JAMAIS envoyés au partage (photos de famille).
+ * Clés : lmi.mesmots, lmi.famille (liste des enfants, ADR-010), lmi.compagnon.<enfant>, lmi.progres.<enfant>,
+ * lmi.reglages.<enfant>, lmi.reglages.
  */
 import { ANIMAUX, COULEURS, type ChoixCompagnon } from "@/metier/compagnons";
 import { EMPLACEMENTS, FAMILLE_PAR_DEFAUT, MAX_ENFANTS, PRENOM_MAX, compagnonParDefaut, niveauParDefaut, type Niveau, type Profil } from "@/donnees/enfants";
 
-const EVENEMENT = "mlew-changement"; // prévient les écrans ouverts qu'une donnée a changé
+const EVENEMENT = "lmi-changement"; // prévient les écrans ouverts qu'une donnée a changé
 
 function lire<T>(cle: string): T | null {
   try {
@@ -63,7 +63,7 @@ export function nettoyerPrenom(brut: string): string | null {
 
 /** Les enfants de la famille. Rien d'enregistré (ou donnée corrompue) = Alessia et Eléanor. */
 export function lireFamille(): Profil[] {
-  const f = lire<FamilleStockee>("mlew.famille");
+  const f = lire<FamilleStockee>("lmi.famille");
   if (!f || !Array.isArray(f.liste)) return FAMILLE_PAR_DEFAUT;
   const vus = new Set<string>();
   const liste: Profil[] = [];
@@ -75,7 +75,7 @@ export function lireFamille(): Profil[] {
   }
   return liste.length ? liste : FAMILLE_PAR_DEFAUT;
 }
-const ecrireFamille = (liste: Profil[]) => ecrire("mlew.famille", { liste, maj: Date.now() });
+const ecrireFamille = (liste: Profil[]) => ecrire("lmi.famille", { liste, maj: Date.now() });
 
 export const prenomDe = (cle: string): string | undefined => lireFamille().find((p) => p.cle === cle)?.prenom;
 
@@ -115,11 +115,11 @@ export function retirerEnfant(cle: string): void {
 
 /** Compagnon choisi, ou celui par défaut de l'enfant (enfants.ts) s'il n'a encore rien choisi. */
 export function lireCompagnon(enfant: string): ChoixCompagnon {
-  const c = lire<ChoixCompagnon>(`mlew.compagnon.${enfant}`);
+  const c = lire<ChoixCompagnon>(`lmi.compagnon.${enfant}`);
   const valide = c && ANIMAUX.some((a) => a.cle === c.animal) && COULEURS.some((x) => x.cle === c.couleur);
   return valide ? c : compagnonParDefaut(enfant, prenomDe(enfant));
 }
-export const ecrireCompagnon = (enfant: string, choix: ChoixCompagnon) => ecrire(`mlew.compagnon.${enfant}`, { animal: choix.animal, couleur: choix.couleur, maj: Date.now() });
+export const ecrireCompagnon = (enfant: string, choix: ChoixCompagnon) => ecrire(`lmi.compagnon.${enfant}`, { animal: choix.animal, couleur: choix.couleur, maj: Date.now() });
 
 /* ---------- Progrès ---------- */
 
@@ -153,7 +153,7 @@ export interface Progres {
 const PROGRES_VIDE: Progres = { lecons: {}, mots: {}, jours: [] };
 
 export function lireProgres(enfant: string): Progres {
-  const p = lire<Progres>(`mlew.progres.${enfant}`);
+  const p = lire<Progres>(`lmi.progres.${enfant}`);
   return p && typeof p === "object" ? { ...PROGRES_VIDE, ...p } : { ...PROGRES_VIDE };
 }
 
@@ -184,7 +184,7 @@ export function enregistrerPartie(enfant: string, resultats: { mot: string; ok: 
   }
   if (lecon) jour.lecons += 1;
   p.journal = Object.fromEntries(Object.entries({ ...(p.journal ?? {}), [j]: jour }).sort().slice(-21));
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
 }
 
 /**
@@ -194,7 +194,7 @@ export function enregistrerPartie(enfant: string, resultats: { mot: string; ok: 
  */
 export function effacerTout(): void {
   try {
-    for (const cle of Object.keys(localStorage)) if (cle.startsWith("mlew.")) localStorage.removeItem(cle);
+    for (const cle of Object.keys(localStorage)) if (cle.startsWith("lmi.")) localStorage.removeItem(cle);
   } catch {
     /* stockage indisponible : rien à effacer */
   }
@@ -208,7 +208,7 @@ export function ajouterBonus(enfant: string, etoiles: number): void {
   p.bonus = (p.bonus ?? 0) + Math.max(0, Math.round(etoiles));
   const j = aujourdhui();
   if (!p.jours.includes(j)) p.jours = [...p.jours, j].slice(-60);
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
 }
 
 /** Enregistre un cadeau acheté. Le contrôle du prix est fait par recompenses.ts (acheterCadeau). */
@@ -216,14 +216,14 @@ export function enregistrerAchat(enfant: string, id: string, portes?: string[]):
   const p = lireProgres(enfant);
   if (!(p.achats ?? []).includes(id)) p.achats = [...(p.achats ?? []), id];
   if (portes) p.tenue = { liste: portes, maj: Date.now() };
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
 }
 
 /** Change les accessoires portés par le compagnon. */
 export function ecrireTenue(enfant: string, liste: string[]): void {
   const p = lireProgres(enfant);
   p.tenue = { liste, maj: Date.now() };
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
 }
 
 /* ---------- Chasse au trésor et défis (ADR-030) ---------- */
@@ -247,7 +247,7 @@ export function validerMission(enfant: string, mot: string): number {
   p.bonus = (p.bonus ?? 0) + gain;
   const j = aujourdhui();
   if (!p.jours.includes(j)) p.jours = [...p.jours, j].slice(-60);
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
   return gain;
 }
 
@@ -258,7 +258,7 @@ export function reclamerMedaille(enfant: string, semaine: string): boolean {
   if ((p.trophees ?? []).includes(semaine)) return false;
   p.trophees = [...(p.trophees ?? []), semaine];
   p.bonus = (p.bonus ?? 0) + ETOILES_MEDAILLE;
-  ecrire(`mlew.progres.${enfant}`, p);
+  ecrire(`lmi.progres.${enfant}`, p);
   return true;
 }
 
@@ -274,7 +274,7 @@ export interface MonMot {
 export const MAX_MES_MOTS = 24;
 
 export function lireMesMots(): MonMot[] {
-  const m = lire<{ liste: MonMot[] }>("mlew.mesmots");
+  const m = lire<{ liste: MonMot[] }>("lmi.mesmots");
   if (!m || !Array.isArray(m.liste)) return [];
   return m.liste.filter((x) => x && typeof x.it === "string" && typeof x.photo === "string" && x.photo.startsWith("data:image/")).slice(0, MAX_MES_MOTS);
 }
@@ -286,7 +286,7 @@ export function ajouterMonMot(it: string, fr: string, photo: string): boolean {
   if (!mot || !photo.startsWith("data:image/") || liste.length >= MAX_MES_MOTS || liste.some((x) => x.it.toLowerCase() === mot.toLowerCase())) return false;
   const suivante = [...liste, { id: `m${Date.now()}`, it: mot, fr: fr.replace(/\s+/g, " ").trim().slice(0, 30), photo }];
   try {
-    localStorage.setItem("mlew.mesmots", JSON.stringify({ liste: suivante })); // direct : on veut SAVOIR si le stockage est plein
+    localStorage.setItem("lmi.mesmots", JSON.stringify({ liste: suivante })); // direct : on veut SAVOIR si le stockage est plein
     window.dispatchEvent(new Event(EVENEMENT_MES_MOTS));
     return true;
   } catch {
@@ -296,7 +296,7 @@ export function ajouterMonMot(it: string, fr: string, photo: string): boolean {
 
 export function retirerMonMot(id: string): void {
   try {
-    localStorage.setItem("mlew.mesmots", JSON.stringify({ liste: lireMesMots().filter((x) => x.id !== id) }));
+    localStorage.setItem("lmi.mesmots", JSON.stringify({ liste: lireMesMots().filter((x) => x.id !== id) }));
     window.dispatchEvent(new Event(EVENEMENT_MES_MOTS));
   } catch {
     /* stockage indisponible */
@@ -304,7 +304,7 @@ export function retirerMonMot(id: string): void {
 }
 
 /** Événement séparé : les mots de la famille ne déclenchent PAS le partage (partage.ts écoute EVENEMENT). */
-const EVENEMENT_MES_MOTS = "mlew-mesmots";
+const EVENEMENT_MES_MOTS = "lmi-mesmots";
 export function surMesMots(rappel: () => void): () => void {
   window.addEventListener(EVENEMENT_MES_MOTS, rappel);
   return () => window.removeEventListener(EVENEMENT_MES_MOTS, rappel);
@@ -317,7 +317,7 @@ export function leconsAujourdhui(enfant: string): number {
   return p.jourLecons?.date === aujourdhui() ? p.jourLecons.n : 0;
 }
 
-export const effacerProgres = (enfant: string) => ecrire(`mlew.progres.${enfant}`, { ...PROGRES_VIDE, remiseAZero: Date.now() });
+export const effacerProgres = (enfant: string) => ecrire(`lmi.progres.${enfant}`, { ...PROGRES_VIDE, remiseAZero: Date.now() });
 
 /* ---------- Réglages ---------- */
 
@@ -327,11 +327,11 @@ export interface ReglagesEnfant {
   toutOuvert?: boolean;
 }
 export function lireReglagesEnfant(enfant: string): ReglagesEnfant {
-  const r = lire<ReglagesEnfant>(`mlew.reglages.${enfant}`);
+  const r = lire<ReglagesEnfant>(`lmi.reglages.${enfant}`);
   const niveau = r?.niveau === "petit" || r?.niveau === "grand" ? r.niveau : niveauParDefaut(enfant, prenomDe(enfant));
   return { niveau, toutOuvert: r?.toutOuvert === true };
 }
-export const ecrireReglagesEnfant = (enfant: string, r: ReglagesEnfant) => ecrire(`mlew.reglages.${enfant}`, { ...r, maj: Date.now() });
+export const ecrireReglagesEnfant = (enfant: string, r: ReglagesEnfant) => ecrire(`lmi.reglages.${enfant}`, { ...r, maj: Date.now() });
 
 export interface ReglagesCommuns {
   /** dire aussi le mot dans la langue de la famille pendant la découverte */
@@ -342,10 +342,10 @@ export interface ReglagesCommuns {
   tutorielVu: boolean;
 }
 export function lireReglagesCommuns(): ReglagesCommuns {
-  const r = lire<ReglagesCommuns>("mlew.reglages");
+  const r = lire<ReglagesCommuns>("lmi.reglages");
   return { direFrancais: r?.direFrancais ?? true, langue: r?.langue === "es" ? "es" : "fr", tutorielVu: r?.tutorielVu === true };
 }
-export const ecrireReglagesCommuns = (r: ReglagesCommuns) => ecrire("mlew.reglages", { ...r, maj: Date.now() });
+export const ecrireReglagesCommuns = (r: ReglagesCommuns) => ecrire("lmi.reglages", { ...r, maj: Date.now() });
 
 /* ---------- Instantané (pour le partage entre appareils, voir partage.ts) ---------- */
 
@@ -362,22 +362,22 @@ export function instantane(enfants: string[]): Instantane {
   return {
     version: 1,
     enfants: Object.fromEntries(
-      enfants.map((e) => [e, { compagnon: lire(`mlew.compagnon.${e}`), progres: lire<Progres>(`mlew.progres.${e}`), reglages: lire(`mlew.reglages.${e}`) }]),
+      enfants.map((e) => [e, { compagnon: lire(`lmi.compagnon.${e}`), progres: lire<Progres>(`lmi.progres.${e}`), reglages: lire(`lmi.reglages.${e}`) }]),
     ),
-    reglages: lire("mlew.reglages"),
-    famille: lire("mlew.famille"),
+    reglages: lire("lmi.reglages"),
+    famille: lire("lmi.famille"),
   };
 }
 
 /** Écrit un instantané fusionné sur l'appareil (sans redéclencher le partage, voir partage.ts). */
 export function appliquerInstantane(inst: Instantane): void {
   for (const [e, d] of Object.entries(inst.enfants)) {
-    ecrire(`mlew.compagnon.${e}`, d.compagnon ?? null);
-    ecrire(`mlew.progres.${e}`, d.progres ?? null);
-    ecrire(`mlew.reglages.${e}`, d.reglages ?? null);
+    ecrire(`lmi.compagnon.${e}`, d.compagnon ?? null);
+    ecrire(`lmi.progres.${e}`, d.progres ?? null);
+    ecrire(`lmi.reglages.${e}`, d.reglages ?? null);
   }
-  ecrire("mlew.reglages", inst.reglages ?? null);
-  ecrire("mlew.famille", inst.famille ?? null);
+  ecrire("lmi.reglages", inst.reglages ?? null);
+  ecrire("lmi.famille", inst.famille ?? null);
 }
 
 export const EVENEMENT_CHANGEMENT = EVENEMENT;
