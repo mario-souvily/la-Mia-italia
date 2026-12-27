@@ -214,12 +214,16 @@
 
 ## Appli d'italien : langue apprise « it » (ADR-038, ADR-039)
 - **`it` est un champ, pas le pronom anglais** : `m.it`, `titreIt`, `"it"` (code de langue), `data-it`. N'écris plus jamais `en` pour la langue apprise.
-- **Tant que les contenus ne sont pas traduits, `it` contient de l'ANGLAIS** et `public/voix/` aussi : ne te fie pas au nom du champ, regarde le contenu.
+- **`img` n'est PAS une traduction oubliée** (ADR-042) : dans `contenus/*.json`, `img` est l'ancien mot anglais, gardé comme clé d'image. Ne le traduis pas, ne le supprime pas : les 329 images, `parcours.ts`, les dialogues et les histoires s'en servent. Pour ajouter un mot : `it` (italien), `img` (une clé unique dans sa catégorie, en anglais par habitude), `fr`.
+- **Dans le code, `"cat"`, `"ball"`, `"blue"`, `"Hello!"` entre crochets ou dans `m(…)` sont des clés d'image**, pas du texte montré à l'enfant. Le texte montré est toujours dans un champ `it`.
+- **Pas d'article ni d'accord fabriqué par le code** : `bilan.ts` et `chasse.ts` écrivent le mot sans article (« Dov'è? Guarda: gatto! ») parce que l'appli ne connaît pas le genre des mots. N'écris pas « il ${m.it} ».
+- **Histoires personnalisées** : devant `{ami}`, seulement « con » ou « e ». Jamais « di », « a », « da », « in », « su » (ils se collent à l'article : « del gatto », « sulla tartaruga »).
+- **Voix : une seule (Serena)**. Les clés « m|texte » de `voix-enregistrees.json` (Max) existent toujours, mais c'est la même voix. Après TOUT changement d'un texte italien, relance `scripts/voix/generer_voix.py` : `tests/parcours.test.ts` échoue tant qu'un texte n'a pas son fichier.
+- **Whisper : modèles « small » et « base », pas « small.en »** (qui ne comprend que l'anglais).
 - **`lang="en"` dans `mentions.tsx` est voulu** : c'est le résumé en anglais de la politique de confidentialité. Ne le renomme pas.
 - **`small.en` et `base.en` sont des noms de modèles Whisper** (commentaires, scripts) : ce ne sont pas des champs.
-- **`scripts/voix/` n'a pas été touché** : il fabrique encore la voix anglaise (Piper `en_GB-aru-medium`). À refaire avec une voix italienne, après les essais de l'ADR-031.
 - **Voix du téléphone** : il n'y a plus de voix de secours (l'anglais avait `en-US`) ; si la voix italienne n'est pas installée, le texte sans enregistrement n'est pas dit.
 - **Identité (ADR-040)** : identifiant famille `com.mariosouvily.lamiaitalia.famille`, public `com.mariosouvily.lamiaitalia`, stockage `lmi.`, port PC 3334. Ne remets JAMAIS `littleenglish`, `mlew.` ni 3333 : l'appli d'italien écraserait l'appli d'anglais ou mélangerait leurs progrès.
 - **Les secrets GitHub gardent le préfixe `MLEW_`** et la base les noms `mlew_…` : c'est voulu (ADR-040).
 - **Dans les ADR-001 à 037 et les sections anciennes de ce fichier**, les noms `mlew.`, `littleenglish`, 3333 et `/anglais` sont ceux de l'appli d'anglais : lis `lmi.`, `lamiaitalia`, 3334 et `/italien`.
-- **Les textes français des écrans disent encore « anglais »** (« Mot en anglais »…) : la clé de `traductions-es.ts` est le texte français EXACT, change les deux ensemble.
+- **La clé de `traductions-es.ts` est le texte français EXACT** : si tu changes un texte français d'un écran, change sa clé en même temps (sinon le test des traductions échoue).

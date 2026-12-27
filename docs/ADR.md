@@ -534,7 +534,7 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
   1 095 lignes dans 63 fichiers, renommage mécanique contrôlé par le compilateur TypeScript.
 - **Alternatives écartées** : garder `en` avec de l'italien dedans (piège permanent pour le suivant) ; un nom neutre
   (`cible`) : `data-cible` existe déjà dans `JeuEcoute` avec un autre sens, et le dépôt n'a qu'une langue apprise.
-- **État au 27/12/2026 — À LIRE** : seul le NOM a changé. Les contenus rangés dans `it` sont ENCORE EN ANGLAIS
+- **État juste après ce renommage** (dépassé depuis l'ADR-042, qui a traduit les contenus) : seul le NOM avait changé. Les contenus rangés dans `it` sont ENCORE EN ANGLAIS
   (mots, phrases, dialogues, histoires, chansons, textes anglais écrits en dur dans les écrans), et les fichiers de
   `public/voix/` sont la voix anglaise. L'appli fonctionne, mais elle enseigne encore l'anglais.
 - **Vérifié le 27/12/2026** (dans l'atelier, Chrome) : `tsc` (seule erreur, déjà présente avant : `LayoutProps` de
@@ -579,3 +579,23 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Alternatives écartées** : paola (libre de tout crédit, mais 17/30 sur les mots isolés) ; serena-high (deux fois plus lourde à faire tourner et moins bien reconnue) ; riccardo pour Max (qualité « x_low », 12/30, licence à relire) ; une seule voix pour Lily et Max (on ne saurait plus qui parle).
 - **Limites** : personne n'a écouté ces voix à l'oreille avant Mario ; la reconnaissance vocale ne juge ni l'accent ni le naturel ; il n'existe aucune voix d'homme italienne de bonne qualité sur les mots isolés, donc Max ne doit dire QUE des phrases ; Kokoro n'a été essayé que par `kokoro-onnx` (fichiers pris sur `huggingface.co/fastrtc/kokoro-onnx`).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.** Ne change ni de moteur ni de voix sans refaire les essais.
+
+## ADR-042 — Contenus en italien, et clé d'image stable `img` (27/12/2026)
+
+- **Décision 1 — les contenus sont en italien** : mots et phrases des niveaux 1 et 2 et des îles de saison (`contenus/*.json`, 396 entrées), noms des îles et des niveaux, 14 dialogues, 15 histoires, 5 histoires personnalisées, ordres de « Simone dice », 16 coloriages, consignes, félicitations, textes des écrans, phrases du bilan et de la chasse au trésor. Les explications pour le parent restent en français.
+- **Décision 2 — une clé d'image qui ne se traduit pas** : chaque mot des JSON a deux champs : `it` (le mot italien : affiché, dit, écrit, compté dans les progrès) et `img` (l'ANCIEN MOT ANGLAIS : « cat », « a red apple »). `img` sert à retrouver l'image (`images.ts`, `images-3d.ts`, fichiers `public/images/mots/`) et à désigner un mot dans le code : `parcours.ts` (`m("cat", "animaux")`), images des dialogues et des histoires (`["ball", "objets"]`), couleurs du coloriage (`"blue"`), clés des compagnons (`cat`, `pink`).
+  - **Pourquoi** : les 329 images, leurs noms de fichiers et une dizaine de tables étaient rangés par mot anglais. Avec `img`, on a traduit 396 mots sans refaire une image ni renommer un fichier.
+  - `imageDe(mot, catégorie)` accepte le mot italien OU la clé (`cleImage()` dans `images.ts`).
+- **Alphabet** : 21 lettres italiennes (« A come ape. », « B come banana. »…), puis les 5 lettres étrangères J, K, W, X, Y (« J come jeans. », « X è in taxi. »). Chaque exemple réutilise l'image d'un mot du vocabulaire quand il existe ; 4 images nouvelles (hotel, isola, würstel, taxi) faites avec `scripts/images/generer_images.py`.
+- **Niveau 4 refait pour l'italien** (`parcours.ts`) : premiers sons (pas de H, pas de « sc / gn / gl »), mots à épeler de 3 à 7 lettres sans accent, phrases à remettre en ordre d'au moins 3 mots.
+- **Italien sans genre** : l'appli ne connaît ni le genre des mots ni celui de l'enfant. Les phrases fabriquées (`bilan.ts`, `chasse.ts`) n'ont PAS d'article devant le mot ; les histoires personnalisées disent « è felice », « ha sonno ». Les compagnons, eux, ont leur article et leur genre (`compagnons.ts`) : « il gatto rosa », « l'ape gialla ».
+- **Mots choisis, à relire par une personne qui parle italien** : « bebè », « zuppa », « vasca », « maestra », « macchina », « maglietta », « patatine », « tombola » (pour le bingo), « Simone dice », « Ciao! » partout pour « Hello! » (même au magasin). AUCUN ITALOPHONE N'A RELU CES TEXTES.
+- **Alternatives écartées** : renommer les 329 fichiers d'images et toutes les tables en italien (long, risqué, sans gain pour l'enfant) ; garder les mots anglais comme identifiants cachés sans le dire (piège pour le suivant : d'où ce champ nommé et documenté).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.** Ne traduis jamais un champ `img`.
+
+## ADR-043 — Les chansons anglaises sont retirées ; pas encore de chansons italiennes (27/12/2026)
+
+- **Décision** : les 23 comptines anglaises (LibriVox) et leurs fichiers (`public/audio/histoires/`, 3,8 Mo) sont retirés. `contes-audio.ts` exporte une liste vide ; la partie « Canzoni » de l'écran des histoires ne s'affiche que s'il y a des chansons ; le mode voiture ne dit que des mots.
+- **Pourquoi** : une appli d'italien ne peut pas faire chanter en anglais. Trouver des comptines italiennes dont le texte ET l'enregistrement sont libres demande une recherche et une écoute qui ne sont pas faites.
+- **Reste à faire (demande de Mario : chansons du domaine public avec un enregistrement libre)** : chercher sur LibriVox et Wikimedia Commons des comptines italiennes chantées, vérifier la licence de chaque enregistrement, les minuter, puis les ajouter comme dans l'appli d'anglais (ADR-019 à ADR-025).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine** : ne remets pas les chansons anglaises.
