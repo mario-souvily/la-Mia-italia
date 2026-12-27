@@ -36,7 +36,7 @@ export function Diplome({ enfant }: { enfant: string }) {
   }, [enfant]);
   useEffect(() => {
     if (!ile || !profil) return;
-    const t = setTimeout(() => direSuite([[tr("Bravo {0} ! Voici ton diplôme.", profil.prenom), tr.langue], [`Well done, ${profil.prenom}!`, "en"]]), 400);
+    const t = setTimeout(() => direSuite([[tr("Bravo {0} ! Voici ton diplôme.", profil.prenom), tr.langue], [`Well done, ${profil.prenom}!`, "it"]]), 400);
     return () => clearTimeout(t);
   }, [ile, profil]);
   if (profil === undefined || !progres || !compagnon) return <main className="min-h-screen bg-[#FFF6D6]" />;
@@ -64,7 +64,7 @@ export function Diplome({ enfant }: { enfant: string }) {
             <p className="titre text-[46px] leading-none" style={{ color: ile.couleur }}>{profil.prenom}</p>
             <CompagnonHabille animal={compagnon.animal} couleur={hexDe(compagnon.couleur)} taille={120} accessoires={accessoiresPortes(progres)} />
             <p className="text-[17px] font-bold text-encre">
-              {tr("pour avoir terminé l'île")} <span className="titre text-[22px]">{ile.emoji} {ile.titreEn}</span>
+              {tr("pour avoir terminé l'île")} <span className="titre text-[22px]">{ile.emoji} {ile.titreIt}</span>
             </p>
             <p className="titre text-[20px] text-encre">
               {mots} words · {etoiles} ⭐
@@ -98,7 +98,7 @@ export function Diplome({ enfant }: { enfant: string }) {
         {terminees.map((i) => (
           <button key={i.cle} type="button" data-ile={i.cle} onClick={() => setIle(i)} className="h-[130px] rounded-[28px] bg-white flex flex-col items-center justify-center gap-1 border-4 shadow-[0_6px_0_#F1DFA0] active:translate-y-1" style={{ borderColor: i.couleur }}>
             <span className="text-[40px] leading-none">{i.emoji}</span>
-            <span className="titre text-[19px] leading-tight text-encre text-center px-1">{i.titreEn}</span>
+            <span className="titre text-[19px] leading-tight text-encre text-center px-1">{i.titreIt}</span>
             <span className="text-[13px] font-bold text-[#8A6A00]">🎓 Diploma</span>
           </button>
         ))}

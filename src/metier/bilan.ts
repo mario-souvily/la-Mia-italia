@@ -13,35 +13,35 @@ import { TOUS_LES_MOTS, type Mot } from "@/contenus/vocabulaire";
 import type { Progres } from "@/donnees/stockage";
 
 export interface Phrase {
-  en: string;
+  it: string;
   fr: string;
   /** la même explication en espagnol (langue de la famille, ADR-035) */
   es: string;
 }
 type Modele = (m: Mot) => Phrase;
 const fr = (m: Mot) => m.fr.replace(/\s*\(.*\)/, "");
-const note = (m: Mot) => `(${m.en} : ${fr(m)})`;
+const note = (m: Mot) => `(${m.it} : ${fr(m)})`;
 const es = (m: Mot) => (m.es ?? m.fr).replace(/\s*\(.*\)/, "");
-const noteEs = (m: Mot) => `(${m.en}: ${es(m)})`;
-const lesAnimaux: Modele = (m) => ({ en: `Where is the ${m.en}?`, fr: `Où est… ? ${note(m)}`, es: `¿Dónde está…? ${noteEs(m)}` });
-const aManger: Modele = (m) => ({ en: `Mmm, ${m.en}! Do you want some?`, fr: `Miam ! Tu en veux ? ${note(m)}`, es: `¡Ñam! ¿Quieres? ${noteEs(m)}` });
+const noteEs = (m: Mot) => `(${m.it}: ${es(m)})`;
+const lesAnimaux: Modele = (m) => ({ it: `Where is the ${m.it}?`, fr: `Où est… ? ${note(m)}`, es: `¿Dónde está…? ${noteEs(m)}` });
+const aManger: Modele = (m) => ({ it: `Mmm, ${m.it}! Do you want some?`, fr: `Miam ! Tu en veux ? ${note(m)}`, es: `¡Ñam! ¿Quieres? ${noteEs(m)}` });
 const MODELES: Record<string, Modele> = {
-  couleurs: (m) => ({ en: `What colour is it? It's ${m.en}!`, fr: `C'est de quelle couleur ? C'est ${fr(m)} !`, es: `¿De qué color es? ¡Es ${es(m)}!` }),
-  chiffres: (m) => ({ en: `How many? ${m.en[0].toUpperCase()}${m.en.slice(1)}!`, fr: `Combien ? ${fr(m)} !`, es: `¿Cuántos? ¡${es(m)}!` }),
+  couleurs: (m) => ({ it: `What colour is it? It's ${m.it}!`, fr: `C'est de quelle couleur ? C'est ${fr(m)} !`, es: `¿De qué color es? ¡Es ${es(m)}!` }),
+  chiffres: (m) => ({ it: `How many? ${m.it[0].toUpperCase()}${m.it.slice(1)}!`, fr: `Combien ? ${fr(m)} !`, es: `¿Cuántos? ¡${es(m)}!` }),
   animaux: lesAnimaux, ferme: lesAnimaux, sauvages: lesAnimaux, mer: lesAnimaux, "petites-betes": lesAnimaux,
   fruits: aManger, legumes: aManger, aliments: aManger, gouter: aManger,
-  vetements: (m) => ({ en: `Put on your ${m.en}.`, fr: `Mets… ${note(m)}`, es: `Ponte… ${noteEs(m)}` }),
-  corps: (m) => ({ en: `Touch your ${m.en}!`, fr: `Touche… ${note(m)}`, es: `Tócate… ${noteEs(m)}` }),
-  famille: (m) => ({ en: `Who is it? It's ${m.en}!`, fr: `Qui est-ce ? C'est… ${note(m)}`, es: `¿Quién es? Es… ${noteEs(m)}` }),
-  emotions: (m) => ({ en: `Are you ${m.en}?`, fr: `Est-ce que tu es… ? ${note(m)}`, es: `¿Estás…? ${noteEs(m)}` }),
-  verbes: (m) => ({ en: `Time to ${m.en.replace(/\bmy\b/g, "your")}!`, fr: `C'est l'heure de… ${note(m)}`, es: `Es la hora de… ${noteEs(m)}` }),
-  meteo: (m) => ({ en: `Look outside! Is it ${m.en}?`, fr: `Regarde dehors ! Est-ce qu'il fait… ? ${note(m)}`, es: `¡Mira fuera! ¿Hace…? ${noteEs(m)}` }),
+  vetements: (m) => ({ it: `Put on your ${m.it}.`, fr: `Mets… ${note(m)}`, es: `Ponte… ${noteEs(m)}` }),
+  corps: (m) => ({ it: `Touch your ${m.it}!`, fr: `Touche… ${note(m)}`, es: `Tócate… ${noteEs(m)}` }),
+  famille: (m) => ({ it: `Who is it? It's ${m.it}!`, fr: `Qui est-ce ? C'est… ${note(m)}`, es: `¿Quién es? Es… ${noteEs(m)}` }),
+  emotions: (m) => ({ it: `Are you ${m.it}?`, fr: `Est-ce que tu es… ? ${note(m)}`, es: `¿Estás…? ${noteEs(m)}` }),
+  verbes: (m) => ({ it: `Time to ${m.it.replace(/\bmy\b/g, "your")}!`, fr: `C'est l'heure de… ${note(m)}`, es: `Es la hora de… ${noteEs(m)}` }),
+  meteo: (m) => ({ it: `Look outside! Is it ${m.it}?`, fr: `Regarde dehors ! Est-ce qu'il fait… ? ${note(m)}`, es: `¡Mira fuera! ¿Hace…? ${noteEs(m)}` }),
   maison: lesAnimaux, objets: lesAnimaux, repas: lesAnimaux, transports: lesAnimaux,
 };
 const SANS_OU: string[] = ["breakfast", "lunch", "dinner", "rainbow"]; // « Where is the breakfast? » sonne faux
-const general: Modele = (m) => ({ en: `Say it together: “${m.en}”`, fr: `Dites-le ensemble : « ${fr(m)} »`, es: `Decidlo juntos: «${es(m)}»` });
+const general: Modele = (m) => ({ it: `Say it together: “${m.it}”`, fr: `Dites-le ensemble : « ${fr(m)} »`, es: `Decidlo juntos: «${es(m)}»` });
 export function phrasePour(m: Mot): Phrase {
-  if (SANS_OU.includes(m.en)) return general(m);
+  if (SANS_OU.includes(m.it)) return general(m);
   return (MODELES[m.cat] ?? general)(m);
 }
 
@@ -57,7 +57,7 @@ export interface Bilan {
 }
 
 const cleJour = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const motDe = (en: string) => TOUS_LES_MOTS.find((m) => m.en === en);
+const motDe = (it: string) => TOUS_LES_MOTS.find((m) => m.it === it);
 
 /** Bilan des 7 derniers jours (aujourd'hui compris). `hasard` permet des tests reproductibles. */
 export function bilanSemaine(p: Progres, maintenant = new Date(), hasard: () => number = Math.random): Bilan {
@@ -74,8 +74,8 @@ export function bilanSemaine(p: Progres, maintenant = new Date(), hasard: () => 
   }
   const acquis: Mot[] = [];
   const bloquent: Mot[] = [];
-  for (const [en, ok] of etat) {
-    const m = motDe(en);
+  for (const [it, ok] of etat) {
+    const m = motDe(it);
     if (m) (ok ? acquis : bloquent).push(m);
   }
   // Phrases : avec les mots acquis de la semaine ; à défaut, avec les mots les mieux connus depuis le début.
@@ -84,7 +84,7 @@ export function bilanSemaine(p: Progres, maintenant = new Date(), hasard: () => 
     : Object.entries(p.mots ?? {})
         .filter(([, s]) => s.ok > 0)
         .sort((a, b) => b[1].ok - a[1].ok)
-        .map(([en]) => motDe(en))
+        .map(([it]) => motDe(it))
         .filter((m): m is Mot => !!m)
         .slice(0, 12);
   const phrases: Phrase[] = [];
@@ -95,7 +95,7 @@ export function bilanSemaine(p: Progres, maintenant = new Date(), hasard: () => 
     for (const m of melange) {
       if (phrases.length >= 3) break;
       const ph = phrasePour(m);
-      if (phrases.some((x) => x.en === ph.en) || (passe === 0 && cats.has(m.cat))) continue;
+      if (phrases.some((x) => x.it === ph.it) || (passe === 0 && cats.has(m.cat))) continue;
       cats.add(m.cat);
       phrases.push(ph);
     }

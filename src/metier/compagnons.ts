@@ -7,23 +7,23 @@
  * Pour ajouter un animal : ajoute-le ici ET son dessin dans Compagnon.tsx (même clé).
  */
 export const ANIMAUX = [
-  { cle: "cat", en: "cat", fr: "chat" },
-  { cle: "dog", en: "dog", fr: "chien" },
-  { cle: "rabbit", en: "rabbit", fr: "lapin" },
-  { cle: "unicorn", en: "unicorn", fr: "licorne" },
-  { cle: "wolf", en: "wolf", fr: "loup" },
-  { cle: "fish", en: "fish", fr: "poisson" },
-  { cle: "bee", en: "bee", fr: "abeille" },
-  { cle: "butterfly", en: "butterfly", fr: "papillon" },
-  { cle: "turtle", en: "turtle", fr: "tortue" },
+  { cle: "cat", it: "cat", fr: "chat" },
+  { cle: "dog", it: "dog", fr: "chien" },
+  { cle: "rabbit", it: "rabbit", fr: "lapin" },
+  { cle: "unicorn", it: "unicorn", fr: "licorne" },
+  { cle: "wolf", it: "wolf", fr: "loup" },
+  { cle: "fish", it: "fish", fr: "poisson" },
+  { cle: "bee", it: "bee", fr: "abeille" },
+  { cle: "butterfly", it: "butterfly", fr: "papillon" },
+  { cle: "turtle", it: "turtle", fr: "tortue" },
 ] as const;
 
 export const COULEURS = [
-  { cle: "pink", en: "pink", fr: "rose", hex: "#F58FB5" },
-  { cle: "purple", en: "purple", fr: "violet", hex: "#A77BE0" },
-  { cle: "green", en: "green", fr: "vert", hex: "#5CC08A" },
-  { cle: "blue", en: "blue", fr: "bleu", hex: "#5BA8F0" },
-  { cle: "yellow", en: "yellow", fr: "jaune", hex: "#F5C842" },
+  { cle: "pink", it: "pink", fr: "rose", hex: "#F58FB5" },
+  { cle: "purple", it: "purple", fr: "violet", hex: "#A77BE0" },
+  { cle: "green", it: "green", fr: "vert", hex: "#5CC08A" },
+  { cle: "blue", it: "blue", fr: "bleu", hex: "#5BA8F0" },
+  { cle: "yellow", it: "yellow", fr: "jaune", hex: "#F5C842" },
 ] as const;
 
 export type CleAnimal = (typeof ANIMAUX)[number]["cle"];

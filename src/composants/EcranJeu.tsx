@@ -157,19 +157,19 @@ export function MenuJeux({ enfant }: { enfant: string }) {
           </Link>
         </p>
       )}
-      {etat.ouvert && etat.mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2">{tr("Choisis un jeu ! Chaque partie donne des étoiles.")}</p>}
+      {etat.ouvert && etat.mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2">{tr("Choisis un jeu ! Chaque partie donne des étoiles.")}</p>}
       <div className={`grid grid-cols-2 gap-4 w-full ${etat.ouvert ? "" : "opacity-40 pointer-events-none"}`} aria-hidden={!etat.ouvert}>
         {JEUX.map((j) => (
           <Link key={j} href={`/jeux/${enfant}/${j}/`} tabIndex={etat.ouvert ? 0 : -1} className={tuile} style={{ background: FICHES[j].couleur, boxShadow: `0 7px 0 ${FICHES[j].ombre}` }}>
             <span className="text-[40px] leading-none">{FICHES[j].emoji}</span>
             <span className="text-[21px] leading-tight">{FICHES[j].titre}</span>
-            {etat.mode !== "en" && <span className="text-[13px] font-bold opacity-90 leading-tight" style={{ fontFamily: "var(--font-texte)" }}>{tr(FICHES[j].fr)}</span>}
+            {etat.mode !== "it" && <span className="text-[13px] font-bold opacity-90 leading-tight" style={{ fontFamily: "var(--font-texte)" }}>{tr(FICHES[j].fr)}</span>}
           </Link>
         ))}
         <Link href={`/revision/${enfant}/`} tabIndex={etat.ouvert ? 0 : -1} className={tuile} style={{ background: "#F08A3C", boxShadow: "0 7px 0 #B85F1C" }}>
           <span className="text-[40px] leading-none">👂</span>
           <span className="text-[21px] leading-tight">Listen and find</span>
-          {etat.mode !== "en" && <span className="text-[13px] font-bold opacity-90 leading-tight" style={{ fontFamily: "var(--font-texte)" }}>{tr("Écoute et trouve")}</span>}
+          {etat.mode !== "it" && <span className="text-[13px] font-bold opacity-90 leading-tight" style={{ fontFamily: "var(--font-texte)" }}>{tr("Écoute et trouve")}</span>}
         </Link>
       </div>
       {etat.mesMots > 0 && (

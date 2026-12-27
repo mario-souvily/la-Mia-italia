@@ -88,7 +88,7 @@ export function ActiviteTracer({ lettres, mode, onFin }: PropsActivite & { lettr
     setPret(false);
     effacements.current = 0;
     void preparer();
-    const t = setTimeout(() => direSuite(index === 0 ? [...morceauxConsigne("tracer", mode), [nomDe(lettre), "en"]] : [[nomDe(lettre), "en"]]), 400);
+    const t = setTimeout(() => direSuite(index === 0 ? [...morceauxConsigne("tracer", mode), [nomDe(lettre), "it"]] : [[nomDe(lettre), "it"]]), 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- une préparation par lettre
   }, [index]);
@@ -162,7 +162,7 @@ export function ActiviteTracer({ lettres, mode, onFin }: PropsActivite & { lettr
         <h1 className="titre text-[30px] leading-none text-encre">Trace it!</h1>
         <BoutonSon taille={60} onClick={() => dire(nomDe(lettre))} etiquette="Écouter le nom de la lettre" />
       </div>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("tracer", mode)}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("tracer", mode)}</p>}
       <div className={`relative rounded-[34px] bg-white shadow-[0_8px_0_#CFE3F5] border-[5px] ${gagne ? "border-feuille" : "border-transparent"}`} style={{ width: "min(100%, 340px)", aspectRatio: "1 / 1" }}>
         {/* Le modèle : la lettre en gris clair, sous la toile, dessinée par la MÊME fonction que le masque (alignement exact). */}
         <canvas ref={fond} aria-hidden="true" className="absolute inset-0 w-full h-full rounded-[28px]" />

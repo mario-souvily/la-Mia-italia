@@ -61,11 +61,11 @@ function Dessin({ img, taille, cat }: { img: Image; taille: number; cat?: string
   return <DessinSimple img={img} taille={taille} cat={cat} />;
 }
 
-export function ImageMot({ en, cat, taille = 120, photo }: { en: string; cat?: string; taille?: number; photo?: string }) {
+export function ImageMot({ it, cat, taille = 120, photo }: { it: string; cat?: string; taille?: number; photo?: string }) {
   if (photo)
     // eslint-disable-next-line @next/next/no-img-element -- photo de famille enregistrée sur l'appareil (data URL)
     return <img src={photo} alt="" aria-hidden="true" draggable={false} className="select-none rounded-[22%] object-cover" style={{ width: taille, height: taille }} />;
-  return <Dessin img={imageDe(en, cat)} taille={taille} cat={cat} />;
+  return <Dessin img={imageDe(it, cat)} taille={taille} cat={cat} />;
 }
 
 function DessinSimple({ img, taille, cat }: { img: Image; taille: number; cat?: string }) {

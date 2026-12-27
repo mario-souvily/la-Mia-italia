@@ -40,7 +40,7 @@ public class MotDuJourWidget extends AppWidgetProvider {
                 JSONArray liste = new JSONArray(lire(context, "public/mot-du-jour.json"));
                 if (liste.length() > 0) {
                     JSONObject mot = liste.getJSONObject((int) Math.floorMod(LocalDate.now().toEpochDay(), (long) liste.length()));
-                    vues.setTextViewText(R.id.widget_mot, mot.getString("en"));
+                    vues.setTextViewText(R.id.widget_mot, mot.getString("it"));
                     vues.setTextViewText(R.id.widget_traduction, mot.getString("fr"));
                     try (InputStream flux = context.getAssets().open("public/" + mot.getString("image"))) {
                         Bitmap image = BitmapFactory.decodeStream(flux);

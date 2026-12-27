@@ -39,8 +39,8 @@ export type Image =
  * Les mots plus anciens n'ont pas ce champ : leur emoji est dans EMOJIS ci-dessous.
  */
 const SPECS: Record<string, string> = {};
-for (const fichier of [niveau1, niveau2, saisons] as { categories: { cle: string; mots: { en: string; image?: string }[] }[] }[])
-  for (const c of fichier.categories) for (const m of c.mots) if (m.image) SPECS[`${c.cle}|${m.en}`] = m.image;
+for (const fichier of [niveau1, niveau2, saisons] as { categories: { cle: string; mots: { it: string; image?: string }[] }[] }[])
+  for (const c of fichier.categories) for (const m of c.mots) if (m.image) SPECS[`${c.cle}|${m.it}`] = m.image;
 
 export const COULEURS_MOTS: Record<string, string> = {
   pink: "#F58FB5", purple: "#A77BE0", green: "#3FAE6E", blue: "#4A90E2", yellow: "#F5C842", red: "#E53935",
@@ -100,14 +100,14 @@ const PAR_CATEGORIE: Record<string, Record<string, string>> = {
  * par le compagnon de l'enfant, qui « dit » le pictogramme dans une bulle (choix « 5B », ADR-029).
  */
 const CATEGORIES_PHRASES = ["politesse", "politesse2", "presentation"];
-const estPhrase = (en: string, categorie?: string) => (!!categorie && CATEGORIES_PHRASES.includes(categorie)) || en === "Good morning!" || en === "Good night!";
+const estPhrase = (it: string, categorie?: string) => (!!categorie && CATEGORIES_PHRASES.includes(categorie)) || it === "Good morning!" || it === "Good night!";
 
 /** La spécification d'image écrite dans le JSON (champ `image`), ou undefined : pour scripts/images/lister-emojis.ts. */
-export const specDe = (categorie: string, en: string): string | undefined => SPECS[`${categorie}|${en}`];
+export const specDe = (categorie: string, it: string): string | undefined => SPECS[`${categorie}|${it}`];
 
 /** `avec3d = false` : l'image « source » (emoji ou dessin), utilisée par scripts/images/lister-emojis.ts. */
-export function imageDe(en: string, categorie?: string, avec3d = true): Image {
-  const cle = en; // les clés sont écrites exactement comme dans le vocabulaire
+export function imageDe(it: string, categorie?: string, avec3d = true): Image {
+  const cle = it; // les clés sont écrites exactement comme dans le vocabulaire
   const base = `${process.env.NEXT_PUBLIC_BASE ?? ""}/images/mots/`;
   const spec = categorie ? SPECS[`${categorie}|${cle}`] : undefined;
   if (spec?.startsWith("FORME:")) return { type: "forme", valeur: spec.slice(6) };
@@ -134,4 +134,4 @@ export function imageDe(en: string, categorie?: string, avec3d = true): Image {
 }
 
 /** Pour les tests : les mots du vocabulaire qui n'ont pas d'image. */
-export const aUneImage = (en: string, categorie?: string) => en in COULEURS_MOTS || en in CHIFFRES || en in ANIMAUX_DESSINES || en in EMOJIS || (!!categorie && `${categorie}|${en}` in SPECS);
+export const aUneImage = (it: string, categorie?: string) => it in COULEURS_MOTS || it in CHIFFRES || it in ANIMAUX_DESSINES || it in EMOJIS || (!!categorie && `${categorie}|${it}` in SPECS);

@@ -8,55 +8,55 @@
    "titre_es": "Halloween",
    "mots": [
     {
-     "en": "ghost",
+     "it": "ghost",
      "fr": "fantôme",
      "es": "fantasma",
      "image": "👻"
     },
     {
-     "en": "bat",
+     "it": "bat",
      "fr": "chauve-souris",
      "es": "murciélago",
      "image": "🦇"
     },
     {
-     "en": "witch",
+     "it": "witch",
      "fr": "sorcière",
      "es": "bruja",
      "image": "🧙‍♀️"
     },
     {
-     "en": "owl",
+     "it": "owl",
      "fr": "hibou",
      "es": "búho",
      "image": "🦉"
     },
     {
-     "en": "spider web",
+     "it": "spider web",
      "fr": "toile d'araignée",
      "es": "telaraña",
      "image": "🕸️"
     },
     {
-     "en": "candle",
+     "it": "candle",
      "fr": "bougie",
      "es": "vela",
      "image": "🕯️"
     },
     {
-     "en": "broom",
+     "it": "broom",
      "fr": "balai",
      "es": "escoba",
      "image": "🧹"
     },
     {
-     "en": "mask",
+     "it": "mask",
      "fr": "masque",
      "es": "máscara",
      "image": "🎭"
     }
    ],
-   "titre_en": "Halloween",
+   "titre_it": "Halloween",
    "couleur": "#F57C00",
    "emoji": "🎃",
    "mois": [
@@ -70,55 +70,55 @@
    "titre_es": "Navidad",
    "mots": [
     {
-     "en": "Christmas tree",
+     "it": "Christmas tree",
      "fr": "sapin de Noël",
      "es": "árbol de Navidad",
      "image": "🎄"
     },
     {
-     "en": "present",
+     "it": "present",
      "fr": "cadeau",
      "es": "regalo",
      "image": "🎁"
     },
     {
-     "en": "Father Christmas",
+     "it": "Father Christmas",
      "fr": "père Noël",
      "es": "Papá Noel",
      "image": "🎅"
     },
     {
-     "en": "snowman",
+     "it": "snowman",
      "fr": "bonhomme de neige",
      "es": "muñeco de nieve",
      "image": "⛄"
     },
     {
-     "en": "reindeer",
+     "it": "reindeer",
      "fr": "renne",
      "es": "reno",
      "image": "🦌"
     },
     {
-     "en": "bell",
+     "it": "bell",
      "fr": "cloche",
      "es": "campana",
      "image": "🔔"
     },
     {
-     "en": "sleigh",
+     "it": "sleigh",
      "fr": "traîneau",
      "es": "trineo",
      "image": "🛷"
     },
     {
-     "en": "elf",
+     "it": "elf",
      "fr": "lutin",
      "es": "duende",
      "image": "🧝"
     }
    ],
-   "titre_en": "Christmas",
+   "titre_it": "Christmas",
    "couleur": "#C62828",
    "emoji": "🎄",
    "mois": [
@@ -132,49 +132,49 @@
    "titre_es": "Pascua y la primavera",
    "mots": [
     {
-     "en": "bunny",
+     "it": "bunny",
      "fr": "petit lapin",
      "es": "conejito",
      "image": "🐰"
     },
     {
-     "en": "chick",
+     "it": "chick",
      "fr": "poussin",
      "es": "pollito",
      "image": "🐥"
     },
     {
-     "en": "basket",
+     "it": "basket",
      "fr": "panier",
      "es": "cesta",
      "image": "🧺"
     },
     {
-     "en": "flower",
+     "it": "flower",
      "fr": "fleur",
      "es": "flor",
      "image": "🌷"
     },
     {
-     "en": "nest",
+     "it": "nest",
      "fr": "nid",
      "es": "nido",
      "image": "🪺"
     },
     {
-     "en": "garden",
+     "it": "garden",
      "fr": "jardin",
      "es": "jardín",
      "image": "🏡"
     },
     {
-     "en": "spring",
+     "it": "spring",
      "fr": "printemps",
      "es": "primavera",
      "image": "🌱"
     }
    ],
-   "titre_en": "Easter and spring",
+   "titre_it": "Easter and spring",
    "couleur": "#7CB342",
    "emoji": "🐣",
    "mois": [
@@ -189,49 +189,49 @@
    "titre_es": "El verano en la playa",
    "mots": [
     {
-     "en": "beach",
+     "it": "beach",
      "fr": "plage",
      "es": "playa",
      "image": "🏖️"
     },
     {
-     "en": "sea",
+     "it": "sea",
      "fr": "mer",
      "es": "mar",
      "image": "🌊"
     },
     {
-     "en": "shell",
+     "it": "shell",
      "fr": "coquillage",
      "es": "concha",
      "image": "🐚"
     },
     {
-     "en": "bucket",
+     "it": "bucket",
      "fr": "seau",
      "es": "cubo",
      "image": "🪣"
     },
     {
-     "en": "sunglasses",
+     "it": "sunglasses",
      "fr": "lunettes de soleil",
      "es": "gafas de sol",
      "image": "🕶️"
     },
     {
-     "en": "swimsuit",
+     "it": "swimsuit",
      "fr": "maillot de bain",
      "es": "bañador",
      "image": "🩱"
     },
     {
-     "en": "sun cream",
+     "it": "sun cream",
      "fr": "crème solaire",
      "es": "crema solar",
      "image": "🧴"
     }
    ],
-   "titre_en": "Summer at the beach",
+   "titre_it": "Summer at the beach",
    "couleur": "#00ACC1",
    "emoji": "🏖️",
    "mois": [

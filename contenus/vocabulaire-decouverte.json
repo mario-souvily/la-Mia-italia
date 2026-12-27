@@ -9,27 +9,27 @@
    "titre": "Dire bonjour",
    "mots": [
     {
-     "en": "Hello!",
+     "it": "Hello!",
      "fr": "Bonjour !",
      "es": "¡Hola!"
     },
     {
-     "en": "Bye-bye!",
+     "it": "Bye-bye!",
      "fr": "Au revoir !",
      "es": "¡Adiós!"
     },
     {
-     "en": "Yes",
+     "it": "Yes",
      "fr": "Oui",
      "es": "Sí"
     },
     {
-     "en": "No",
+     "it": "No",
      "fr": "Non",
      "es": "No"
     },
     {
-     "en": "Thank you!",
+     "it": "Thank you!",
      "fr": "Merci !",
      "es": "¡Gracias!"
     }
@@ -42,57 +42,57 @@
    "titre": "Les couleurs",
    "mots": [
     {
-     "en": "red",
+     "it": "red",
      "fr": "rouge",
      "es": "rojo"
     },
     {
-     "en": "blue",
+     "it": "blue",
      "fr": "bleu",
      "es": "azul"
     },
     {
-     "en": "yellow",
+     "it": "yellow",
      "fr": "jaune",
      "es": "amarillo"
     },
     {
-     "en": "green",
+     "it": "green",
      "fr": "vert",
      "es": "verde"
     },
     {
-     "en": "pink",
+     "it": "pink",
      "fr": "rose",
      "es": "rosa"
     },
     {
-     "en": "purple",
+     "it": "purple",
      "fr": "violet",
      "es": "morado"
     },
     {
-     "en": "orange",
+     "it": "orange",
      "fr": "orange",
      "es": "naranja"
     },
     {
-     "en": "white",
+     "it": "white",
      "fr": "blanc",
      "es": "blanco"
     },
     {
-     "en": "black",
+     "it": "black",
      "fr": "noir",
      "es": "negro"
     },
     {
-     "en": "brown",
+     "it": "brown",
      "fr": "marron",
      "es": "marrón"
     },
     {
-     "en": "grey",
+     "it": "grey",
      "fr": "gris",
      "es": "gris"
     }
@@ -105,52 +105,52 @@
    "titre": "Les chiffres de 1 à 10",
    "mots": [
     {
-     "en": "one",
+     "it": "one",
      "fr": "un",
      "es": "uno"
     },
     {
-     "en": "two",
+     "it": "two",
      "fr": "deux",
      "es": "dos"
     },
     {
-     "en": "three",
+     "it": "three",
      "fr": "trois",
      "es": "tres"
     },
     {
-     "en": "four",
+     "it": "four",
      "fr": "quatre",
      "es": "cuatro"
     },
     {
-     "en": "five",
+     "it": "five",
      "fr": "cinq",
      "es": "cinco"
     },
     {
-     "en": "six",
+     "it": "six",
      "fr": "six",
      "es": "seis"
     },
     {
-     "en": "seven",
+     "it": "seven",
      "fr": "sept",
      "es": "siete"
     },
     {
-     "en": "eight",
+     "it": "eight",
      "fr": "huit",
      "es": "ocho"
     },
     {
-     "en": "nine",
+     "it": "nine",
      "fr": "neuf",
      "es": "nueve"
     },
     {
-     "en": "ten",
+     "it": "ten",
      "fr": "dix",
      "es": "diez"
     }
@@ -163,49 +163,49 @@
    "titre_es": "Las formas",
    "mots": [
     {
-     "en": "circle",
+     "it": "circle",
      "fr": "rond",
      "es": "círculo",
      "image": "FORME:circle"
     },
     {
-     "en": "square",
+     "it": "square",
      "fr": "carré",
      "es": "cuadrado",
      "image": "FORME:square"
     },
     {
-     "en": "triangle",
+     "it": "triangle",
      "fr": "triangle",
      "es": "triángulo",
      "image": "FORME:triangle"
     },
     {
-     "en": "rectangle",
+     "it": "rectangle",
      "fr": "rectangle",
      "es": "rectángulo",
      "image": "FORME:rectangle"
     },
     {
-     "en": "heart",
+     "it": "heart",
      "fr": "cœur",
      "es": "corazón",
      "image": "FORME:heart"
     },
     {
-     "en": "oval",
+     "it": "oval",
      "fr": "ovale",
      "es": "óvalo",
      "image": "FORME:oval"
     },
     {
-     "en": "diamond",
+     "it": "diamond",
      "fr": "losange",
      "es": "rombo",
      "image": "FORME:diamond"
     },
     {
-     "en": "cross",
+     "it": "cross",
      "fr": "croix",
      "es": "cruz",
      "image": "FORME:cross"
@@ -219,157 +219,157 @@
    "titre_es": "El abecedario",
    "mots": [
     {
-     "en": "A is for apple.",
+     "it": "A is for apple.",
      "fr": "A comme apple, la pomme",
      "es": "A de apple, la manzana",
      "image": "LETTRE:A|fruits|apple"
     },
     {
-     "en": "B is for ball.",
+     "it": "B is for ball.",
      "fr": "B comme ball, le ballon",
      "es": "B de ball, la pelota",
      "image": "LETTRE:B|objets|ball"
     },
     {
-     "en": "C is for cat.",
+     "it": "C is for cat.",
      "fr": "C comme cat, le chat",
      "es": "C de cat, el gato",
      "image": "LETTRE:C|animaux|cat"
     },
     {
-     "en": "D is for dog.",
+     "it": "D is for dog.",
      "fr": "D comme dog, le chien",
      "es": "D de dog, el perro",
      "image": "LETTRE:D|animaux|dog"
     },
     {
-     "en": "E is for egg.",
+     "it": "E is for egg.",
      "fr": "E comme egg, l'œuf",
      "es": "E de egg, el huevo",
      "image": "LETTRE:E|aliments|egg"
     },
     {
-     "en": "F is for fish.",
+     "it": "F is for fish.",
      "fr": "F comme fish, le poisson",
      "es": "F de fish, el pez",
      "image": "LETTRE:F|animaux|fish"
     },
     {
-     "en": "G is for goat.",
+     "it": "G is for goat.",
      "fr": "G comme goat, la chèvre",
      "es": "G de goat, la cabra",
      "image": "LETTRE:G|ferme|goat"
     },
     {
-     "en": "H is for hat.",
+     "it": "H is for hat.",
      "fr": "H comme hat, le chapeau",
      "es": "H de hat, el sombrero",
      "image": "LETTRE:H|vetements|hat"
     },
     {
-     "en": "I is for ice cream.",
+     "it": "I is for ice cream.",
      "fr": "I comme ice cream, la glace",
      "es": "I de ice cream, el helado",
      "image": "LETTRE:I|gouter|ice cream"
     },
     {
-     "en": "J is for juice.",
+     "it": "J is for juice.",
      "fr": "J comme juice, le jus de fruits",
      "es": "J de juice, el zumo",
      "image": "LETTRE:J|gouter|juice"
     },
     {
-     "en": "K is for key.",
+     "it": "K is for key.",
      "fr": "K comme key, la clé",
      "es": "K de key, la llave",
      "image": "LETTRE:K|maison|key"
     },
     {
-     "en": "L is for lion.",
+     "it": "L is for lion.",
      "fr": "L comme lion, le lion",
      "es": "L de lion, el león",
      "image": "LETTRE:L|sauvages|lion"
     },
     {
-     "en": "M is for moon.",
+     "it": "M is for moon.",
      "fr": "M comme moon, la lune",
      "es": "M de moon, la luna",
      "image": "LETTRE:M|temps|moon"
     },
     {
-     "en": "N is for nose.",
+     "it": "N is for nose.",
      "fr": "N comme nose, le nez",
      "es": "N de nose, la nariz",
      "image": "LETTRE:N|corps|nose"
     },
     {
-     "en": "O is for octopus.",
+     "it": "O is for octopus.",
      "fr": "O comme octopus, la pieuvre",
      "es": "O de octopus, el pulpo",
      "image": "LETTRE:O|mer|octopus"
     },
     {
-     "en": "P is for pig.",
+     "it": "P is for pig.",
      "fr": "P comme pig, le cochon",
      "es": "P de pig, el cerdo",
      "image": "LETTRE:P|ferme|pig"
     },
     {
-     "en": "Q is for queen.",
+     "it": "Q is for queen.",
      "fr": "Q comme queen, la reine",
      "es": "Q de queen, la reina",
      "image": "LETTRE:Q|👸"
     },
     {
-     "en": "R is for rabbit.",
+     "it": "R is for rabbit.",
      "fr": "R comme rabbit, le lapin",
      "es": "R de rabbit, el conejo",
      "image": "LETTRE:R|animaux|rabbit"
     },
     {
-     "en": "S is for sun.",
+     "it": "S is for sun.",
      "fr": "S comme sun, le soleil",
      "es": "S de sun, el sol",
      "image": "LETTRE:S|temps|sun"
     },
     {
-     "en": "T is for train.",
+     "it": "T is for train.",
      "fr": "T comme train, le train",
      "es": "T de train, el tren",
      "image": "LETTRE:T|transports|train"
     },
     {
-     "en": "U is for umbrella.",
+     "it": "U is for umbrella.",
      "fr": "U comme umbrella, le parapluie",
      "es": "U de umbrella, el paraguas",
      "image": "LETTRE:U|☔"
     },
     {
-     "en": "V is for van.",
+     "it": "V is for van.",
      "fr": "V comme van, la camionnette",
      "es": "V de van, la furgoneta",
      "image": "LETTRE:V|🚐"
     },
     {
-     "en": "W is for whale.",
+     "it": "W is for whale.",
      "fr": "W comme whale, la baleine",
      "es": "W de whale, la ballena",
      "image": "LETTRE:W|mer|whale"
     },
     {
-     "en": "X is in box.",
+     "it": "X is in box.",
      "fr": "X dans box, la boîte",
      "es": "X en box, la caja",
      "image": "LETTRE:X|objets|box"
     },
     {
-     "en": "Y is for yo-yo.",
+     "it": "Y is for yo-yo.",
      "fr": "Y comme yo-yo, le yoyo",
      "es": "Y de yo-yo, el yoyó",
      "image": "LETTRE:Y|🪀"
     },
     {
-     "en": "Z is for zebra.",
+     "it": "Z is for zebra.",
      "fr": "Z comme zebra, le zèbre",
      "es": "Z de zebra, la cebra",
      "image": "LETTRE:Z|sauvages|zebra"
@@ -383,47 +383,47 @@
    "titre": "Ma famille",
    "mots": [
     {
-     "en": "mummy",
+     "it": "mummy",
      "fr": "maman",
      "es": "mamá"
     },
     {
-     "en": "daddy",
+     "it": "daddy",
      "fr": "papa",
      "es": "papá"
     },
     {
-     "en": "baby",
+     "it": "baby",
      "fr": "bébé",
      "es": "bebé"
     },
     {
-     "en": "grandma",
+     "it": "grandma",
      "fr": "mamie",
      "es": "abuela"
     },
     {
-     "en": "grandpa",
+     "it": "grandpa",
      "fr": "papi",
      "es": "abuelo"
     },
     {
-     "en": "sister",
+     "it": "sister",
      "fr": "sœur",
      "es": "hermana"
     },
     {
-     "en": "brother",
+     "it": "brother",
      "fr": "frère",
      "es": "hermano"
     },
     {
-     "en": "family",
+     "it": "family",
      "fr": "famille",
      "es": "familia"
     },
     {
-     "en": "friend",
+     "it": "friend",
      "fr": "ami / amie",
      "es": "amigo / amiga"
     }
@@ -436,52 +436,52 @@
    "titre": "Les animaux de la maison",
    "mots": [
     {
-     "en": "cat",
+     "it": "cat",
      "fr": "chat",
      "es": "gato"
     },
     {
-     "en": "dog",
+     "it": "dog",
      "fr": "chien",
      "es": "perro"
     },
     {
-     "en": "rabbit",
+     "it": "rabbit",
      "fr": "lapin",
      "es": "conejo"
     },
     {
-     "en": "fish",
+     "it": "fish",
      "fr": "poisson",
      "es": "pez"
     },
     {
-     "en": "bird",
+     "it": "bird",
      "fr": "oiseau",
      "es": "pájaro"
     },
     {
-     "en": "mouse",
+     "it": "mouse",
      "fr": "souris",
      "es": "ratón"
     },
     {
-     "en": "turtle",
+     "it": "turtle",
      "fr": "tortue",
      "es": "tortuga"
     },
     {
-     "en": "hamster",
+     "it": "hamster",
      "fr": "hamster",
      "es": "hámster"
     },
     {
-     "en": "parrot",
+     "it": "parrot",
      "fr": "perroquet",
      "es": "loro"
     },
     {
-     "en": "unicorn",
+     "it": "unicorn",
      "fr": "licorne",
      "es": "unicornio"
     }
@@ -494,62 +494,62 @@
    "titre": "Mon corps",
    "mots": [
     {
-     "en": "head",
+     "it": "head",
      "fr": "tête",
      "es": "cabeza"
     },
     {
-     "en": "eyes",
+     "it": "eyes",
      "fr": "yeux",
      "es": "ojos"
     },
     {
-     "en": "nose",
+     "it": "nose",
      "fr": "nez",
      "es": "nariz"
     },
     {
-     "en": "mouth",
+     "it": "mouth",
      "fr": "bouche",
      "es": "boca"
     },
     {
-     "en": "ears",
+     "it": "ears",
      "fr": "oreilles",
      "es": "orejas"
     },
     {
-     "en": "hair",
+     "it": "hair",
      "fr": "cheveux",
      "es": "pelo"
     },
     {
-     "en": "hands",
+     "it": "hands",
      "fr": "mains",
      "es": "manos"
     },
     {
-     "en": "fingers",
+     "it": "fingers",
      "fr": "doigts",
      "es": "dedos"
     },
     {
-     "en": "arms",
+     "it": "arms",
      "fr": "bras",
      "es": "brazos"
     },
     {
-     "en": "legs",
+     "it": "legs",
      "fr": "jambes",
      "es": "piernas"
     },
     {
-     "en": "feet",
+     "it": "feet",
      "fr": "pieds",
      "es": "pies"
     },
     {
-     "en": "teeth",
+     "it": "teeth",
      "fr": "dents",
      "es": "dientes"
     }
@@ -562,43 +562,43 @@
    "titre_es": "Los días de la semana",
    "mots": [
     {
-     "en": "Monday",
+     "it": "Monday",
      "fr": "lundi",
      "es": "lunes",
      "image": "JOUR:1"
     },
     {
-     "en": "Tuesday",
+     "it": "Tuesday",
      "fr": "mardi",
      "es": "martes",
      "image": "JOUR:2"
     },
     {
-     "en": "Wednesday",
+     "it": "Wednesday",
      "fr": "mercredi",
      "es": "miércoles",
      "image": "JOUR:3"
     },
     {
-     "en": "Thursday",
+     "it": "Thursday",
      "fr": "jeudi",
      "es": "jueves",
      "image": "JOUR:4"
     },
     {
-     "en": "Friday",
+     "it": "Friday",
      "fr": "vendredi",
      "es": "viernes",
      "image": "JOUR:5"
     },
     {
-     "en": "Saturday",
+     "it": "Saturday",
      "fr": "samedi",
      "es": "sábado",
      "image": "JOUR:6"
     },
     {
-     "en": "Sunday",
+     "it": "Sunday",
      "fr": "dimanche",
      "es": "domingo",
      "image": "JOUR:7"
@@ -612,62 +612,62 @@
    "titre": "Les fruits",
    "mots": [
     {
-     "en": "apple",
+     "it": "apple",
      "fr": "pomme",
      "es": "manzana"
     },
     {
-     "en": "banana",
+     "it": "banana",
      "fr": "banane",
      "es": "plátano"
     },
     {
-     "en": "orange",
+     "it": "orange",
      "fr": "orange",
      "es": "naranja"
     },
     {
-     "en": "pear",
+     "it": "pear",
      "fr": "poire",
      "es": "pera"
     },
     {
-     "en": "strawberry",
+     "it": "strawberry",
      "fr": "fraise",
      "es": "fresa"
     },
     {
-     "en": "grapes",
+     "it": "grapes",
      "fr": "raisin",
      "es": "uvas"
     },
     {
-     "en": "cherry",
+     "it": "cherry",
      "fr": "cerise",
      "es": "cereza"
     },
     {
-     "en": "lemon",
+     "it": "lemon",
      "fr": "citron",
      "es": "limón"
     },
     {
-     "en": "pineapple",
+     "it": "pineapple",
      "fr": "ananas",
      "es": "piña"
     },
     {
-     "en": "watermelon",
+     "it": "watermelon",
      "fr": "pastèque",
      "es": "sandía"
     },
     {
-     "en": "peach",
+     "it": "peach",
      "fr": "pêche",
      "es": "melocotón"
     },
     {
-     "en": "kiwi",
+     "it": "kiwi",
      "fr": "kiwi",
      "es": "kiwi"
     }
@@ -680,47 +680,47 @@
    "titre": "Les animaux de la ferme",
    "mots": [
     {
-     "en": "cow",
+     "it": "cow",
      "fr": "vache",
      "es": "vaca"
     },
     {
-     "en": "horse",
+     "it": "horse",
      "fr": "cheval",
      "es": "caballo"
     },
     {
-     "en": "pig",
+     "it": "pig",
      "fr": "cochon",
      "es": "cerdo"
     },
     {
-     "en": "sheep",
+     "it": "sheep",
      "fr": "mouton",
      "es": "oveja"
     },
     {
-     "en": "duck",
+     "it": "duck",
      "fr": "canard",
      "es": "pato"
     },
     {
-     "en": "hen",
+     "it": "hen",
      "fr": "poule",
      "es": "gallina"
     },
     {
-     "en": "goat",
+     "it": "goat",
      "fr": "chèvre",
      "es": "cabra"
     },
     {
-     "en": "donkey",
+     "it": "donkey",
      "fr": "âne",
      "es": "burro"
     },
     {
-     "en": "rooster",
+     "it": "rooster",
      "fr": "coq",
      "es": "gallo"
     }
@@ -733,42 +733,42 @@
    "titre": "Mes objets",
    "mots": [
     {
-     "en": "bag",
+     "it": "bag",
      "fr": "sac",
      "es": "mochila"
     },
     {
-     "en": "ball",
+     "it": "ball",
      "fr": "ballon",
      "es": "pelota"
     },
     {
-     "en": "book",
+     "it": "book",
      "fr": "livre",
      "es": "libro"
     },
     {
-     "en": "doll",
+     "it": "doll",
      "fr": "poupée",
      "es": "muñeca"
     },
     {
-     "en": "pencil",
+     "it": "pencil",
      "fr": "crayon",
      "es": "lápiz"
     },
     {
-     "en": "teddy bear",
+     "it": "teddy bear",
      "fr": "nounours",
      "es": "osito de peluche"
     },
     {
-     "en": "phone",
+     "it": "phone",
      "fr": "téléphone",
      "es": "teléfono"
     },
     {
-     "en": "box",
+     "it": "box",
      "fr": "boîte",
      "es": "caja"
     }
@@ -781,52 +781,52 @@
    "titre": "Les vêtements",
    "mots": [
     {
-     "en": "T-shirt",
+     "it": "T-shirt",
      "fr": "tee-shirt",
      "es": "camiseta"
     },
     {
-     "en": "trousers",
+     "it": "trousers",
      "fr": "pantalon",
      "es": "pantalón"
     },
     {
-     "en": "dress",
+     "it": "dress",
      "fr": "robe",
      "es": "vestido"
     },
     {
-     "en": "socks",
+     "it": "socks",
      "fr": "chaussettes",
      "es": "calcetines"
     },
     {
-     "en": "shoes",
+     "it": "shoes",
      "fr": "chaussures",
      "es": "zapatos"
     },
     {
-     "en": "coat",
+     "it": "coat",
      "fr": "manteau",
      "es": "abrigo"
     },
     {
-     "en": "hat",
+     "it": "hat",
      "fr": "chapeau",
      "es": "sombrero"
     },
     {
-     "en": "scarf",
+     "it": "scarf",
      "fr": "écharpe",
      "es": "bufanda"
     },
     {
-     "en": "gloves",
+     "it": "gloves",
      "fr": "gants",
      "es": "guantes"
     },
     {
-     "en": "boots",
+     "it": "boots",
      "fr": "bottes",
      "es": "botas"
     }
@@ -839,62 +839,62 @@
    "titre": "Les aliments",
    "mots": [
     {
-     "en": "bread",
+     "it": "bread",
      "fr": "pain",
      "es": "pan"
     },
     {
-     "en": "butter",
+     "it": "butter",
      "fr": "beurre",
      "es": "mantequilla"
     },
     {
-     "en": "cheese",
+     "it": "cheese",
      "fr": "fromage",
      "es": "queso"
     },
     {
-     "en": "egg",
+     "it": "egg",
      "fr": "œuf",
      "es": "huevo"
     },
     {
-     "en": "rice",
+     "it": "rice",
      "fr": "riz",
      "es": "arroz"
     },
     {
-     "en": "pasta",
+     "it": "pasta",
      "fr": "pâtes",
      "es": "pasta"
     },
     {
-     "en": "meat",
+     "it": "meat",
      "fr": "viande",
      "es": "carne"
     },
     {
-     "en": "chicken",
+     "it": "chicken",
      "fr": "poulet",
      "es": "pollo"
     },
     {
-     "en": "soup",
+     "it": "soup",
      "fr": "soupe",
      "es": "sopa"
     },
     {
-     "en": "pizza",
+     "it": "pizza",
      "fr": "pizza",
      "es": "pizza"
     },
     {
-     "en": "sandwich",
+     "it": "sandwich",
      "fr": "sandwich",
      "es": "sándwich"
     },
     {
-     "en": "chips",
+     "it": "chips",
      "fr": "frites",
      "es": "patatas fritas"
     }
@@ -907,62 +907,62 @@
    "titre": "À la maison",
    "mots": [
     {
-     "en": "house",
+     "it": "house",
      "fr": "maison",
      "es": "casa"
     },
     {
-     "en": "door",
+     "it": "door",
      "fr": "porte",
      "es": "puerta"
     },
     {
-     "en": "window",
+     "it": "window",
      "fr": "fenêtre",
      "es": "ventana"
     },
     {
-     "en": "sofa",
+     "it": "sofa",
      "fr": "canapé",
      "es": "sofá"
     },
     {
-     "en": "chair",
+     "it": "chair",
      "fr": "chaise",
      "es": "silla"
     },
     {
-     "en": "bed",
+     "it": "bed",
      "fr": "lit",
      "es": "cama"
     },
     {
-     "en": "lamp",
+     "it": "lamp",
      "fr": "lampe",
      "es": "lámpara"
     },
     {
-     "en": "bath",
+     "it": "bath",
      "fr": "bain",
      "es": "baño"
     },
     {
-     "en": "toothbrush",
+     "it": "toothbrush",
      "fr": "brosse à dents",
      "es": "cepillo de dientes"
     },
     {
-     "en": "television",
+     "it": "television",
      "fr": "télé",
      "es": "tele"
     },
     {
-     "en": "key",
+     "it": "key",
      "fr": "clé",
      "es": "llave"
     },
     {
-     "en": "clock",
+     "it": "clock",
      "fr": "horloge",
      "es": "reloj"
     }
@@ -975,61 +975,61 @@
    "titre_es": "En el colegio",
    "mots": [
     {
-     "en": "school",
+     "it": "school",
      "fr": "école",
      "es": "colegio",
      "image": "🏫"
     },
     {
-     "en": "teacher",
+     "it": "teacher",
      "fr": "maître / maîtresse",
      "es": "maestro / maestra",
      "image": "🧑‍🏫"
     },
     {
-     "en": "pen",
+     "it": "pen",
      "fr": "stylo",
      "es": "bolígrafo",
      "image": "🖊️"
     },
     {
-     "en": "crayon",
+     "it": "crayon",
      "fr": "crayon de couleur",
      "es": "lápiz de color",
      "image": "🖍️"
     },
     {
-     "en": "scissors",
+     "it": "scissors",
      "fr": "ciseaux",
      "es": "tijeras",
      "image": "✂️"
     },
     {
-     "en": "ruler",
+     "it": "ruler",
      "fr": "règle",
      "es": "regla",
      "image": "📏"
     },
     {
-     "en": "notebook",
+     "it": "notebook",
      "fr": "cahier",
      "es": "cuaderno",
      "image": "📓"
     },
     {
-     "en": "paintbrush",
+     "it": "paintbrush",
      "fr": "pinceau",
      "es": "pincel",
      "image": "🖌️"
     },
     {
-     "en": "paper",
+     "it": "paper",
      "fr": "feuille de papier",
      "es": "hoja de papel",
      "image": "📄"
     },
     {
-     "en": "computer",
+     "it": "computer",
      "fr": "ordinateur",
      "es": "ordenador",
      "image": "💻"
@@ -1043,52 +1043,52 @@
    "titre": "Les animaux sauvages",
    "mots": [
     {
-     "en": "lion",
+     "it": "lion",
      "fr": "lion",
      "es": "león"
     },
     {
-     "en": "tiger",
+     "it": "tiger",
      "fr": "tigre",
      "es": "tigre"
     },
     {
-     "en": "elephant",
+     "it": "elephant",
      "fr": "éléphant",
      "es": "elefante"
     },
     {
-     "en": "giraffe",
+     "it": "giraffe",
      "fr": "girafe",
      "es": "jirafa"
     },
     {
-     "en": "monkey",
+     "it": "monkey",
      "fr": "singe",
      "es": "mono"
     },
     {
-     "en": "bear",
+     "it": "bear",
      "fr": "ours",
      "es": "oso"
     },
     {
-     "en": "zebra",
+     "it": "zebra",
      "fr": "zèbre",
      "es": "cebra"
     },
     {
-     "en": "crocodile",
+     "it": "crocodile",
      "fr": "crocodile",
      "es": "cocodrilo"
     },
     {
-     "en": "snake",
+     "it": "snake",
      "fr": "serpent",
      "es": "serpiente"
     },
     {
-     "en": "wolf",
+     "it": "wolf",
      "fr": "loup",
      "es": "lobo"
     }
@@ -1101,62 +1101,62 @@
    "titre": "Les légumes",
    "mots": [
     {
-     "en": "carrot",
+     "it": "carrot",
      "fr": "carotte",
      "es": "zanahoria"
     },
     {
-     "en": "tomato",
+     "it": "tomato",
      "fr": "tomate",
      "es": "tomate"
     },
     {
-     "en": "potato",
+     "it": "potato",
      "fr": "pomme de terre",
      "es": "patata"
     },
     {
-     "en": "cucumber",
+     "it": "cucumber",
      "fr": "concombre",
      "es": "pepino"
     },
     {
-     "en": "broccoli",
+     "it": "broccoli",
      "fr": "brocoli",
      "es": "brócoli"
     },
     {
-     "en": "corn",
+     "it": "corn",
      "fr": "maïs",
      "es": "maíz"
     },
     {
-     "en": "peas",
+     "it": "peas",
      "fr": "petits pois",
      "es": "guisantes"
     },
     {
-     "en": "onion",
+     "it": "onion",
      "fr": "oignon",
      "es": "cebolla"
     },
     {
-     "en": "lettuce",
+     "it": "lettuce",
      "fr": "salade",
      "es": "lechuga"
     },
     {
-     "en": "pepper",
+     "it": "pepper",
      "fr": "poivron",
      "es": "pimiento"
     },
     {
-     "en": "mushroom",
+     "it": "mushroom",
      "fr": "champignon",
      "es": "seta"
     },
     {
-     "en": "pumpkin",
+     "it": "pumpkin",
      "fr": "citrouille",
      "es": "calabaza"
     }
@@ -1169,52 +1169,52 @@
    "titre": "Le goûter et les boissons",
    "mots": [
     {
-     "en": "water",
+     "it": "water",
      "fr": "eau",
      "es": "agua"
     },
     {
-     "en": "milk",
+     "it": "milk",
      "fr": "lait",
      "es": "leche"
     },
     {
-     "en": "juice",
+     "it": "juice",
      "fr": "jus de fruits",
      "es": "zumo"
     },
     {
-     "en": "tea",
+     "it": "tea",
      "fr": "thé",
      "es": "té"
     },
     {
-     "en": "cake",
+     "it": "cake",
      "fr": "gâteau",
      "es": "tarta"
     },
     {
-     "en": "biscuit",
+     "it": "biscuit",
      "fr": "biscuit",
      "es": "galleta"
     },
     {
-     "en": "chocolate",
+     "it": "chocolate",
      "fr": "chocolat",
      "es": "chocolate"
     },
     {
-     "en": "ice cream",
+     "it": "ice cream",
      "fr": "glace",
      "es": "helado"
     },
     {
-     "en": "sweets",
+     "it": "sweets",
      "fr": "bonbons",
      "es": "caramelos"
     },
     {
-     "en": "honey",
+     "it": "honey",
      "fr": "miel",
      "es": "miel"
     }
@@ -1227,52 +1227,52 @@
    "titre": "À table",
    "mots": [
     {
-     "en": "spoon",
+     "it": "spoon",
      "fr": "cuillère",
      "es": "cuchara"
     },
     {
-     "en": "fork",
+     "it": "fork",
      "fr": "fourchette",
      "es": "tenedor"
     },
     {
-     "en": "knife",
+     "it": "knife",
      "fr": "couteau",
      "es": "cuchillo"
     },
     {
-     "en": "plate",
+     "it": "plate",
      "fr": "assiette",
      "es": "plato"
     },
     {
-     "en": "cup",
+     "it": "cup",
      "fr": "tasse",
      "es": "taza"
     },
     {
-     "en": "glass",
+     "it": "glass",
      "fr": "verre",
      "es": "vaso"
     },
     {
-     "en": "bowl",
+     "it": "bowl",
      "fr": "bol",
      "es": "cuenco"
     },
     {
-     "en": "breakfast",
+     "it": "breakfast",
      "fr": "petit-déjeuner",
      "es": "desayuno"
     },
     {
-     "en": "lunch",
+     "it": "lunch",
      "fr": "déjeuner",
      "es": "comida"
     },
     {
-     "en": "dinner",
+     "it": "dinner",
      "fr": "dîner",
      "es": "cena"
     }
@@ -1285,52 +1285,52 @@
    "titre": "Les transports",
    "mots": [
     {
-     "en": "car",
+     "it": "car",
      "fr": "voiture",
      "es": "coche"
     },
     {
-     "en": "bus",
+     "it": "bus",
      "fr": "bus",
      "es": "autobús"
     },
     {
-     "en": "train",
+     "it": "train",
      "fr": "train",
      "es": "tren"
     },
     {
-     "en": "plane",
+     "it": "plane",
      "fr": "avion",
      "es": "avión"
     },
     {
-     "en": "boat",
+     "it": "boat",
      "fr": "bateau",
      "es": "barco"
     },
     {
-     "en": "bike",
+     "it": "bike",
      "fr": "vélo",
      "es": "bicicleta"
     },
     {
-     "en": "tractor",
+     "it": "tractor",
      "fr": "tracteur",
      "es": "tractor"
     },
     {
-     "en": "fire engine",
+     "it": "fire engine",
      "fr": "camion de pompiers",
      "es": "camión de bomberos"
     },
     {
-     "en": "helicopter",
+     "it": "helicopter",
      "fr": "hélicoptère",
      "es": "helicóptero"
     },
     {
-     "en": "rocket",
+     "it": "rocket",
      "fr": "fusée",
      "es": "cohete"
     }
@@ -1343,37 +1343,37 @@
    "titre": "Les animaux de la mer",
    "mots": [
     {
-     "en": "dolphin",
+     "it": "dolphin",
      "fr": "dauphin",
      "es": "delfín"
     },
     {
-     "en": "whale",
+     "it": "whale",
      "fr": "baleine",
      "es": "ballena"
     },
     {
-     "en": "shark",
+     "it": "shark",
      "fr": "requin",
      "es": "tiburón"
     },
     {
-     "en": "octopus",
+     "it": "octopus",
      "fr": "pieuvre",
      "es": "pulpo"
     },
     {
-     "en": "crab",
+     "it": "crab",
      "fr": "crabe",
      "es": "cangrejo"
     },
     {
-     "en": "penguin",
+     "it": "penguin",
      "fr": "manchot",
      "es": "pingüino"
     },
     {
-     "en": "seal",
+     "it": "seal",
      "fr": "phoque",
      "es": "foca"
     }
@@ -1386,42 +1386,42 @@
    "titre": "Les petites bêtes",
    "mots": [
     {
-     "en": "bee",
+     "it": "bee",
      "fr": "abeille",
      "es": "abeja"
     },
     {
-     "en": "butterfly",
+     "it": "butterfly",
      "fr": "papillon",
      "es": "mariposa"
     },
     {
-     "en": "ladybird",
+     "it": "ladybird",
      "fr": "coccinelle",
      "es": "mariquita"
     },
     {
-     "en": "snail",
+     "it": "snail",
      "fr": "escargot",
      "es": "caracol"
     },
     {
-     "en": "spider",
+     "it": "spider",
      "fr": "araignée",
      "es": "araña"
     },
     {
-     "en": "ant",
+     "it": "ant",
      "fr": "fourmi",
      "es": "hormiga"
     },
     {
-     "en": "frog",
+     "it": "frog",
      "fr": "grenouille",
      "es": "rana"
     },
     {
-     "en": "worm",
+     "it": "worm",
      "fr": "ver de terre",
      "es": "gusano"
     }
@@ -1434,22 +1434,22 @@
    "titre": "Les mots magiques",
    "mots": [
     {
-     "en": "Please",
+     "it": "Please",
      "fr": "S'il te plaît",
      "es": "Por favor"
     },
     {
-     "en": "Sorry",
+     "it": "Sorry",
      "fr": "Pardon",
      "es": "Perdón"
     },
     {
-     "en": "You're welcome!",
+     "it": "You're welcome!",
      "fr": "De rien !",
      "es": "¡De nada!"
     },
     {
-     "en": "Goodbye!",
+     "it": "Goodbye!",
      "fr": "Au revoir !",
      "es": "¡Adiós!"
     }
@@ -1462,57 +1462,57 @@
    "titre": "Le jour et la nuit",
    "mots": [
     {
-     "en": "Good morning!",
+     "it": "Good morning!",
      "fr": "Bonjour ! (le matin)",
      "es": "¡Buenos días!"
     },
     {
-     "en": "Good night!",
+     "it": "Good night!",
      "fr": "Bonne nuit !",
      "es": "¡Buenas noches!"
     },
     {
-     "en": "day",
+     "it": "day",
      "fr": "jour",
      "es": "día"
     },
     {
-     "en": "night",
+     "it": "night",
      "fr": "nuit",
      "es": "noche"
     },
     {
-     "en": "morning",
+     "it": "morning",
      "fr": "matin",
      "es": "mañana (la mañana)"
     },
     {
-     "en": "sun",
+     "it": "sun",
      "fr": "soleil",
      "es": "sol"
     },
     {
-     "en": "moon",
+     "it": "moon",
      "fr": "lune",
      "es": "luna"
     },
     {
-     "en": "star",
+     "it": "star",
      "fr": "étoile",
      "es": "estrella"
     },
     {
-     "en": "today",
+     "it": "today",
      "fr": "aujourd'hui",
      "es": "hoy"
     },
     {
-     "en": "tomorrow",
+     "it": "tomorrow",
      "fr": "demain",
      "es": "mañana"
     },
     {
-     "en": "yesterday",
+     "it": "yesterday",
      "fr": "hier",
      "es": "ayer"
     }
@@ -1525,42 +1525,42 @@
    "titre": "La météo",
    "mots": [
     {
-     "en": "sunny",
+     "it": "sunny",
      "fr": "ensoleillé",
      "es": "soleado"
     },
     {
-     "en": "rainy",
+     "it": "rainy",
      "fr": "pluvieux",
      "es": "lluvioso"
     },
     {
-     "en": "cloudy",
+     "it": "cloudy",
      "fr": "nuageux",
      "es": "nublado"
     },
     {
-     "en": "snowy",
+     "it": "snowy",
      "fr": "neigeux",
      "es": "nevado"
     },
     {
-     "en": "windy",
+     "it": "windy",
      "fr": "venteux",
      "es": "ventoso"
     },
     {
-     "en": "hot",
+     "it": "hot",
      "fr": "chaud",
      "es": "calor"
     },
     {
-     "en": "cold",
+     "it": "cold",
      "fr": "froid",
      "es": "frío"
     },
     {
-     "en": "rainbow",
+     "it": "rainbow",
      "fr": "arc-en-ciel",
      "es": "arcoíris"
     }
@@ -1573,37 +1573,37 @@
    "titre": "Mes émotions",
    "mots": [
     {
-     "en": "happy",
+     "it": "happy",
      "fr": "content",
      "es": "contento"
     },
     {
-     "en": "sad",
+     "it": "sad",
      "fr": "triste",
      "es": "triste"
     },
     {
-     "en": "angry",
+     "it": "angry",
      "fr": "fâché",
      "es": "enfadado"
     },
     {
-     "en": "scared",
+     "it": "scared",
      "fr": "peur",
      "es": "miedo"
     },
     {
-     "en": "tired",
+     "it": "tired",
      "fr": "fatigué",
      "es": "cansado"
     },
     {
-     "en": "hungry",
+     "it": "hungry",
      "fr": "faim",
      "es": "hambre"
     },
     {
-     "en": "thirsty",
+     "it": "thirsty",
      "fr": "soif",
      "es": "sed"
     }
@@ -1616,52 +1616,52 @@
    "titre": "Ce que je fais",
    "mots": [
     {
-     "en": "eat",
+     "it": "eat",
      "fr": "manger",
      "es": "comer"
     },
     {
-     "en": "drink",
+     "it": "drink",
      "fr": "boire",
      "es": "beber"
     },
     {
-     "en": "sleep",
+     "it": "sleep",
      "fr": "dormir",
      "es": "dormir"
     },
     {
-     "en": "play",
+     "it": "play",
      "fr": "jouer",
      "es": "jugar"
     },
     {
-     "en": "wash my hands",
+     "it": "wash my hands",
      "fr": "me laver les mains",
      "es": "lavarme las manos"
     },
     {
-     "en": "brush my teeth",
+     "it": "brush my teeth",
      "fr": "me brosser les dents",
      "es": "cepillarme los dientes"
     },
     {
-     "en": "go to school",
+     "it": "go to school",
      "fr": "aller à l'école",
      "es": "ir al colegio"
     },
     {
-     "en": "run",
+     "it": "run",
      "fr": "courir",
      "es": "correr"
     },
     {
-     "en": "jump",
+     "it": "jump",
      "fr": "sauter",
      "es": "saltar"
     },
     {
-     "en": "sing",
+     "it": "sing",
      "fr": "chanter",
      "es": "cantar"
     }
@@ -1674,61 +1674,61 @@
    "titre_es": "Los oficios",
    "mots": [
     {
-     "en": "doctor",
+     "it": "doctor",
      "fr": "docteur",
      "es": "médico",
      "image": "🧑‍⚕️"
     },
     {
-     "en": "firefighter",
+     "it": "firefighter",
      "fr": "pompier",
      "es": "bombero",
      "image": "🧑‍🚒"
     },
     {
-     "en": "police officer",
+     "it": "police officer",
      "fr": "policier",
      "es": "policía",
      "image": "👮"
     },
     {
-     "en": "farmer",
+     "it": "farmer",
      "fr": "fermier",
      "es": "granjero",
      "image": "🧑‍🌾"
     },
     {
-     "en": "cook",
+     "it": "cook",
      "fr": "cuisinier",
      "es": "cocinero",
      "image": "🧑‍🍳"
     },
     {
-     "en": "pilot",
+     "it": "pilot",
      "fr": "pilote",
      "es": "piloto",
      "image": "🧑‍✈️"
     },
     {
-     "en": "astronaut",
+     "it": "astronaut",
      "fr": "astronaute",
      "es": "astronauta",
      "image": "🧑‍🚀"
     },
     {
-     "en": "singer",
+     "it": "singer",
      "fr": "chanteur",
      "es": "cantante",
      "image": "🧑‍🎤"
     },
     {
-     "en": "artist",
+     "it": "artist",
      "fr": "artiste peintre",
      "es": "pintor",
      "image": "🧑‍🎨"
     },
     {
-     "en": "builder",
+     "it": "builder",
      "fr": "maçon",
      "es": "albañil",
      "image": "👷"
@@ -1742,52 +1742,52 @@
    "titre_es": "Los números del 11 al 20",
    "mots": [
     {
-     "en": "eleven",
+     "it": "eleven",
      "fr": "onze",
      "es": "once"
     },
     {
-     "en": "twelve",
+     "it": "twelve",
      "fr": "douze",
      "es": "doce"
     },
     {
-     "en": "thirteen",
+     "it": "thirteen",
      "fr": "treize",
      "es": "trece"
     },
     {
-     "en": "fourteen",
+     "it": "fourteen",
      "fr": "quatorze",
      "es": "catorce"
     },
     {
-     "en": "fifteen",
+     "it": "fifteen",
      "fr": "quinze",
      "es": "quince"
     },
     {
-     "en": "sixteen",
+     "it": "sixteen",
      "fr": "seize",
      "es": "dieciséis"
     },
     {
-     "en": "seventeen",
+     "it": "seventeen",
      "fr": "dix-sept",
      "es": "diecisiete"
     },
     {
-     "en": "eighteen",
+     "it": "eighteen",
      "fr": "dix-huit",
      "es": "dieciocho"
     },
     {
-     "en": "nineteen",
+     "it": "nineteen",
      "fr": "dix-neuf",
      "es": "diecinueve"
     },
     {
-     "en": "twenty",
+     "it": "twenty",
      "fr": "vingt",
      "es": "veinte"
     }
@@ -1800,32 +1800,32 @@
    "titre": "Se présenter",
    "mots": [
     {
-     "en": "My name is…",
+     "it": "My name is…",
      "fr": "Je m'appelle…",
      "es": "Me llamo…"
     },
     {
-     "en": "What's your name?",
+     "it": "What's your name?",
      "fr": "Comment tu t'appelles ?",
      "es": "¿Cómo te llamas?"
     },
     {
-     "en": "I am four.",
+     "it": "I am four.",
      "fr": "J'ai quatre ans.",
      "es": "Tengo cuatro años."
     },
     {
-     "en": "How old are you?",
+     "it": "How old are you?",
      "fr": "Quel âge as-tu ?",
      "es": "¿Cuántos años tienes?"
     },
     {
-     "en": "How are you?",
+     "it": "How are you?",
      "fr": "Comment ça va ?",
      "es": "¿Qué tal?"
     },
     {
-     "en": "I'm fine!",
+     "it": "I'm fine!",
      "fr": "Ça va bien !",
      "es": "¡Muy bien!"
     }

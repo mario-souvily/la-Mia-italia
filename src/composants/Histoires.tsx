@@ -32,7 +32,7 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
     setQui({ prenom: prenomDe(enfant) ?? "", compagnon: lireCompagnon(enfant) });
   }, [enfant]);
   useEffect(() => {
-    const t = setTimeout(() => direSuite([[tr("Choisis une histoire ou une comptine."), tr.langue], ["Stories and songs!", "en"]]), 400);
+    const t = setTimeout(() => direSuite([[tr("Choisis une histoire ou une comptine."), tr.langue], ["Stories and songs!", "it"]]), 400);
     return () => clearTimeout(t);
   }, []);
   const bloc = (sorte: Histoire["sorte"], titre: string, sous: string, fond: string, perso = false) => (
@@ -44,7 +44,7 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
         <Link key={h.id} href={`/histoires/${enfant}/${h.id}/`} className="flex items-center gap-3 rounded-[24px] p-3 active:translate-y-1" style={{ background: fond }}>
           <span className="w-[60px] h-[60px] rounded-full bg-white flex items-center justify-center text-[34px] shrink-0">{h.emoji}</span>
           <span className="flex flex-col">
-            <span className="titre text-[21px] leading-tight text-encre">{h.titreEn}</span>
+            <span className="titre text-[21px] leading-tight text-encre">{h.titreIt}</span>
             <span className="text-[15px] font-bold text-[#3D5A78]">{h.titreFr}</span>
           </span>
         </Link>
@@ -144,7 +144,7 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
       <div className="self-stretch flex items-center justify-between gap-3">
         <BoutonRetour vers={liste} />
         <span className="titre text-[19px] text-[#5B3A9E] text-center leading-tight">
-          {histoire.emoji} {histoire.titreEn}
+          {histoire.emoji} {histoire.titreIt}
         </span>
         <span className="w-[52px]" />
       </div>
@@ -160,7 +160,7 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
           <div className="w-full bg-white rounded-[40px] shadow-[0_10px_0_#DCCFF5] flex flex-col items-center gap-3 py-6 px-4">
             <span key={i} className="h-[130px] flex items-center justify-center gap-3 saute">
               {page.images.map(([mot, cat], k) => (
-                <ImageMot key={`${mot}${k}`} en={mot} cat={cat} taille={page.images.length > 2 ? 80 : page.images.length > 1 ? 105 : 130} />
+                <ImageMot key={`${mot}${k}`} it={mot} cat={cat} taille={page.images.length > 2 ? 80 : page.images.length > 1 ? 105 : 130} />
               ))}
             </span>
             {histoire.sorte === "comptine" ? (
@@ -175,7 +175,7 @@ function LecteurConte({ enfant, histoire, audio }: { enfant: string; histoire: H
             {histoire.sorte === "comptine" && <span className="text-[14px] font-bold text-[#5B3A9E]">🎤 Sing along! · {tr("Chante avec la musique")}</span>}
           </div>
           <div className="w-full bg-white/70 rounded-[26px] px-4 py-3 flex flex-col gap-2 max-h-[200px] overflow-y-auto">
-            <p lang="en" className="text-[16px] leading-snug text-encre">{page.anglais}</p>
+            <p lang="en" className="text-[16px] leading-snug text-encre">{page.italien}</p>
             {francais && page.francais && <p lang="fr" className="text-[14px] leading-snug text-[#3D5A78]">{page.francais}</p>}
           </div>
           <label className="flex items-center gap-2 self-start text-[14px] font-bold text-[#5B3A9E]">
@@ -240,7 +240,7 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
       if (!encore()) return;
       if (!page) {
         sonFin();
-        await direSuite([[tr("C'est fini ! Bravo !"), tr.langue], ["The end!", "en"]]);
+        await direSuite([[tr("C'est fini ! Bravo !"), tr.langue], ["The end!", "it"]]);
         return;
       }
       if (page.notes) await jouerMelodie(page.notes);
@@ -272,7 +272,7 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
       <div className="self-stretch flex items-center justify-between gap-3">
         <BoutonRetour vers={liste} />
         <span className="titre text-[19px] text-[#5B3A9E] text-center leading-tight">
-          {histoire.emoji} {histoire.titreEn}
+          {histoire.emoji} {histoire.titreIt}
         </span>
         <span className="w-[52px]" />
       </div>
@@ -288,14 +288,14 @@ function LecteurSynthese({ enfant, histoire, compagnon }: { enfant: string; hist
               {page.images.map(([mot, cat]) => {
                 const t = page.images.length > 3 ? 68 : page.images.length > 2 ? 90 : page.images.length > 1 ? 120 : 150;
                 // « @ami » : le compagnon de l'enfant (histoires personnalisées).
-                return mot === "@ami" ? <Compagnon key="@ami" animal={(compagnon ?? { animal: "cat" }).animal} couleur={hexDe(compagnon?.couleur ?? "pink")} taille={t} /> : <ImageMot key={mot + (cat ?? "")} en={mot} cat={cat} taille={t} />;
+                return mot === "@ami" ? <Compagnon key="@ami" animal={(compagnon ?? { animal: "cat" }).animal} couleur={hexDe(compagnon?.couleur ?? "pink")} taille={t} /> : <ImageMot key={mot + (cat ?? "")} it={mot} cat={cat} taille={t} />;
               })}
             </span>
             <span className="titre text-[26px] leading-tight text-encre text-center">{page.affiche}</span>
-            {page.francais && mode !== "en" && <span className="text-[16px] font-bold text-[#5B3A9E] text-center -mt-2">{page.francais}</span>}
+            {page.francais && mode !== "it" && <span className="text-[16px] font-bold text-[#5B3A9E] text-center -mt-2">{page.francais}</span>}
           </div>
           <p className={`titre text-[24px] text-[#5B3A9E] h-8 transition-opacity ${aToi ? "opacity-100 saute" : "opacity-0"}`}>
-            {mode === "en" ? "Your turn!" : tr("À toi ! Répète !")}
+            {mode === "it" ? "Your turn!" : tr("À toi ! Répète !")}
           </p>
           <div className="flex items-center gap-4 w-full">
             <button type="button" aria-label="Recommencer" onClick={recommencer} className="w-[72px] h-[72px] rounded-full bg-white shadow-[0_6px_0_#DCCFF5] text-[32px] flex items-center justify-center active:translate-y-1">

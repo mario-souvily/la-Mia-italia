@@ -36,52 +36,52 @@ export function JeuIntrus({ questions, mode = "fr", onFin }: { questions: Questi
     if (m === q.intrus) {
       sonBravo();
       setGagne(true);
-      plusTard(() => dire(m.en), 250);
+      plusTard(() => dire(m.it), 250);
       plusTard(() => {
         setGagne(false);
         setRates([]);
         if (index + 1 < questions.length) setIndex(index + 1);
         else onFin({ erreurs: erreurs.current });
       }, 1900);
-    } else if (!rates.includes(m.en)) {
+    } else if (!rates.includes(m.it)) {
       sonEssaieEncore();
       erreurs.current += 1;
-      setRates([...rates, m.en]);
-      plusTard(() => dire(m.en), 350);
+      setRates([...rates, m.it]);
+      plusTard(() => dire(m.it), 350);
     }
   }
 
   return (
-    <div className="flex flex-col items-center gap-5 w-full" data-jeu="intrus" data-cible={q.intrus.en}>
+    <div className="flex flex-col items-center gap-5 w-full" data-jeu="intrus" data-cible={q.intrus.it}>
       <div className="flex gap-1.5 w-full" aria-label={`Question ${index + 1} sur ${questions.length}`}>
         {questions.map((_, i) => (
           <span key={i} className={`h-3 flex-1 rounded-full ${i < index ? "bg-feuille" : i === index ? "bg-[#F08A3C]" : "bg-white"}`} />
         ))}
       </div>
       <h1 className="titre text-[30px] leading-none text-encre text-center">Which one is different?</h1>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">{tr("Touche le dessin qui ne va pas avec les autres.")}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">{tr("Touche le dessin qui ne va pas avec les autres.")}</p>}
       <div className="grid grid-cols-2 gap-4 w-full">
         {q.choix.map((m) => {
           const bon = gagne && m === q.intrus;
-          const rate = rates.includes(m.en);
+          const rate = rates.includes(m.it);
           return (
             <button
-              key={m.en + index}
+              key={m.it + index}
               type="button"
               aria-label={m.fr}
-              data-en={m.en}
+              data-it={m.it}
               disabled={rate}
               onClick={() => toucher(m)}
               className={`h-[150px] rounded-[30px] flex items-center justify-center border-[5px] transition-all ${
                 bon ? "bg-[#DFF5E8] border-feuille scale-105" : rate ? "bg-[#EEF1F5] border-transparent opacity-40 animate-[secoue_0.4s]" : "bg-white border-transparent shadow-[0_6px_0_#CFE3F5] active:translate-y-1"
               }`}
             >
-              <ImageMot en={m.en} cat={m.cat} taille={100} />
+              <ImageMot it={m.it} cat={m.cat} taille={100} />
             </button>
           );
         })}
       </div>
-      {gagne && <p className="titre text-[28px] text-feuille text-center">{q.intrus.en}</p>}
+      {gagne && <p className="titre text-[28px] text-feuille text-center">{q.intrus.it}</p>}
     </div>
   );
 }

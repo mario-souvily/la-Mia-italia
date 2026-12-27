@@ -27,7 +27,7 @@ export function JeuVraiFaux({ questions, mode = "fr", onFin }: { questions: Ques
 
   useEffect(() => {
     if (!q) return;
-    const t = setTimeout(() => direSuite(index === 0 ? [...morceauxConsigne("vraifaux", mode), [q.dit.en, "en"]] : [[q.dit.en, "en"]]), 350);
+    const t = setTimeout(() => direSuite(index === 0 ? [...morceauxConsigne("vraifaux", mode), [q.dit.it, "it"]] : [[q.dit.it, "it"]]), 350);
     return () => clearTimeout(t);
   }, [q, index, mode]);
   if (!q) return null;
@@ -40,9 +40,9 @@ export function JeuVraiFaux({ questions, mode = "fr", onFin }: { questions: Ques
       sonEssaieEncore();
       erreurs.current += 1;
     }
-    resultats.current.push({ mot: q.dit.en, ok: juste });
+    resultats.current.push({ mot: q.dit.it, ok: juste });
     setReponse(juste ? "juste" : "faux");
-    plusTard(() => direSuite(juste ? [[q.vrai ? "Yes!" : "No!", "en"], [q.image.en, "en"]] : [[q.image.en, "en"]]), 300);
+    plusTard(() => direSuite(juste ? [[q.vrai ? "Yes!" : "No!", "it"], [q.image.it, "it"]] : [[q.image.it, "it"]]), 300);
     plusTard(() => {
       setReponse(null);
       if (index + 1 < questions.length) setIndex(index + 1);
@@ -59,12 +59,12 @@ export function JeuVraiFaux({ questions, mode = "fr", onFin }: { questions: Ques
       </div>
       <div className="flex items-center gap-4">
         <h1 className="titre text-[32px] leading-none text-encre">Yes or no?</h1>
-        <BoutonSon taille={64} onClick={() => direSuite([[q.dit.en, "en"]])} etiquette="Réécouter le mot" />
+        <BoutonSon taille={64} onClick={() => direSuite([[q.dit.it, "it"]])} etiquette="Réécouter le mot" />
       </div>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">Est-ce le bon mot ? Pouce vert : oui. Pouce rouge : non.</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3 text-center">Est-ce le bon mot ? Pouce vert : oui. Pouce rouge : non.</p>}
       <div className={`w-full h-[210px] rounded-[36px] bg-white flex flex-col items-center justify-center gap-2 border-[5px] ${reponse === "juste" ? "border-feuille" : reponse === "faux" ? "border-[#F08A3C]" : "border-transparent"} shadow-[0_8px_0_#CFE3F5]`}>
-        <ImageMot en={q.image.en} cat={q.image.cat} photo={q.image.photo} taille={140} />
-        {reponse && <span className="titre text-[26px] leading-none text-encre">{q.image.en}</span>}
+        <ImageMot it={q.image.it} cat={q.image.cat} photo={q.image.photo} taille={140} />
+        {reponse && <span className="titre text-[26px] leading-none text-encre">{q.image.it}</span>}
       </div>
       <div className="flex gap-4 w-full">
         <button type="button" aria-label="Yes" data-reponse="oui" disabled={!!reponse} onClick={() => repondre(true)} className="titre flex-1 h-[96px] rounded-[30px] bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px] flex flex-col items-center justify-center active:translate-y-1 disabled:opacity-60">

@@ -32,7 +32,7 @@ export function JeuGlisser({ manches, mode = "fr", onFin }: { manches: Mot[][]; 
   const etiquettes = useMemo(() => melanger(lot ?? []), [lot]);
   const [places, setPlaces] = useState<string[]>([]);
   const [choisi, setChoisi] = useState<string | null>(null); // étiquette touchée (façon 2)
-  const [glisse, setGlisse] = useState<{ en: string; dx: number; dy: number } | null>(null);
+  const [glisse, setGlisse] = useState<{ it: string; dx: number; dy: number } | null>(null);
   const [refuse, setRefuse] = useState<string | null>(null); // dessin qui tremble après une erreur
   const depart = useRef<{ x: number; y: number } | null>(null);
   const ratesMot = useRef<Set<string>>(new Set());
@@ -49,15 +49,15 @@ export function JeuGlisser({ manches, mode = "fr", onFin }: { manches: Mot[][]; 
   if (!lot) return null;
 
   /** Essaie de poser le mot `en` sur le dessin `cible`. */
-  function poser(en: string, cible: string) {
-    if (places.includes(cible) || places.includes(en)) return;
-    if (en === cible) {
+  function poser(it: string, cible: string) {
+    if (places.includes(cible) || places.includes(it)) return;
+    if (it === cible) {
       sonBravo();
-      resultats.current.push({ mot: en, ok: !ratesMot.current.has(en) });
-      const suite = [...places, en];
+      resultats.current.push({ mot: it, ok: !ratesMot.current.has(it) });
+      const suite = [...places, it];
       setPlaces(suite);
       setChoisi(null);
-      plusTard(() => dire(en), 250);
+      plusTard(() => dire(it), 250);
       if (suite.length === lot.length)
         plusTard(() => {
           setPlaces([]);
@@ -67,7 +67,7 @@ export function JeuGlisser({ manches, mode = "fr", onFin }: { manches: Mot[][]; 
     } else {
       sonEssaieEncore();
       erreurs.current += 1;
-      ratesMot.current.add(en);
+      ratesMot.current.add(it);
       setRefuse(cible);
       plusTard(() => setRefuse(null), 450);
     }
@@ -82,68 +82,68 @@ export function JeuGlisser({ manches, mode = "fr", onFin }: { manches: Mot[][]; 
         ))}
       </div>
       <h1 className="titre text-[30px] leading-none text-encre text-center">Drag the word!</h1>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Touche un mot pour l'écouter, puis glisse-le sur le bon dessin.")}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Touche un mot pour l'écouter, puis glisse-le sur le bon dessin.")}</p>}
       <div className={`grid gap-3 w-full ${dessins.length > 2 ? "grid-cols-3" : "grid-cols-2"}`}>
         {dessins.map((m) => {
-          const fait = places.includes(m.en);
+          const fait = places.includes(m.it);
           return (
             <button
-              key={m.en + n}
+              key={m.it + n}
               type="button"
               aria-label={m.fr}
-              data-depot={m.en}
-              onClick={() => choisi && poser(choisi, m.en)}
+              data-depot={m.it}
+              onClick={() => choisi && poser(choisi, m.it)}
               className={`h-[150px] rounded-[28px] flex flex-col items-center justify-center gap-1 border-[5px] ${
-                fait ? "bg-[#DFF5E8] border-feuille" : `bg-white border-dashed border-[#9ACFE3] ${refuse === m.en ? "animate-[secoue_0.4s]" : ""}`
+                fait ? "bg-[#DFF5E8] border-feuille" : `bg-white border-dashed border-[#9ACFE3] ${refuse === m.it ? "animate-[secoue_0.4s]" : ""}`
               }`}
             >
-              <ImageMot en={m.en} cat={m.cat} photo={m.photo} taille={dessins.length > 2 ? 78 : 96} />
-              {fait && <span className="titre text-[18px] leading-none text-feuille text-center px-1">{m.en}</span>}
+              <ImageMot it={m.it} cat={m.cat} photo={m.photo} taille={dessins.length > 2 ? 78 : 96} />
+              {fait && <span className="titre text-[18px] leading-none text-feuille text-center px-1">{m.it}</span>}
             </button>
           );
         })}
       </div>
       <div className="flex flex-wrap justify-center gap-3 w-full min-h-[76px] mt-2">
         {etiquettes
-          .filter((m) => !places.includes(m.en))
+          .filter((m) => !places.includes(m.it))
           .map((m) => {
-            const bouge = glisse?.en === m.en;
+            const bouge = glisse?.it === m.it;
             return (
               <button
-                key={m.en + n}
+                key={m.it + n}
                 type="button"
-                data-etiquette={m.en}
+                data-etiquette={m.it}
                 onPointerDown={(e) => {
                   e.currentTarget.setPointerCapture(e.pointerId);
                   depart.current = { x: e.clientX, y: e.clientY };
-                  setGlisse({ en: m.en, dx: 0, dy: 0 });
-                  void dire(m.en);
+                  setGlisse({ it: m.it, dx: 0, dy: 0 });
+                  void dire(m.it);
                 }}
                 onPointerMove={(e) => {
                   if (!depart.current || !bouge) return;
-                  setGlisse({ en: m.en, dx: e.clientX - depart.current.x, dy: e.clientY - depart.current.y });
+                  setGlisse({ it: m.it, dx: e.clientX - depart.current.x, dy: e.clientY - depart.current.y });
                 }}
                 onPointerUp={(e) => {
                   if (!depart.current) return;
                   const loin = Math.hypot(e.clientX - depart.current.x, e.clientY - depart.current.y) > 12;
                   depart.current = null;
                   setGlisse(null);
-                  if (!loin) return setChoisi(m.en); // simple toucher : le mot est choisi (façon 2)
+                  if (!loin) return setChoisi(m.it); // simple toucher : le mot est choisi (façon 2)
                   const cible = document
                     .elementsFromPoint(e.clientX, e.clientY)
                     .map((el) => (el as HTMLElement).closest?.("[data-depot]") as HTMLElement | null)
                     .find(Boolean);
-                  if (cible?.dataset.depot) poser(m.en, cible.dataset.depot);
+                  if (cible?.dataset.depot) poser(m.it, cible.dataset.depot);
                 }}
                 onPointerCancel={() => {
                   depart.current = null;
                   setGlisse(null);
                 }}
                 style={{ touchAction: "none", transform: bouge ? `translate(${glisse.dx}px, ${glisse.dy}px) scale(1.08)` : undefined, zIndex: bouge ? 20 : undefined }}
-                className={`titre relative min-h-[64px] px-5 rounded-full text-white text-[22px] flex items-center gap-2 ${bouge ? "bg-[#0B7FB8] shadow-[0_10px_18px_rgba(0,0,0,0.25)]" : "bg-[#29B6F6] shadow-[0_6px_0_#0B7FB8]"} ${choisi === m.en && !bouge ? "ring-4 ring-[#F5C842]" : ""}`}
+                className={`titre relative min-h-[64px] px-5 rounded-full text-white text-[22px] flex items-center gap-2 ${bouge ? "bg-[#0B7FB8] shadow-[0_10px_18px_rgba(0,0,0,0.25)]" : "bg-[#29B6F6] shadow-[0_6px_0_#0B7FB8]"} ${choisi === m.it && !bouge ? "ring-4 ring-[#F5C842]" : ""}`}
               >
                 <span aria-hidden="true">🔊</span>
-                {m.en}
+                {m.it}
               </button>
             );
           })}

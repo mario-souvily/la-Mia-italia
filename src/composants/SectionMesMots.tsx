@@ -46,7 +46,7 @@ export function reduirePhoto(fichier: Blob): Promise<string> {
 export function SectionMesMots() {
   const tr = useTr(); // textes dans la langue de la famille (useTr.ts)
   const [mots, setMots] = useState<MonMot[]>([]);
-  const [en, setEn] = useState("");
+  const [it, setIt] = useState("");
   const [fr, setFr] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -70,9 +70,9 @@ export function SectionMesMots() {
   }
   function ajouter() {
     if (!photo) return;
-    if (mots.some((m) => m.en.toLowerCase() === en.trim().toLowerCase())) return setMessage(tr("Ce mot est déjà dans la liste."));
-    if (!ajouterMonMot(en, fr, photo)) return setMessage(tr("Le mot n'a pas pu être enregistré (stockage plein ?). Retire un mot et réessaie."));
-    setEn("");
+    if (mots.some((m) => m.it.toLowerCase() === it.trim().toLowerCase())) return setMessage(tr("Ce mot est déjà dans la liste."));
+    if (!ajouterMonMot(it, fr, photo)) return setMessage(tr("Le mot n'a pas pu être enregistré (stockage plein ?). Retire un mot et réessaie."));
+    setIt("");
     setFr("");
     setPhoto(null);
     setMessage(null);
@@ -88,17 +88,17 @@ export function SectionMesMots() {
       {mots.length > 0 && (
         <ul className="flex flex-col gap-2">
           {mots.map((m) => (
-            <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-[#EAF6FF] p-2" data-mot={m.en}>
+            <li key={m.id} className="flex items-center gap-3 rounded-2xl bg-[#EAF6FF] p-2" data-mot={m.it}>
               {/* eslint-disable-next-line @next/next/no-img-element -- photo enregistrée sur l'appareil (data URL) */}
               <img src={m.photo} alt="" className="w-14 h-14 rounded-xl object-cover" />
               <span className="flex-1 min-w-0 flex flex-col">
-                <span className="titre text-[18px] leading-tight truncate">{m.en}</span>
+                <span className="titre text-[18px] leading-tight truncate">{m.it}</span>
                 <span className="text-[14px] text-[#3D5A78] truncate">{m.fr}</span>
               </span>
-              <button type="button" aria-label={`Écouter ${m.en}`} onClick={() => direSuite([[m.en, "en"]])} className="w-11 h-11 rounded-full bg-corail text-white text-[18px]">
+              <button type="button" aria-label={`Écouter ${m.it}`} onClick={() => direSuite([[m.it, "it"]])} className="w-11 h-11 rounded-full bg-corail text-white text-[18px]">
                 🔊
               </button>
-              <button type="button" aria-label={`Retirer ${m.en}`} onClick={() => retirerMonMot(m.id)} className="w-11 h-11 rounded-full border-2 border-[#9ACFE3] text-[18px]">
+              <button type="button" aria-label={`Retirer ${m.it}`} onClick={() => retirerMonMot(m.id)} className="w-11 h-11 rounded-full border-2 border-[#9ACFE3] text-[18px]">
                 ✕
               </button>
             </li>
@@ -110,8 +110,8 @@ export function SectionMesMots() {
       ) : (
         <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); ajouter(); }}>
           <div className="flex gap-2">
-            <label className="sr-only" htmlFor="mot-en">{tr("Mot en anglais")}</label>
-            <input id="mot-en" value={en} maxLength={30} placeholder={tr("Mot en anglais (cat)")} onChange={(e) => setEn(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
+            <label className="sr-only" htmlFor="mot-it">{tr("Mot en anglais")}</label>
+            <input id="mot-it" value={it} maxLength={30} placeholder={tr("Mot en anglais (cat)")} onChange={(e) => setIt(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
             <label className="sr-only" htmlFor="mot-fr">{tr("Traduction en français")}</label>
             <input id="mot-fr" value={fr} maxLength={30} placeholder={tr("En français (le chat)")} onChange={(e) => setFr(e.target.value)} className="flex-1 min-w-0 h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] text-[16px]" />
           </div>
@@ -122,13 +122,13 @@ export function SectionMesMots() {
             </label>
             {/* eslint-disable-next-line @next/next/no-img-element -- aperçu de la photo choisie (data URL) */}
             {photo && <img src={photo} alt="Aperçu de la photo" className="w-14 h-14 rounded-xl object-cover" />}
-            <button type="submit" disabled={!photo || en.trim() === ""} className="titre ml-auto h-12 px-6 rounded-full bg-encre text-white text-[18px] disabled:opacity-40">
+            <button type="submit" disabled={!photo || it.trim() === ""} className="titre ml-auto h-12 px-6 rounded-full bg-encre text-white text-[18px] disabled:opacity-40">
               {tr("Ajouter")}
             </button>
           </div>
-          {en.trim() !== "" && (
-            <button type="button" onClick={() => direSuite([[en.trim(), "en"]])} className="self-start text-[14px] font-bold text-[#2B6CB0] underline">
-              {tr("🔊 Écouter comment l'appli dira « {0} »", en.trim())}
+          {it.trim() !== "" && (
+            <button type="button" onClick={() => direSuite([[it.trim(), "it"]])} className="self-start text-[14px] font-bold text-[#2B6CB0] underline">
+              {tr("🔊 Écouter comment l'appli dira « {0} »", it.trim())}
             </button>
           )}
         </form>

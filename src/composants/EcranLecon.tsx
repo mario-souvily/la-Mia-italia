@@ -56,7 +56,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
     // apparaissent avec un temps de retard au moment où l'enfant arrive sur le mot.
     const mots = ILES.find((x) => x.cle === lecon.ile)?.lecons.flatMap((l) => l.mots) ?? lecon.mots;
     for (const m of mots) {
-      const img = imageDe(m.en, m.cat);
+      const img = imageDe(m.it, m.cat);
       if (img.type === "fichier") new Image().src = img.valeur;
     }
   }, [lecon]);
@@ -67,16 +67,16 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
 
   const mot: Mot | null = etape.nom === "decouverte" ? (file[etape.i] ?? null) : null;
   const avecGeste = ["verbes", "emotions", "corps"].includes(mot?.cat ?? ""); // on mime : le geste aide la mémoire
-  const direMot = useMemo(() => (m: Mot) => direSuite(direFr ? [morceauTraduit(m), [m.en, "en"]] : [[m.en, "en"]]), [direFr]);
+  const direMot = useMemo(() => (m: Mot) => direSuite(direFr ? [morceauTraduit(m), [m.it, "it"]] : [[m.it, "it"]]), [direFr]);
   useEffect(() => {
     if (!mot) return;
     // Premier mot : d'abord la consigne (« Écoute bien et répète le mot »), puis le mot ; au premier mot en
     // mode « fr », on explique aussi la flèche verte.
     const premier = etape.nom === "decouverte" && etape.i === 0;
     const t = setTimeout(() => {
-      const motSeul: [string, Langue][] = direFr ? [morceauTraduit(mot), [mot.en, "en"]] : [[mot.en, "en"]];
+      const motSeul: [string, Langue][] = direFr ? [morceauTraduit(mot), [mot.it, "it"]] : [[mot.it, "it"]];
       if (!premier) return void direSuite([...motSeul, ...(avecGeste ? morceauxConsigne("geste", mode) : [])]);
-      const motDit: [string, Langue][] = direFr ? [morceauTraduit(mot), [mot.en, "en"]] : [[mot.en, "en"]];
+      const motDit: [string, Langue][] = direFr ? [morceauTraduit(mot), [mot.it, "it"]] : [[mot.it, "it"]];
       void direSuite([...morceauxConsigne("decouverte", mode), ...motDit, ...(avecGeste ? morceauxConsigne("geste", mode) : []), ...(mode === "fr" ? morceauxConsigne("suivant", mode) : [])]);
     }, 400);
     return () => clearTimeout(t);
@@ -93,7 +93,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
       <div className="self-stretch flex items-center justify-between gap-3">
         <BoutonRetour vers={carte} />
         <span className="titre text-[20px] text-[#8A4B14] text-center">
-          {ile.emoji} {ile.titreEn} {ile.lecons.length > 1 ? `· ${lecon.numero}` : ""}
+          {ile.emoji} {ile.titreIt} {ile.lecons.length > 1 ? `· ${lecon.numero}` : ""}
         </span>
         <span className="w-[52px]">{compagnon && <Compagnon animal={compagnon.animal} couleur={hexDe(compagnon.couleur)} taille={52} />}</span>
       </div>
@@ -107,12 +107,12 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
           </div>
           <button type="button" onClick={() => direMot(mot)} aria-label="Réécouter" className="w-full bg-white rounded-[40px] shadow-[0_10px_0_#F6D2B2] flex flex-col items-center gap-3 py-8 px-4">
             <span className="h-[170px] flex items-center justify-center">
-              <ImageMot en={mot.en} cat={mot.cat} taille={170} />
+              <ImageMot it={mot.it} cat={mot.cat} taille={170} />
             </span>
-            <span className="titre leading-none text-encre text-center" style={{ fontSize: mot.en.length > 20 ? 28 : mot.en.length > 11 ? 36 : 52 }}>{mot.en}</span>
+            <span className="titre leading-none text-encre text-center" style={{ fontSize: mot.it.length > 20 ? 28 : mot.it.length > 11 ? 36 : 52 }}>{mot.it}</span>
             <span className="text-[20px] text-[#8A4B14] font-bold text-center">{langue === "es" && mot.es ? mot.es : mot.fr}</span>
           </button>
-          {avecGeste && mode !== "en" && <p className="text-[15px] font-bold text-[#8A4B14] -my-2">{sousTitre("geste", mode, langue)}</p>}
+          {avecGeste && mode !== "it" && <p className="text-[15px] font-bold text-[#8A4B14] -my-2">{sousTitre("geste", mode, langue)}</p>}
           <div className="flex items-center gap-3 w-full">
             {/* Précédent (demande de Mario, 25/12/2026 : « il y a Next mais pas précédent ») : grisé sur le premier mot. */}
             <button
@@ -124,9 +124,9 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
             >
               ←
             </button>
-            <BoutonSon taille={62} onClick={() => direSuite([[mot.en, "en"]], 0.6)} etiquette="Écouter lentement" />
+            <BoutonSon taille={62} onClick={() => direSuite([[mot.it, "it"]], 0.6)} etiquette="Écouter lentement" />
             {/* « Je m'enregistre et je m'écoute » (ADR-033) */}
-            <Enregistreur modele={mot.en} taille={62} />
+            <Enregistreur modele={mot.it} taille={62} />
             <button
               type="button"
               onClick={() => (etape.i + 1 < file.length ? setEtape({ nom: "decouverte", i: etape.i + 1 }) : lancerJeu())}
@@ -135,7 +135,7 @@ export function EcranLecon({ enfant, leconId }: { enfant: string; leconId: strin
               {etape.i + 1 < file.length ? "Next →" : "Let's play!"}
             </button>
           </div>
-          {mode !== "en" && <p className="text-[15px] font-bold text-[#8A4B14] -mt-2">{etape.i + 1 < file.length ? t("Écoute, répète à voix haute, puis touche la flèche verte.", "Escucha, repite en voz alta y toca la flecha verde.", langue) : t("Touche « Let's play! » pour jouer.", "Toca «Let's play!» para jugar.", langue)}</p>}
+          {mode !== "it" && <p className="text-[15px] font-bold text-[#8A4B14] -mt-2">{etape.i + 1 < file.length ? t("Écoute, répète à voix haute, puis touche la flèche verte.", "Escucha, repite en voz alta y toca la flecha verde.", langue) : t("Touche « Let's play! » pour jouer.", "Toca «Let's play!» para jugar.", langue)}</p>}
         </>
       )}
 

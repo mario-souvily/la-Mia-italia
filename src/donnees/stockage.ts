@@ -267,7 +267,7 @@ export function reclamerMedaille(enfant: string, semaine: string): boolean {
 /** Un mot ajouté par le parent, avec sa photo (image réduite, en « data URL »). */
 export interface MonMot {
   id: string;
-  en: string;
+  it: string;
   fr: string;
   photo: string;
 }
@@ -276,15 +276,15 @@ export const MAX_MES_MOTS = 24;
 export function lireMesMots(): MonMot[] {
   const m = lire<{ liste: MonMot[] }>("mlew.mesmots");
   if (!m || !Array.isArray(m.liste)) return [];
-  return m.liste.filter((x) => x && typeof x.en === "string" && typeof x.photo === "string" && x.photo.startsWith("data:image/")).slice(0, MAX_MES_MOTS);
+  return m.liste.filter((x) => x && typeof x.it === "string" && typeof x.photo === "string" && x.photo.startsWith("data:image/")).slice(0, MAX_MES_MOTS);
 }
 
 /** Ajoute un mot. Renvoie false si la liste est pleine, le mot vide, déjà présent, ou si le stockage est plein. */
-export function ajouterMonMot(en: string, fr: string, photo: string): boolean {
+export function ajouterMonMot(it: string, fr: string, photo: string): boolean {
   const liste = lireMesMots();
-  const mot = en.replace(/\s+/g, " ").trim().slice(0, 30);
-  if (!mot || !photo.startsWith("data:image/") || liste.length >= MAX_MES_MOTS || liste.some((x) => x.en.toLowerCase() === mot.toLowerCase())) return false;
-  const suivante = [...liste, { id: `m${Date.now()}`, en: mot, fr: fr.replace(/\s+/g, " ").trim().slice(0, 30), photo }];
+  const mot = it.replace(/\s+/g, " ").trim().slice(0, 30);
+  if (!mot || !photo.startsWith("data:image/") || liste.length >= MAX_MES_MOTS || liste.some((x) => x.it.toLowerCase() === mot.toLowerCase())) return false;
+  const suivante = [...liste, { id: `m${Date.now()}`, it: mot, fr: fr.replace(/\s+/g, " ").trim().slice(0, 30), photo }];
   try {
     localStorage.setItem("mlew.mesmots", JSON.stringify({ liste: suivante })); // direct : on veut SAVOIR si le stockage est plein
     window.dispatchEvent(new Event(EVENEMENT_MES_MOTS));

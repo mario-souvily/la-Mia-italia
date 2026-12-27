@@ -24,7 +24,7 @@ with sync_playwright() as p:
     while not t.locator("[data-cible]").count():
         t.locator("button:has-text('Next'), button:has-text(\"Let's play!\")").first.click(); t.wait_for_timeout(150)
     while t.locator("[data-cible]").count():
-        c=t.get_attribute("[data-cible]","data-cible"); t.click(f"[data-en=\"{c}\"]"); t.wait_for_timeout(1650)
+        c=t.get_attribute("[data-cible]","data-cible"); t.click(f"[data-it=\"{c}\"]"); t.wait_for_timeout(1650)
     t.wait_for_timeout(500)
     parent(t); t.click("text=Créer un code famille"); t.wait_for_timeout(1500)
     code=t.inner_text("p.select-all"); t.screenshot(path="/tmp/s1.png", full_page=True)

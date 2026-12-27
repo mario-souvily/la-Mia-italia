@@ -21,7 +21,7 @@ export function SectionBilan({ famille }: { famille: Profil[] }) {
     lire();
     return surChangement(lire);
   }, [famille]);
-  const liste = (mots: { en: string; fr: string; es?: string }[]) => mots.map((m) => `${m.en} (${traduction(m, tr.langue)})`).join(", ");
+  const liste = (mots: { it: string; fr: string; es?: string }[]) => mots.map((m) => `${m.it} (${traduction(m, tr.langue)})`).join(", ");
   return (
     <section className="w-full bg-white rounded-[30px] p-5 flex flex-col gap-4 shadow-[0_6px_0_#CFE3F5]" data-section="bilan">
       <h2 className="titre text-[22px]">{tr("Bilan de la semaine")}</h2>
@@ -51,10 +51,10 @@ export function SectionBilan({ famille }: { famille: Profil[] }) {
               <div className="flex flex-col gap-1.5 mt-1">
                 <p className="text-[15px] font-bold">{tr("💬 À dire à la maison cette semaine :")}</p>
                 {b.phrases.map((ph) => (
-                  <button key={ph.en} type="button" onClick={() => direSuite([[ph.en, "en"]])} className="text-left rounded-2xl bg-[#EAF6FF] px-3 py-2 flex items-start gap-2 active:translate-y-0.5">
+                  <button key={ph.it} type="button" onClick={() => direSuite([[ph.it, "it"]])} className="text-left rounded-2xl bg-[#EAF6FF] px-3 py-2 flex items-start gap-2 active:translate-y-0.5">
                     <span aria-hidden="true">🔊</span>
                     <span className="flex flex-col">
-                      <span lang="en" className="text-[16px] font-extrabold text-encre">{ph.en}</span>
+                      <span lang="en" className="text-[16px] font-extrabold text-encre">{ph.it}</span>
                       <span className="text-[14px] text-[#3D5A78]">{tr.langue === "es" ? ph.es : ph.fr}</span>
                     </span>
                   </button>

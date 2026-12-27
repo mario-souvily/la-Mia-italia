@@ -5,6 +5,6 @@
 import { writeFileSync } from "node:fs";
 import { listeMotsDuJour } from "../src/metier/motDuJour";
 
-const liste = listeMotsDuJour().map(({ en, fr, image }) => ({ en, fr, image }));
+const liste = listeMotsDuJour().map(({ it, fr, image }) => ({ it, fr, image }));
 writeFileSync(new URL("../public/mot-du-jour.json", import.meta.url), JSON.stringify(liste) + "\n");
 console.log(liste.length, "mots du jour");

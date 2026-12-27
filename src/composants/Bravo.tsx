@@ -19,10 +19,10 @@ import { morceauxConsigne, type ModeConsigne } from "@/metier/consignes";
 import { direSuite, type Langue } from "@/metier/voix";
 
 /** Titre anglais, phrase française (pour le parent et l'enfant), et ce que la voix dit, selon les étoiles. */
-const MESSAGES: Record<1 | 2 | 3, { titre: string; fr: string; voixFr: string; voixEn: string; es: string }> = {
-  3: { titre: "Amazing!", fr: "Bravo, continue comme ça, c'est super !", voixFr: "Bravo ! Continue comme ça, c'est super !", voixEn: "Amazing! Keep it up!", es: "¡Muy bien! ¡Sigue así, es genial!" },
-  2: { titre: "Well done!", fr: "C'est bien ! Continue, tu progresses de plus en plus !", voixFr: "C'est bien ! Continue, tu progresses de plus en plus !", voixEn: "Well done! Keep going!", es: "¡Está bien! ¡Sigue, cada vez lo haces mejor!" },
-  1: { titre: "Keep going!", fr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixFr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixEn: "Don't give up! You can do it!", es: "¡No te desanimes! Con cada intento aprendes. ¡Lo vas a conseguir!" },
+const MESSAGES: Record<1 | 2 | 3, { titre: string; fr: string; voixFr: string; voixIt: string; es: string }> = {
+  3: { titre: "Amazing!", fr: "Bravo, continue comme ça, c'est super !", voixFr: "Bravo ! Continue comme ça, c'est super !", voixIt: "Amazing! Keep it up!", es: "¡Muy bien! ¡Sigue así, es genial!" },
+  2: { titre: "Well done!", fr: "C'est bien ! Continue, tu progresses de plus en plus !", voixFr: "C'est bien ! Continue, tu progresses de plus en plus !", voixIt: "Well done! Keep going!", es: "¡Está bien! ¡Sigue, cada vez lo haces mejor!" },
+  1: { titre: "Keep going!", fr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixFr: "Ne te décourage pas ! À chaque essai, tu apprends. Tu vas y arriver !", voixIt: "Don't give up! You can do it!", es: "¡No te desanimes! Con cada intento aprendes. ¡Lo vas a conseguir!" },
 };
 
 export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode = "fr", pause = false, retour = "Map", accessoires }: { pause?: boolean; /** texte du bouton bleu (« Map » par défaut, « Games » depuis un mini-jeu) */ retour?: string; /** accessoires portés par le compagnon (recompenses.ts) */ accessoires?: Accessoire[]; etoiles: number; compagnon: ChoixCompagnon; suite?: string; carte: string; rejouer: () => void; message?: string; mode?: ModeConsigne }) {
@@ -31,7 +31,7 @@ export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode
   useEffect(() => {
     sonFin();
     const langue = langueFamille();
-    const parole: [string, Langue][] = mode === "en" ? [[m.voixEn, "en"]] : [langue === "es" ? [m.es, "es"] : [m.voixFr, "fr"], [m.voixEn, "en"]];
+    const parole: [string, Langue][] = mode === "it" ? [[m.voixIt, "it"]] : [langue === "es" ? [m.es, "es"] : [m.voixFr, "fr"], [m.voixIt, "it"]];
     const t = setTimeout(() => direSuite([...parole, ...(pause ? morceauxConsigne("pause", mode) : [])]), 700);
     return () => clearTimeout(t);
   }, [mode, pause, m]);
@@ -39,7 +39,7 @@ export function Bravo({ etoiles, compagnon, suite, carte, rejouer, message, mode
     <div className="flex flex-col items-center gap-5 w-full pt-6">
       {niveau !== 1 && <Celebration niveau={niveau} />}
       <h1 className="titre text-[48px] leading-none text-encre">{m.titre}</h1>
-      {mode !== "en" && <p className="text-[18px] font-bold text-[#3D5A78] -mt-3 text-center">{langueFamille() === "es" ? m.es : m.fr}</p>}
+      {mode !== "it" && <p className="text-[18px] font-bold text-[#3D5A78] -mt-3 text-center">{langueFamille() === "es" ? m.es : m.fr}</p>}
       <div className="flex gap-2" aria-label={`${etoiles} étoile${etoiles > 1 ? "s" : ""} sur 3`}>
         {[1, 2, 3].map((i) => (
           <svg key={i} aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" className={i === 2 ? "-mt-3" : ""}>

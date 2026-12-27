@@ -28,7 +28,7 @@ export function melanger<T>(liste: T[]): T[] {
 }
 
 /** Identité visuelle d'un mot : deux mots de même signature ont la même image et ne sont jamais proposés ensemble. */
-export const signature = (m: Mot) => (m.photo ? `photo:${m.en}` : JSON.stringify(imageDe(m.en, m.cat)));
+export const signature = (m: Mot) => (m.photo ? `photo:${m.it}` : JSON.stringify(imageDe(m.it, m.cat)));
 
 export function nombreDeChoix(niveau: Niveau, ileCle: string | null): number {
   if (niveau === "petit") return 2;
@@ -40,14 +40,14 @@ export function nombreDeChoix(niveau: Niveau, ileCle: string | null): number {
 export function questionPour(mot: Mot, n: number, ileCle: string | null): Question {
   const proches = ileCle ? (ileDe(ileCle)?.lecons.flatMap((l) => l.mots) ?? []) : [];
   const vus = new Set([signature(mot)]);
-  const motsVus = new Set([mot.en.toLowerCase()]); // jamais deux fois le même mot anglais (orange couleur / fruit)
+  const motsVus = new Set([mot.it.toLowerCase()]); // jamais deux fois le même mot anglais (orange couleur / fruit)
   const intrus: Mot[] = [];
   for (const m of [...melanger(proches), ...melanger(TOUS_LES_MOTS)]) {
     if (intrus.length >= n - 1) break;
     const s = signature(m);
-    if (vus.has(s) || motsVus.has(m.en.toLowerCase())) continue;
+    if (vus.has(s) || motsVus.has(m.it.toLowerCase())) continue;
     vus.add(s);
-    motsVus.add(m.en.toLowerCase());
+    motsVus.add(m.it.toLowerCase());
     intrus.push(m);
   }
   return { mot, choix: melanger([mot, ...intrus]) };
@@ -57,7 +57,7 @@ export function questionPour(mot: Mot, n: number, ileCle: string | null): Questi
 export function questionsLecon(lecon: Lecon, niveau: Niveau, motsAppris: Mot[]): Question[] {
   const n = nombreDeChoix(niveau, lecon.ile);
   // Rappel espacé : des mots des leçons d'avant reviennent dans le jeu (1 pour les petits, 2 pour les grands).
-  const enRevision = melanger(motsAppris.filter((m) => !lecon.mots.some((x) => x.en === m.en))).slice(0, niveau === "grand" ? 2 : 1);
+  const enRevision = melanger(motsAppris.filter((m) => !lecon.mots.some((x) => x.it === m.it))).slice(0, niveau === "grand" ? 2 : 1);
   return melanger([...lecon.mots, ...enRevision]).map((m) => questionPour(m, n, lecon.ile));
 }
 
@@ -65,8 +65,8 @@ export function questionsLecon(lecon: Lecon, niveau: Niveau, motsAppris: Mot[]):
 export function questionsRevision(motsAppris: Mot[], erreurs: Record<string, { ok: number; ko: number }>, niveau: Niveau, combien = 8): Question[] {
   const n = niveau === "petit" ? 2 : 4;
   const tries = melanger(motsAppris).sort((a, b) => {
-    const sa = erreurs[a.en] ?? { ok: 0, ko: 0 };
-    const sb = erreurs[b.en] ?? { ok: 0, ko: 0 };
+    const sa = erreurs[a.it] ?? { ok: 0, ko: 0 };
+    const sb = erreurs[b.it] ?? { ok: 0, ko: 0 };
     return sb.ko - sb.ok * 0.5 - (sa.ko - sa.ok * 0.5);
   });
   return melanger(tries.slice(0, combien)).map((m) => questionPour(m, n, null));

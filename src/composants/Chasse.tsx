@@ -37,7 +37,7 @@ export function Chasse({ enfant }: { enfant: string }) {
     lire();
     const p = lireProgres(enfant);
     const fini = chasseDuJour(p).length >= MISSIONS_PAR_JOUR;
-    const t = setTimeout(() => direSuite(fini ? [[tr("Bravo, tu as tout trouvé aujourd'hui ! Reviens demain."), tr.langue]] : [[tr("Voici ta chasse au trésor. Cherche dans la maison, et montre à un parent !"), tr.langue], ["Treasure hunt!", "en"]]), 400);
+    const t = setTimeout(() => direSuite(fini ? [[tr("Bravo, tu as tout trouvé aujourd'hui ! Reviens demain."), tr.langue]] : [[tr("Voici ta chasse au trésor. Cherche dans la maison, et montre à un parent !"), tr.langue], ["Treasure hunt!", "it"]]), 400);
     return () => clearTimeout(t);
   }, [enfant, lire]);
   if (profil === undefined || !missions) return <main className="min-h-screen bg-[#FFF6D6]" />;
@@ -45,16 +45,16 @@ export function Chasse({ enfant }: { enfant: string }) {
   const tout = faits.length >= MISSIONS_PAR_JOUR;
 
   function valider(x: Mission) {
-    const gain = validerMission(enfant, x.mot.en);
+    const gain = validerMission(enfant, x.mot.it);
     if (!gain) return;
     lire();
     if (gain > 1) {
       sonFin();
       setFete(true);
-      void direSuite([[tr("Bravo ! Tu as trouvé les trois trésors !"), tr.langue], ["Well done!", "en"]]);
+      void direSuite([[tr("Bravo ! Tu as trouvé les trois trésors !"), tr.langue], ["Well done!", "it"]]);
     } else {
       sonBravo();
-      void direSuite([[x.mot.en, "en"]]);
+      void direSuite([[x.mot.it, "it"]]);
     }
   }
 
@@ -68,17 +68,17 @@ export function Chasse({ enfant }: { enfant: string }) {
           {faits.length} / {MISSIONS_PAR_JOUR}
         </span>
       </div>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#8A6A00] text-center">{tr("Cherche en vrai dans la maison, puis montre à un parent. Il touche « Found it! ».")}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#8A6A00] text-center">{tr("Cherche en vrai dans la maison, puis montre à un parent. Il touche « Found it! ».")}</p>}
       {missions.map((x) => {
-        const fait = faits.includes(x.mot.en);
+        const fait = faits.includes(x.mot.it);
         return (
-          <section key={x.mot.en} data-mission={x.mot.en} data-fait={fait} className={`self-stretch rounded-[30px] p-4 flex items-center gap-4 border-4 ${fait ? "bg-[#DFF5E8] border-feuille" : "bg-white border-transparent shadow-[0_6px_0_#F1DFA0]"}`}>
-            <ImageMot en={x.mot.en} cat={x.mot.cat} taille={92} />
+          <section key={x.mot.it} data-mission={x.mot.it} data-fait={fait} className={`self-stretch rounded-[30px] p-4 flex items-center gap-4 border-4 ${fait ? "bg-[#DFF5E8] border-feuille" : "bg-white border-transparent shadow-[0_6px_0_#F1DFA0]"}`}>
+            <ImageMot it={x.mot.it} cat={x.mot.cat} taille={92} />
             <div className="flex-1 min-w-0 flex flex-col gap-2">
-              <p className="titre text-[22px] leading-tight text-encre">{x.en}</p>
-              {mode !== "en" && <p className="text-[14px] font-bold text-[#3D5A78] leading-tight">{tr.langue === "es" ? x.es : x.fr}</p>}
+              <p className="titre text-[22px] leading-tight text-encre">{x.it}</p>
+              {mode !== "it" && <p className="text-[14px] font-bold text-[#3D5A78] leading-tight">{tr.langue === "es" ? x.es : x.fr}</p>}
               <div className="flex items-center gap-3">
-                <BoutonSon taille={52} onClick={() => direSuite(voixMission(x, mode === "en"))} etiquette="Réécouter la mission" />
+                <BoutonSon taille={52} onClick={() => direSuite(voixMission(x, mode === "it"))} etiquette="Réécouter la mission" />
                 {fait ? (
                   <span className="titre text-[20px] text-feuille">✓ Found!</span>
                 ) : (

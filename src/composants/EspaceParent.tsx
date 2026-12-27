@@ -279,7 +279,7 @@ export function EspaceParent() {
               <span className="text-[13px] text-[#3D5A78]">{tr("Les consignes, les traductions et les écrans passent dans cette langue. Les deux pages légales restent en français.")}</span>
             </div>
             <Link href="/tutoriel/" data-lien-tutoriel className="self-start h-12 px-5 rounded-full border-2 border-[#9ACFE3] font-bold flex items-center">{tr("📘 Revoir le tutoriel")}</Link>
-            <button type="button" onClick={() => direSuite([[tr("Bonjour !"), tr.langue], ["Hello! How are you?", "en"]])} className="self-start h-12 px-5 rounded-full bg-corail text-white font-extrabold">
+            <button type="button" onClick={() => direSuite([[tr("Bonjour !"), tr.langue], ["Hello! How are you?", "it"]])} className="self-start h-12 px-5 rounded-full bg-corail text-white font-extrabold">
               {tr("🔊 Tester la voix")}
             </button>
             <p className="text-[14px] text-[#3D5A78]">

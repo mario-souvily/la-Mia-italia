@@ -23,7 +23,7 @@ const ECARTES = ["breakfast", "lunch", "dinner", "knife", "key", "house", "phone
 
 export interface Mission {
   mot: Mot;
-  en: string;
+  it: string;
   fr: string;
   /** la même consigne en espagnol (langue de la famille, ADR-035) */
   es: string;
@@ -32,12 +32,12 @@ export interface Mission {
 const frSimple = (m: Mot) => m.fr.replace(/\s*\(.*\)/, "");
 const esSimple = (m: Mot) => (m.es ?? m.fr).replace(/\s*\(.*\)/, "");
 export function missionPour(m: Mot): Mission {
-  if (m.cat === "couleurs") return { mot: m, en: `Find something ${m.en}!`, fr: `Trouve quelque chose de cette couleur : ${frSimple(m)} !`, es: `Busca algo de este color: ${esSimple(m)}.` };
-  if (m.cat === "corps") return { mot: m, en: `Show me your ${m.en}!`, fr: `Montre-moi : ${frSimple(m)} !`, es: `Enséñame: ${esSimple(m)}.` };
-  return { mot: m, en: `Let's find: ${m.en}!`, fr: `Cherche dans la maison : ${frSimple(m)} !`, es: `Busca por la casa: ${esSimple(m)}.` };
+  if (m.cat === "couleurs") return { mot: m, it: `Find something ${m.it}!`, fr: `Trouve quelque chose de cette couleur : ${frSimple(m)} !`, es: `Busca algo de este color: ${esSimple(m)}.` };
+  if (m.cat === "corps") return { mot: m, it: `Show me your ${m.it}!`, fr: `Montre-moi : ${frSimple(m)} !`, es: `Enséñame: ${esSimple(m)}.` };
+  return { mot: m, it: `Let's find: ${m.it}!`, fr: `Cherche dans la maison : ${frSimple(m)} !`, es: `Busca por la casa: ${esSimple(m)}.` };
 }
 /** Ce que dit la voix pour une mission (français d'abord, sauf si l'enfant est passé aux consignes en anglais). */
-export const voixMission = (x: Mission, anglaisSeul: boolean): [string, Langue][] => (anglaisSeul ? [[x.en, "en"]] : [langueFamille() === "es" ? [x.es, "es"] : [x.fr, "fr"], [x.en, "en"]]);
+export const voixMission = (x: Mission, italienSeul: boolean): [string, Langue][] => (italienSeul ? [[x.it, "it"]] : [langueFamille() === "es" ? [x.es, "es"] : [x.fr, "fr"], [x.it, "it"]]);
 
 /** Petit générateur pseudo-aléatoire reproductible (même graine = même suite). */
 function hasard(graine: string): () => number {
@@ -54,14 +54,14 @@ function hasard(graine: string): () => number {
 export function missionsDuJour(p: Progres, enfant: string, jour: string): Mission[] {
   const alea = hasard(`${jour}|${enfant}`);
   const melanger = <T,>(l: T[]) => l.map((x) => [alea(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  const utile = (m: Mot) => !ECARTES.includes(m.en);
+  const utile = (m: Mot) => !ECARTES.includes(m.it);
   const appris = ILES.filter((i) => A_LA_MAISON.includes(i.cle)).flatMap((i) => i.lecons.filter((l) => (p.lecons[l.id] ?? 0) > 0).flatMap((l) => l.mots)).filter(utile);
   const couleurs = (ILES.find((i) => i.cle === "couleurs")?.lecons.flatMap((l) => l.mots) ?? []).filter(utile);
   const choisis: Mot[] = [];
   for (const passe of [0, 1])
     for (const m of [...melanger(appris), ...melanger(couleurs)]) {
       if (choisis.length >= MISSIONS_PAR_JOUR) break;
-      if (choisis.some((x) => x.en === m.en) || (passe === 0 && choisis.some((x) => x.cat === m.cat))) continue;
+      if (choisis.some((x) => x.it === m.it) || (passe === 0 && choisis.some((x) => x.cat === m.cat))) continue;
       choisis.push(m);
     }
   return choisis.map(missionPour);

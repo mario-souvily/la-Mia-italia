@@ -45,10 +45,10 @@ export function JeuSimon({ manches, mode, onFin }: { manches: MancheSimon[]; mod
   const plusTard = useMinuteries();
   const m = manches[i];
   const pieges = manches.some((x) => !x.simon);
-  const phrase = m ? (m.simon ? simonDit(m.ordre) : m.ordre.en) : "";
+  const phrase = m ? (m.simon ? simonDit(m.ordre) : m.ordre.it) : "";
   useEffect(() => {
     if (!m) return;
-    const t = setTimeout(() => direSuite(i === 0 ? [...morceauxConsigne("simon", mode), ...(pieges ? morceauxConsigne("simonPiege", mode) : []), [phrase, "en"]] : [[phrase, "en"]]), 400);
+    const t = setTimeout(() => direSuite(i === 0 ? [...morceauxConsigne("simon", mode), ...(pieges ? morceauxConsigne("simonPiege", mode) : []), [phrase, "it"]] : [[phrase, "it"]]), 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- un ordre par manche
   }, [i]);
@@ -66,17 +66,17 @@ export function JeuSimon({ manches, mode, onFin }: { manches: MancheSimon[]; mod
   }
   const langue = langueFamille();
   return (
-    <div className="flex flex-col items-center gap-5 w-full" data-simon={m.simon ? "1" : "0"} data-ordre={m.ordre.en}>
+    <div className="flex flex-col items-center gap-5 w-full" data-simon={m.simon ? "1" : "0"} data-ordre={m.ordre.it}>
       <Barre total={manches.length} index={i} />
       <div className="flex items-center gap-4">
         <h1 className="titre text-[32px] leading-none text-encre">Simon says…</h1>
         <BoutonSon taille={64} onClick={() => dire(phrase)} etiquette="Réécouter l'ordre" />
       </div>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-3">{sousTitre(pieges ? "simonPiege" : "simon", mode)}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-3">{sousTitre(pieges ? "simonPiege" : "simon", mode)}</p>}
       <button type="button" onClick={() => dire(phrase)} className={`w-full rounded-[40px] py-8 px-4 flex flex-col items-center gap-3 border-[5px] ${etat === "bon" ? "bg-[#DFF5E8] border-feuille" : etat === "faux" ? "bg-[#FDE7E7] border-[#E53935]" : "bg-white border-transparent shadow-[0_10px_0_#CFE3F5]"}`}>
         <span className="text-[110px] leading-none" aria-hidden="true">{m.ordre.emoji}</span>
         <span className="titre text-[clamp(24px,7.5vw,34px)] leading-tight text-encre text-center">{etat === "attend" ? "🔊 Listen!" : phrase}</span>
-        {mode !== "en" && etat !== "attend" && <span className="text-[17px] font-bold text-[#3D5A78] text-center">{m.simon ? "" : langue === "es" ? "Sin «Simon says»: " : "Sans « Simon says » : "}{m.ordre[langue]}</span>}
+        {mode !== "it" && etat !== "attend" && <span className="text-[17px] font-bold text-[#3D5A78] text-center">{m.simon ? "" : langue === "es" ? "Sin «Simon says»: " : "Sans « Simon says » : "}{m.ordre[langue]}</span>}
       </button>
       <div className="flex gap-3 w-full">
         {pieges && (
@@ -107,7 +107,7 @@ export function JeuBingo({ mots, mode, onFin }: { mots: Mot[]; mode: ModeConsign
   const cible = mots[appels[n]];
   useEffect(() => {
     if (!cible) return;
-    const t = setTimeout(() => direSuite(n === 0 ? [...morceauxConsigne("bingo", mode), [cible.en, "en"]] : [[cible.en, "en"]]), n === 0 ? 400 : 900);
+    const t = setTimeout(() => direSuite(n === 0 ? [...morceauxConsigne("bingo", mode), [cible.it, "it"]] : [[cible.it, "it"]]), n === 0 ? 400 : 900);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- un appel par mot
   }, [n]);
@@ -122,7 +122,7 @@ export function JeuBingo({ mots, mode, onFin }: { mots: Mot[]; mode: ModeConsign
       return;
     }
     sonBravo();
-    resultats.current.push({ mot: cible.en, ok: !rate.current });
+    resultats.current.push({ mot: cible.it, ok: !rate.current });
     rate.current = false;
     const suite = [...pris, k];
     setPris(suite);
@@ -135,18 +135,18 @@ export function JeuBingo({ mots, mode, onFin }: { mots: Mot[]; mode: ModeConsign
     else plusTard(() => setN(n + 1), ligne && !bingo ? 1700 : 300);
   }
   return (
-    <div className="flex flex-col items-center gap-4 w-full" data-bingo data-cible={cible?.en ?? ""}>
+    <div className="flex flex-col items-center gap-4 w-full" data-bingo data-cible={cible?.it ?? ""}>
       <div className="flex items-center gap-4">
         <h1 className="titre text-[32px] leading-none text-encre">{bingo ? "Bingo! 🎉" : "Bingo"}</h1>
-        {cible && <BoutonSon taille={64} onClick={() => dire(cible.en)} etiquette="Réécouter le mot" />}
+        {cible && <BoutonSon taille={64} onClick={() => dire(cible.it)} etiquette="Réécouter le mot" />}
       </div>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("bingo", mode)}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("bingo", mode)}</p>}
       <div className="grid grid-cols-3 gap-2.5 w-full">
         {mots.map((m, k) => {
           const fait = pris.includes(k);
           return (
-            <button key={m.en + k} type="button" data-en={m.en} aria-label={m.fr} onClick={() => toucher(k)} className={`relative aspect-square rounded-[24px] flex items-center justify-center border-[4px] ${fait ? "bg-[#FFF6D8] border-[#F5C842]" : "bg-white border-transparent shadow-[0_5px_0_#CFE3F5] active:translate-y-1"} ${secoue === k ? "animate-[secoue_0.4s]" : ""}`}>
-              <ImageMot en={m.en} cat={m.cat} photo={m.photo} taille={84} />
+            <button key={m.it + k} type="button" data-it={m.it} aria-label={m.fr} onClick={() => toucher(k)} className={`relative aspect-square rounded-[24px] flex items-center justify-center border-[4px] ${fait ? "bg-[#FFF6D8] border-[#F5C842]" : "bg-white border-transparent shadow-[0_5px_0_#CFE3F5] active:translate-y-1"} ${secoue === k ? "animate-[secoue_0.4s]" : ""}`}>
+              <ImageMot it={m.it} cat={m.cat} photo={m.photo} taille={84} />
               {fait && <span className="absolute inset-0 flex items-center justify-center text-[64px] opacity-90" aria-hidden="true">⭐</span>}
             </button>
           );
@@ -178,7 +178,7 @@ export function JeuPuzzle({ mots, cote, mode, onFin }: { mots: Mot[]; cote: 2 | 
     // eslint-disable-next-line react-hooks/exhaustive-deps -- un mélange par dessin
   }, [i]);
   if (!mot) return null;
-  const img = imageDe(mot.en, mot.cat);
+  const img = imageDe(mot.it, mot.cat);
   const source = img.type === "fichier" ? img.valeur : "";
   function toucher(k: number) {
     if (gagne) return;
@@ -192,7 +192,7 @@ export function JeuPuzzle({ mots, cote, mode, onFin }: { mots: Mot[]; cote: 2 | 
     if (o.every((v, x) => v === x)) {
       sonBravo();
       setGagne(true);
-      plusTard(() => dire(mot.en), 350);
+      plusTard(() => dire(mot.it), 350);
       plusTard(() => {
         if (i + 1 < mots.length) setI(i + 1);
         else {
@@ -204,10 +204,10 @@ export function JeuPuzzle({ mots, cote, mode, onFin }: { mots: Mot[]; cote: 2 | 
     }
   }
   return (
-    <div className="flex flex-col items-center gap-4 w-full" data-puzzle={mot.en} data-ordre={ordre.join(",")}>
+    <div className="flex flex-col items-center gap-4 w-full" data-puzzle={mot.it} data-ordre={ordre.join(",")}>
       <Barre total={mots.length} index={i} />
-      <h1 className="titre text-[32px] leading-none text-encre">{gagne ? mot.en : "Puzzle"}</h1>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("puzzle", mode)}</p>}
+      <h1 className="titre text-[32px] leading-none text-encre">{gagne ? mot.it : "Puzzle"}</h1>
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("puzzle", mode)}</p>}
       <div className={`grid gap-1.5 w-full max-w-[340px] aspect-square p-2 rounded-[30px] ${gagne ? "bg-[#DFF5E8]" : "bg-white shadow-[0_8px_0_#CFE3F5]"}`} style={{ gridTemplateColumns: `repeat(${cote}, 1fr)` }}>
         {ordre.map((piece, k) => (
           <button key={k} type="button" data-piece={piece} aria-label={`Morceau ${k + 1}`} onClick={() => toucher(k)} className={`rounded-[14px] border-[4px] ${choisi === k ? "border-[#F5C842] scale-95" : gagne ? "border-transparent" : "border-[#E3EEF8]"}`} style={{ backgroundColor: "#F7FBFF", backgroundImage: `url("${source}")`, backgroundSize: `${cote * 100}% ${cote * 100}%`, backgroundPosition: `${((piece % cote) / (cote - 1)) * 100}% ${(Math.floor(piece / cote) / (cote - 1)) * 100}%`, backgroundRepeat: "no-repeat" }} />
@@ -249,12 +249,12 @@ export function JeuColoriages({ dessins, mode, onFin }: { dessins: Coloriage[]; 
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-choix-coloriage>
       <h1 className="titre text-[30px] leading-none text-encre">Choose a picture!</h1>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("choixColoriage", mode)}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre("choixColoriage", mode)}</p>}
       <div className="grid grid-cols-2 gap-3 w-full">
         {dessins.map((d) => (
           <button key={d.id} type="button" data-dessin={d.id} onClick={() => setChoisi(d)} className="bg-white rounded-[24px] p-2 shadow-[0_5px_0_#CFE3F5] active:translate-y-1 flex flex-col items-center gap-1">
             <DessinColoriage dessin={d} className="w-full rounded-[16px]" />
-            <span className="titre text-[17px] leading-tight text-encre">{d.titreEn}</span>
+            <span className="titre text-[17px] leading-tight text-encre">{d.titreIt}</span>
           </button>
         ))}
       </div>
@@ -274,7 +274,7 @@ function JeuColoriage({ dessin, mode, onFin }: { dessin: Coloriage; mode: ModeCo
   const libre = !zone;
   useEffect(() => {
     const t = setTimeout(() => {
-      if (zone) void direSuite(etape === 0 ? [...morceauxConsigne("coloriage", mode), [consigneZone(zone), "en"]] : [[consigneZone(zone), "en"]]);
+      if (zone) void direSuite(etape === 0 ? [...morceauxConsigne("coloriage", mode), [consigneZone(zone), "it"]] : [[consigneZone(zone), "it"]]);
       else { sonFin(); void dire("Well done!"); }
     }, etape === 0 ? 400 : 700);
     return () => clearTimeout(t);
@@ -292,7 +292,7 @@ function JeuColoriage({ dessin, mode, onFin }: { dessin: Coloriage; mode: ModeCo
       erreurs.current += 1;
       setSecoue(true);
       plusTard(() => setSecoue(false), 450);
-      plusTard(() => direSuite([...morceauxConsigne("rate", mode), [consigneZone(zone), "en"]]), 400);
+      plusTard(() => direSuite([...morceauxConsigne("rate", mode), [consigneZone(zone), "it"]]), 400);
     }
   }
   const langue = langueFamille();
@@ -303,7 +303,7 @@ function JeuColoriage({ dessin, mode, onFin }: { dessin: Coloriage; mode: ModeCo
         <p className="titre text-[clamp(20px,6vw,26px)] leading-tight text-encre text-center">{zone ? consigneZone(zone) : "Well done! 🎨"}</p>
         {zone && <BoutonSon taille={56} onClick={() => dire(consigneZone(zone))} etiquette="Réécouter la consigne" />}
       </div>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{zone ? `${zone[langue]} → ${zone.couleur}` : langue === "es" ? "Colorea como quieras, luego toca «Finish»." : "Colorie comme tu veux, puis touche « Finish »."}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{zone ? `${zone[langue]} → ${zone.couleur}` : langue === "es" ? "Colorea como quieras, luego toca «Finish»." : "Colorie comme tu veux, puis touche « Finish »."}</p>}
       <DessinColoriage dessin={dessin} peint={peint} active={zone?.id} onZone={toucher} className={`w-full max-w-[340px] rounded-[26px] bg-white shadow-[0_8px_0_#CFE3F5] ${secoue ? "animate-[secoue_0.4s]" : ""}`} />
       <div className="grid grid-cols-6 gap-2 w-full" role="radiogroup" aria-label="Couleurs">
         {Object.entries(COULEURS_MOTS).map(([nom, hex]) => (

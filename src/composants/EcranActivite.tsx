@@ -54,7 +54,7 @@ export function EcranActivite({ enfant, id }: { enfant: string; id: string }) {
       <div className="self-stretch flex items-center justify-between gap-3">
         <BoutonRetour vers={carte} />
         <span className="titre text-[20px] text-[#1F4E6B] text-center">
-          {groupe.emoji} {activite.dialogue?.titreEn ?? groupe.titreEn} {activite.dialogue ? "" : `· ${activite.numero}`}
+          {groupe.emoji} {activite.dialogue?.titreIt ?? groupe.titreIt} {activite.dialogue ? "" : `· ${activite.numero}`}
         </span>
         <span className="w-[52px]">{compagnon && <Compagnon animal={compagnon.animal} couleur={hexDe(compagnon.couleur)} taille={52} />}</span>
       </div>

@@ -28,19 +28,19 @@ const TITRES: Record<Sorte, string> = { sons: "First letter?", epeler: "Spell it
 /** Les touches à proposer pour un mot, selon l'activité. */
 function touchesPour(sorte: Sorte, mot: Mot, grand: boolean): string[] {
   if (sorte === "sons") {
-    const bonne = mot.en[0].toUpperCase();
+    const bonne = mot.it[0].toUpperCase();
     return melanger([bonne, ...melanger(LETTRES.filter((l) => l !== bonne)).slice(0, grand ? 2 : 1)]);
   }
   if (sorte === "epeler") {
-    const lettres = mot.en.toUpperCase().replace(/[^A-Z]/g, "").split("");
+    const lettres = mot.it.toUpperCase().replace(/[^A-Z]/g, "").split("");
     const enTrop = grand ? melanger(LETTRES.filter((l) => !lettres.includes(l))).slice(0, 2) : [];
     return melanger([...lettres, ...enTrop]);
   }
-  if (sorte === "phrase") return melanger(mot.en.split(" "));
+  if (sorte === "phrase") return melanger(mot.it.split(" "));
   return [];
 }
 /** Ce que l'enfant doit toucher, dans l'ordre. */
-const attendu = (sorte: Sorte, mot: Mot): string[] => (sorte === "sons" ? [mot.en[0].toUpperCase()] : sorte === "epeler" ? mot.en.toUpperCase().replace(/[^A-Z]/g, "").split("") : sorte === "phrase" ? mot.en.split(" ") : []);
+const attendu = (sorte: Sorte, mot: Mot): string[] => (sorte === "sons" ? [mot.it[0].toUpperCase()] : sorte === "epeler" ? mot.it.toUpperCase().replace(/[^A-Z]/g, "").split("") : sorte === "phrase" ? mot.it.split(" ") : []);
 
 export function ActiviteLecture({ sorte, mots, niveau, mode, onFin }: PropsActivite & { sorte: Sorte; mots: Mot[] }) {
   const [index, setIndex] = useState(0);
@@ -66,7 +66,7 @@ export function ActiviteLecture({ sorte, mots, niveau, mode, onFin }: PropsActiv
     // « lire » : pas de son avant la réponse (sinon l'enfant écoute au lieu de lire) ; seule la consigne est dite.
     const t = setTimeout(() => {
       const debut = index === 0 ? morceauxConsigne(consigne, mode) : [];
-      void direSuite(sorte === "lire" ? debut : [...debut, [mot.en, "en"]]);
+      void direSuite(sorte === "lire" ? debut : [...debut, [mot.it, "it"]]);
     }, 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- on redit seulement quand le mot change
@@ -76,8 +76,8 @@ export function ActiviteLecture({ sorte, mots, niveau, mode, onFin }: PropsActiv
   function reussi() {
     sonBravo();
     setGagne(true);
-    resultats.current.push({ mot: mot.en, ok: !erreurIci.current });
-    plusTard(() => dire(mot.en), 300);
+    resultats.current.push({ mot: mot.it, ok: !erreurIci.current });
+    plusTard(() => dire(mot.it), 300);
     plusTard(() => {
       setGagne(false);
       setPose([]);
@@ -106,32 +106,32 @@ export function ActiviteLecture({ sorte, mots, niveau, mode, onFin }: PropsActiv
     if (suite.length === cible.length) plusTard(reussi, sorte === "phrase" ? 100 : 500);
   }
 
-  const taillePhrase = mot.en.length > 22 ? 22 : mot.en.length > 12 ? 28 : 40;
+  const taillePhrase = mot.it.length > 22 ? 22 : mot.it.length > 12 ? 28 : 40;
   return (
-    <div className="flex flex-col items-center gap-4 w-full" data-activite={sorte} data-mot={mot.en}>
+    <div className="flex flex-col items-center gap-4 w-full" data-activite={sorte} data-mot={mot.it}>
       <div className="flex gap-1.5 w-full">{pointsAvancement(mots.length, index).map((c, k) => <span key={k} className={`h-3 flex-1 rounded-full ${c}`} />)}</div>
       <div className="flex items-center gap-4">
         <h1 className="titre text-[30px] leading-none text-encre">{TITRES[sorte]}</h1>
-        {sorte !== "lire" && <BoutonSon taille={60} onClick={() => dire(mot.en)} etiquette="Réécouter" />}
+        {sorte !== "lire" && <BoutonSon taille={60} onClick={() => dire(mot.it)} etiquette="Réécouter" />}
       </div>
-      {mode !== "en" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre(consigne, mode)}</p>}
+      {mode !== "it" && <p className="text-[15px] font-bold text-[#3D5A78] text-center -mt-2">{sousTitre(consigne, mode)}</p>}
 
       {sorte !== "lire" && (
-        <button type="button" onClick={() => dire(mot.en)} aria-label="Réécouter" className="bg-white rounded-[34px] shadow-[0_8px_0_#CFE3F5] p-4 flex items-center justify-center">
-          <ImageMot en={mot.en} cat={mot.cat} taille={sorte === "phrase" ? 130 : 150} />
+        <button type="button" onClick={() => dire(mot.it)} aria-label="Réécouter" className="bg-white rounded-[34px] shadow-[0_8px_0_#CFE3F5] p-4 flex items-center justify-center">
+          <ImageMot it={mot.it} cat={mot.cat} taille={sorte === "phrase" ? 130 : 150} />
         </button>
       )}
 
       {sorte === "lire" && question && (
         <>
-          <p className="titre text-encre text-center bg-white rounded-[26px] px-5 py-4 w-full shadow-[0_6px_0_#CFE3F5]" style={{ fontSize: taillePhrase + 8 }} data-a-lire>{mot.en}</p>
+          <p className="titre text-encre text-center bg-white rounded-[26px] px-5 py-4 w-full shadow-[0_6px_0_#CFE3F5]" style={{ fontSize: taillePhrase + 8 }} data-a-lire>{mot.it}</p>
           <div className="grid grid-cols-2 gap-4 w-full">
             {question.choix.map((m) => {
-              const bon = gagne && m.en === mot.en;
-              const faux = rates.includes(m.en);
+              const bon = gagne && m.it === mot.it;
+              const faux = rates.includes(m.it);
               return (
-                <button key={m.en} type="button" data-en={m.en} disabled={faux || gagne} onClick={() => { if (m.en === mot.en) reussi(); else { setRates([...rates, m.en]); rate(null); } }} className={`h-[150px] rounded-[30px] flex items-center justify-center border-[5px] transition-all ${bon ? "bg-[#DFF5E8] border-feuille scale-105" : faux ? "bg-[#EEF1F5] border-transparent opacity-40" : "bg-white border-transparent shadow-[0_6px_0_#CFE3F5] active:translate-y-1"} ${question.choix.length === 3 && m === question.choix[2] ? "col-span-2 justify-self-center w-1/2" : ""}`}>
-                  <ImageMot en={m.en} cat={m.cat} taille={104} />
+                <button key={m.it} type="button" data-it={m.it} disabled={faux || gagne} onClick={() => { if (m.it === mot.it) reussi(); else { setRates([...rates, m.it]); rate(null); } }} className={`h-[150px] rounded-[30px] flex items-center justify-center border-[5px] transition-all ${bon ? "bg-[#DFF5E8] border-feuille scale-105" : faux ? "bg-[#EEF1F5] border-transparent opacity-40" : "bg-white border-transparent shadow-[0_6px_0_#CFE3F5] active:translate-y-1"} ${question.choix.length === 3 && m === question.choix[2] ? "col-span-2 justify-self-center w-1/2" : ""}`}>
+                  <ImageMot it={m.it} cat={m.cat} taille={104} />
                 </button>
               );
             })}
@@ -161,7 +161,7 @@ export function ActiviteLecture({ sorte, mots, niveau, mode, onFin }: PropsActiv
           })}
         </div>
       )}
-      {gagne && <p className="titre text-feuille text-center" style={{ fontSize: taillePhrase }}>{mot.en}</p>}
+      {gagne && <p className="titre text-feuille text-center" style={{ fontSize: taillePhrase }}>{mot.it}</p>}
     </div>
   );
 }

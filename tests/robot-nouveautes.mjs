@@ -83,7 +83,7 @@ ok((await p.locator('[data-jeu="memory"] button').count()) === 6, "memory petit 
 await photo(p, "memory");
 {
   const cartes = p.locator('[data-jeu="memory"] button');
-  const mots = await cartes.evaluateAll((els) => els.map((e) => e.dataset.en));
+  const mots = await cartes.evaluateAll((els) => els.map((e) => e.dataset.it));
   // un essai raté volontaire (deux cartes différentes), puis triple-clic pendant le verrou
   const j = mots.findIndex((m) => m !== mots[0]);
   await cartes.nth(0).click(); await cartes.nth(j).click();
@@ -107,8 +107,8 @@ await p.waitForSelector('[data-jeu="intrus"]');
 await photo(p, "intrus");
 for (let i = 0; i < 8 && (await p.locator('[data-jeu="intrus"]').count()); i++) {
   const cible = await p.getAttribute('[data-jeu="intrus"]', "data-cible");
-  if (i === 0) { await p.locator(`[data-jeu="intrus"] button:not([data-en="${cible}"])`).first().click(); await p.waitForTimeout(500); }
-  await p.locator(`[data-jeu="intrus"] button[data-en="${cible}"]`).click();
+  if (i === 0) { await p.locator(`[data-jeu="intrus"] button:not([data-it="${cible}"])`).first().click(); await p.waitForTimeout(500); }
+  await p.locator(`[data-jeu="intrus"] button[data-it="${cible}"]`).click();
   await p.waitForTimeout(2100);
 }
 await fin(p);
@@ -198,18 +198,18 @@ ok((await p.locator('[data-bilan="alessia"] button').count()) === 3, "trois phra
 ok((await p.locator('[data-bilan="eleanor"]').innerText()).includes("Pas encore de partie"), "bilan vide d'Eléanor");
 await photo(p, "parent-bilan");
 const png = (couleur) => p.evaluate(async (c) => { const k = document.createElement("canvas"); k.width = 900; k.height = 600; const g = k.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 900, 600); g.fillStyle = "#fff"; g.beginPath(); g.arc(450, 300, 200, 0, 7); g.fill(); return k.toDataURL("image/png").split(",")[1]; }, couleur);
-for (const [en, fr, c] of [["Minou", "notre chat", "#c33"], ["grandma Rosa", "mamie Rosa", "#36c"], ["my bedroom", "ma chambre", "#3a6"]]) {
-  await p.locator("#mot-en").fill(en); await p.locator("#mot-fr").fill(fr);
+for (const [it, fr, c] of [["Minou", "notre chat", "#c33"], ["grandma Rosa", "mamie Rosa", "#36c"], ["my bedroom", "ma chambre", "#3a6"]]) {
+  await p.locator("#mot-it").fill(it); await p.locator("#mot-fr").fill(fr);
   await p.locator('[data-section="mesmots"] input[type=file]').setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.from(await png(c), "base64") });
   await p.getByAltText("Aperçu de la photo").waitFor();
   await p.getByRole("button", { name: "Ajouter", exact: true }).last().click();
-  await p.locator(`[data-mot="${en}"]`).waitFor();
+  await p.locator(`[data-mot="${it}"]`).waitFor();
 }
 ok((await p.locator("[data-mot]").count()) === 3, "3 mots de la famille");
 const poids = await p.evaluate(() => localStorage.getItem("mlew.mesmots").length);
 ok(poids < 120000, `photos réduites (${poids} caractères pour 3)`);
 // doublon refusé, image illisible refusée
-await p.locator("#mot-en").fill("minou");
+await p.locator("#mot-it").fill("minou");
 await p.locator('[data-section="mesmots"] input[type=file]').setInputFiles({ name: "photo.png", mimeType: "image/png", buffer: Buffer.from(await png("#000"), "base64") });
 await p.getByAltText("Aperçu de la photo").waitFor();
 await p.getByRole("button", { name: "Ajouter", exact: true }).last().click();
@@ -232,7 +232,7 @@ await p.getByRole("button", { name: "Next →" }).click();
 await p.getByRole("button", { name: "Let's play!" }).click();
 while (await p.locator("[data-cible]").count()) {
   const cible = await p.getAttribute("[data-cible]", "data-cible");
-  await p.locator(`button[data-en="${cible}"]`).click({ force: true });
+  await p.locator(`button[data-it="${cible}"]`).click({ force: true });
   await p.waitForTimeout(1700);
 }
 await fin(p);
@@ -252,11 +252,11 @@ await p.getByRole("button", { name: "Let's play!" }).click();
 const choixParJoueur = [];
 for (let t = 0; t < 10; t++) {
   await p.waitForSelector(`[data-tour="${t}"]`);
-  choixParJoueur[t % 2] = await p.locator("button[data-en]").count();
+  choixParJoueur[t % 2] = await p.locator("button[data-it]").count();
   if (t === 0) await photo(p, "duo-tour");
   const cible = await p.getAttribute("[data-cible]", "data-cible");
-  if (t === 1) { await p.locator(`button[data-en]:not([data-en="${cible}"])`).first().click({ force: true }); await p.waitForTimeout(600); } // Eléanor se trompe une fois
-  await p.locator(`button[data-en="${cible}"]`).click({ force: true });
+  if (t === 1) { await p.locator(`button[data-it]:not([data-it="${cible}"])`).first().click({ force: true }); await p.waitForTimeout(600); } // Eléanor se trompe une fois
+  await p.locator(`button[data-it="${cible}"]`).click({ force: true });
 }
 await p.getByText("Great team!").waitFor();
 ok(choixParJoueur[0] === 2 && choixParJoueur[1] === 4, `chacun son niveau : ${choixParJoueur}`);
@@ -277,7 +277,7 @@ await p.goto(`${BASE}/lecon/eleanor/politesse-1/`);
 for (let i = 0; i < 8 && !(await p.locator("[data-cible]").count()); i++) { await p.getByRole("button", { name: /Next →|Let's play!/ }).click(); await p.waitForTimeout(300); }
 while (await p.locator("[data-cible]").count()) {
   const cible = await p.getAttribute("[data-cible]", "data-cible");
-  await p.locator(`button[data-en="${cible}"]`).click({ force: true });
+  await p.locator(`button[data-it="${cible}"]`).click({ force: true });
   await p.waitForTimeout(1700);
 }
 await fin(p);
@@ -329,7 +329,7 @@ await p.context().close();
   const motJour = await q.getAttribute("[data-mot-du-jour]", "data-mot-du-jour");
   const fichier = await (await q.request.get(`${BASE}/mot-du-jour.json`)).json();
   const numero = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000);
-  ok(fichier[numero % fichier.length].en === motJour, `mot du jour identique à celui du widget (${motJour})`);
+  ok(fichier[numero % fichier.length].it === motJour, `mot du jour identique à celui du widget (${motJour})`);
   await photo(q, "aujourdhui");
   await q.goto(`${BASE}/carte/alessia/`); await q.waitForSelector("[data-etoiles]");
   for (const t of ["Treasure hunt", "Challenges"]) ok(await q.getByRole("link", { name: t }).count(), `tuile ${t}`);

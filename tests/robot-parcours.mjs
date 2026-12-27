@@ -76,7 +76,7 @@ for (let i = 0; i < 4; i++) await p.getByRole("button", { name: /Next|Let's play
 for (let i = 0; i < 12 && !(await p.getByRole("button", { name: /Again/ }).count()); i++) {
   const cible = await p.getAttribute("[data-cible]", "data-cible").catch(() => null);
   if (!cible) break;
-  await p.locator(`[data-en="${cible}"]`).first().click(); await p.waitForTimeout(1700);
+  await p.locator(`[data-it="${cible}"]`).first().click(); await p.waitForTimeout(1700);
 }
 await bravo(p);
 ok((await etoiles(p, "formes-1")) === 3, "leçon formes-1 : 3 étoiles");
@@ -137,7 +137,7 @@ async function jouerLecture(id, sorte, avecErreur = false) {
   await p.waitForSelector(`[data-activite="${sorte}"]`);
   for (let tour = 0; tour < 8 && (await p.locator("[data-activite]").count()); tour++) {
     const mot = await p.getAttribute("[data-activite]", "data-mot");
-    if (sorte === "lire") await p.locator(`[data-en="${mot}"]`).click();
+    if (sorte === "lire") await p.locator(`[data-it="${mot}"]`).click();
     else {
       const cibles = sorte === "sons" ? [mot[0].toUpperCase()] : sorte === "epeler" ? mot.toUpperCase().split("") : mot.split(" ");
       if (avecErreur && tour === 0) {
@@ -212,8 +212,8 @@ await p.goto(`${BASE}/jeux/alessia/bingo/`);
 await p.waitForSelector("[data-bingo]");
 for (let i = 0; i < 9; i++) {
   const cible = await p.getAttribute("[data-bingo]", "data-cible");
-  if (i === 0) { const autre = await p.locator("[data-bingo] [data-en]").evaluateAll((l, c) => l.map((x) => x.dataset.en).find((e) => e !== c), cible); await p.locator(`[data-bingo] [data-en="${autre}"]`).click(); }
-  await p.locator(`[data-bingo] [data-en="${cible}"]`).click();
+  if (i === 0) { const autre = await p.locator("[data-bingo] [data-it]").evaluateAll((l, c) => l.map((x) => x.dataset.it).find((e) => e !== c), cible); await p.locator(`[data-bingo] [data-it="${autre}"]`).click(); }
+  await p.locator(`[data-bingo] [data-it="${cible}"]`).click();
   if (i === 4) await photo(p, "bingo");
   if (i < 8) await p.waitForFunction((c) => document.querySelector("[data-bingo]")?.getAttribute("data-cible") !== c, cible, { timeout: 6000 });
 }

@@ -13,7 +13,7 @@ import { imageDe } from "@/contenus/images";
 import { MOTS_NIVEAU_1 } from "@/contenus/vocabulaire";
 
 export interface MotDuJour {
-  en: string;
+  it: string;
   fr: string;
   cat: string;
   /** chemin de l'image sous public/ (sans barre au début), pour le widget */
@@ -25,10 +25,10 @@ export function listeMotsDuJour(): MotDuJour[] {
   const vus = new Set<string>();
   const liste: MotDuJour[] = [];
   for (const m of MOTS_NIVEAU_1) { // un mot, une image : pas les phrases du niveau 2
-    const img = imageDe(m.en, m.cat);
-    if (img.type !== "fichier" || img.scene || vus.has(m.en)) continue;
-    vus.add(m.en);
-    liste.push({ en: m.en, fr: m.fr.replace(/\s*\(.*\)/, ""), cat: m.cat, image: img.valeur.replace(/^.*\/images\//, "images/") });
+    const img = imageDe(m.it, m.cat);
+    if (img.type !== "fichier" || img.scene || vus.has(m.it)) continue;
+    vus.add(m.it);
+    liste.push({ it: m.it, fr: m.fr.replace(/\s*\(.*\)/, ""), cat: m.cat, image: img.valeur.replace(/^.*\/images\//, "images/") });
   }
   // Mélange fixe : chaque mot reçoit un rang calculé à partir de son texte (indépendant de l'ordre du vocabulaire).
   const rang = (t: string) => {
@@ -36,7 +36,7 @@ export function listeMotsDuJour(): MotDuJour[] {
     for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
     return h >>> 0;
   };
-  return liste.sort((a, b) => rang(a.en) - rang(b.en) || a.en.localeCompare(b.en));
+  return liste.sort((a, b) => rang(a.it) - rang(b.it) || a.it.localeCompare(b.it));
 }
 
 /** Numéro du jour local (identique à LocalDate.now().toEpochDay() côté Android). */

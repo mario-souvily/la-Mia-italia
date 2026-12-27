@@ -33,16 +33,16 @@ export function JeuMemory({ mots, mode = "fr", onFin }: { mots: Mot[]; mode?: Mo
 
   function retourner(id: number) {
     const carte = cartes.find((c) => c.id === id)!;
-    if (verrou.current || ouvertes.includes(id) || trouves.includes(carte.mot.en)) return;
-    void dire(carte.mot.en);
+    if (verrou.current || ouvertes.includes(id) || trouves.includes(carte.mot.it)) return;
+    void dire(carte.mot.it);
     if (ouvertes.length === 0) return setOuvertes([id]);
     const premiere = cartes.find((c) => c.id === ouvertes[0])!;
     setOuvertes([ouvertes[0], id]);
     verrou.current = true;
-    if (premiere.mot.en === carte.mot.en) {
+    if (premiere.mot.it === carte.mot.it) {
       plusTard(() => {
         sonBravo();
-        const suite = [...trouves, carte.mot.en];
+        const suite = [...trouves, carte.mot.it];
         setTrouves(suite);
         setOuvertes([]);
         verrou.current = false;
@@ -60,24 +60,24 @@ export function JeuMemory({ mots, mode = "fr", onFin }: { mots: Mot[]; mode?: Mo
   return (
     <div className="flex flex-col items-center gap-4 w-full" data-jeu="memory">
       <h1 className="titre text-[32px] leading-none text-encre">Find the pairs!</h1>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Retourne deux cartes pour trouver les deux mêmes dessins.")}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-2 text-center">{tr("Retourne deux cartes pour trouver les deux mêmes dessins.")}</p>}
       <div className="grid grid-cols-3 gap-3 w-full">
         {cartes.map((c) => {
-          const trouvee = trouves.includes(c.mot.en);
+          const trouvee = trouves.includes(c.mot.it);
           const visible = trouvee || ouvertes.includes(c.id);
           return (
             <button
               key={c.id}
               type="button"
               aria-label={visible ? c.mot.fr : "Carte retournée"}
-              data-en={c.mot.en}
+              data-it={c.mot.it}
               data-etat={trouvee ? "trouvee" : visible ? "ouverte" : "cachee"}
               onClick={() => retourner(c.id)}
               className={`h-[112px] rounded-[24px] flex items-center justify-center border-[5px] transition-colors ${
                 trouvee ? "bg-[#DFF5E8] border-feuille" : visible ? "bg-white border-[#7E57C2]" : "bg-[#7E57C2] border-[#7E57C2] shadow-[0_6px_0_#4E3496] active:translate-y-1"
               }`}
             >
-              {visible ? <ImageMot en={c.mot.en} cat={c.mot.cat} photo={c.mot.photo} taille={78} /> : <span className="titre text-[44px] text-white/90">?</span>}
+              {visible ? <ImageMot it={c.mot.it} cat={c.mot.cat} photo={c.mot.photo} taille={78} /> : <span className="titre text-[44px] text-white/90">?</span>}
             </button>
           );
         })}

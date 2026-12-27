@@ -211,3 +211,13 @@
 - **Impression** : `@media print` remet le zoom à 1 et cache `.non-imprime`. Dans l'appli Android, `window.print()` ne fait rien : passe par `imprimer.ts`.
 - **Plugin d'impression** : `registerPlugin(ImprimerPlugin.class)` doit rester AVANT `super.onCreate` dans `MainActivity`.
 - **Écran affiché dès l'ouverture de la page** (leçon, fiches, tutoriel) : n'appelle PAS `langueFamille()` ni `sousTitre(cle, mode)` sans langue pendant le rendu ; utilise `useLangue()` et passe la langue. Sinon, en espagnol, React signale l'erreur n° 418 (texte différent de la page exportée). Le robot le vérifie.
+
+## Appli d'italien : langue apprise « it » (ADR-038, ADR-039)
+- **`it` est un champ, pas le pronom anglais** : `m.it`, `titreIt`, `"it"` (code de langue), `data-it`. N'écris plus jamais `en` pour la langue apprise.
+- **Tant que les contenus ne sont pas traduits, `it` contient de l'ANGLAIS** et `public/voix/` aussi : ne te fie pas au nom du champ, regarde le contenu.
+- **`lang="en"` dans `mentions.tsx` est voulu** : c'est le résumé en anglais de la politique de confidentialité. Ne le renomme pas.
+- **`small.en` et `base.en` sont des noms de modèles Whisper** (commentaires, scripts) : ce ne sont pas des champs.
+- **`scripts/voix/` n'a pas été touché** : il fabrique encore la voix anglaise (Piper `en_GB-aru-medium`). À refaire avec une voix italienne, après les essais de l'ADR-031.
+- **Voix du téléphone** : il n'y a plus de voix de secours (l'anglais avait `en-US`) ; si la voix italienne n'est pas installée, le texte sans enregistrement n'est pas dit.
+- **Le dossier Java s'appelle encore `com/mariosouvily/littleenglish`** et `package.json` « my-little-english-world » : à renommer quand le nom de l'appli sera choisi, pas avant.
+- **Les textes français des écrans disent encore « anglais »** (« Mot en anglais »…) : la clé de `traductions-es.ts` est le texte français EXACT, change les deux ensemble.

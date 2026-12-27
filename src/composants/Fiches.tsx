@@ -47,7 +47,7 @@ export function Fiches() {
           <label className="flex flex-col gap-1 text-[15px] font-bold">
             {tr("Île")}
             <select value={ile} data-choix-ile onChange={(e) => setIle(e.target.value)} className="h-12 px-3 rounded-2xl border-2 border-[#9ACFE3] bg-white text-[16px]">
-              {ILES.map((i) => <option key={i.cle} value={i.cle}>{i.titreEn} · {i.titreFr}</option>)}
+              {ILES.map((i) => <option key={i.cle} value={i.cle}>{i.titreIt} · {i.titreFr}</option>)}
             </select>
           </label>
         )}
@@ -58,12 +58,12 @@ export function Fiches() {
 
       {sorte === "cartes" && paquets(mots, 12).map((page, p) => (
         <section key={p} className="feuille w-full bg-white rounded-[20px] p-4">
-          <h2 className="titre text-[20px] text-encre mb-3">{choisie.emoji} {choisie.titreEn} <span className="text-[14px] font-bold text-[#3D5A78]">· {choisie.titreFr} · My Little English World</span></h2>
+          <h2 className="titre text-[20px] text-encre mb-3">{choisie.emoji} {choisie.titreIt} <span className="text-[14px] font-bold text-[#3D5A78]">· {choisie.titreFr} · My Little English World</span></h2>
           <div className="grid grid-cols-3 gap-0">
             {page.map((m) => (
-              <div key={m.en} className="carte flex flex-col items-center justify-center gap-1 p-3 border border-dashed border-[#9AA8B8] text-center" style={{ minHeight: 150 }}>
-                <ImageMot en={m.en} cat={m.cat} taille={84} />
-                <span className="titre text-[19px] leading-tight text-encre">{m.en}</span>
+              <div key={m.it} className="carte flex flex-col items-center justify-center gap-1 p-3 border border-dashed border-[#9AA8B8] text-center" style={{ minHeight: 150 }}>
+                <ImageMot it={m.it} cat={m.cat} taille={84} />
+                <span className="titre text-[19px] leading-tight text-encre">{m.it}</span>
                 <span className="text-[12px] text-[#3D5A78]">{traduction(m, langue)}</span>
               </div>
             ))}
@@ -73,7 +73,7 @@ export function Fiches() {
 
       {sorte === "coloriages" && COLORIAGES.map((c) => (
         <section key={c.id} className="feuille w-full bg-white rounded-[20px] p-4 flex flex-col items-center gap-3">
-          <h2 className="titre text-[24px] text-encre self-start">{c.titreEn} <span className="text-[14px] font-bold text-[#3D5A78]">· {c.titreFr}</span></h2>
+          <h2 className="titre text-[24px] text-encre self-start">{c.titreIt} <span className="text-[14px] font-bold text-[#3D5A78]">· {c.titreFr}</span></h2>
           <DessinColoriage dessin={c} className="w-full max-w-[520px]" />
           <ol className="self-start text-[17px] leading-relaxed list-decimal pl-6">
             {c.zones.map((z) => <li key={z.id}>{consigneZone(z)} <span className="text-[13px] text-[#3D5A78]">({z[langue]})</span></li>)}

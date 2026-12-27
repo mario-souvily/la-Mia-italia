@@ -15,16 +15,16 @@
  */
 export interface Replique {
   qui: "lily" | "max";
-  en: string;
+  it: string;
   fr: string;
   es: string;
 }
 export interface Choix {
-  en: string;
+  it: string;
   image?: [string, string];
 }
 export interface QuestionDialogue {
-  en: string;
+  it: string;
   fr: string;
   es: string;
   choix: Choix[];
@@ -33,7 +33,7 @@ export interface QuestionDialogue {
 }
 export interface Dialogue {
   id: string;
-  titreEn: string;
+  titreIt: string;
   titreFr: string;
   titreEs: string;
   emoji: string;
@@ -43,18 +43,18 @@ export interface Dialogue {
 
 const r = (lignes: string[]): Replique[] =>
   lignes.map((l) => {
-    const [qui, en, fr, es] = l.split("|");
-    return { qui: qui === "L" ? "lily" : "max", en, fr, es };
+    const [qui, it, fr, es] = l.split("|");
+    return { qui: qui === "L" ? "lily" : "max", it, fr, es };
   });
 const q = (texte: string, choix: Choix[], plus: Partial<QuestionDialogue> = {}): QuestionDialogue => {
-  const [en, fr, es] = texte.split("|");
-  return { en, fr, es, choix, ...plus };
+  const [it, fr, es] = texte.split("|");
+  return { it, fr, es, choix, ...plus };
 };
-const c = (en: string, mot?: string, cat?: string): Choix => (mot && cat ? { en, image: [mot, cat] } : { en });
+const c = (it: string, mot?: string, cat?: string): Choix => (mot && cat ? { it, image: [mot, cat] } : { it });
 
 export const DIALOGUES: Dialogue[] = [
   {
-    id: "bonjour", titreEn: "Hello!", titreFr: "Se dire bonjour", titreEs: "Saludarse", emoji: "👋",
+    id: "bonjour", titreIt: "Hello!", titreFr: "Se dire bonjour", titreEs: "Saludarse", emoji: "👋",
     repliques: r(["M|Hello!|Bonjour !|¡Hola!", "L|Hello!|Bonjour !|¡Hola!", "M|What's your name?|Comment tu t'appelles ?|¿Cómo te llamas?", "L|My name is Lily. And you?|Je m'appelle Lily. Et toi ?|Me llamo Lily. ¿Y tú?", "M|My name is Max.|Je m'appelle Max.|Me llamo Max.", "L|Nice to meet you, Max!|Ravie de te connaître, Max !|¡Encantada, Max!"]),
     questions: [
       q("Hello!|Bonjour !|¡Hola!", [c("Hello!", "Hello!", "politesse"), c("Good night!", "Good night!", "temps"), c("Thank you!", "Thank you!", "politesse")]),
@@ -62,7 +62,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "age", titreEn: "How old are you?", titreFr: "Dire son âge", titreEs: "Decir la edad", emoji: "🎂",
+    id: "age", titreIt: "How old are you?", titreFr: "Dire son âge", titreEs: "Decir la edad", emoji: "🎂",
     repliques: r(["L|How old are you, Max?|Quel âge as-tu, Max ?|¿Cuántos años tienes, Max?", "M|I am four. And you?|J'ai quatre ans. Et toi ?|Tengo cuatro años. ¿Y tú?", "L|I am six.|J'ai six ans.|Tengo seis años.", "M|Wow! You are big!|Oh ! Tu es grande !|¡Hala! ¡Eres mayor!"]),
     questions: [
       q("How old are you?|Quel âge as-tu ?|¿Cuántos años tienes?", [c("I am four.", "I am four.", "presentation"), c("I'm fine!", "I'm fine!", "presentation"), c("My name is…", "My name is…", "presentation")]),
@@ -70,7 +70,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "cava", titreEn: "How are you?", titreFr: "Demander si ça va", titreEs: "Preguntar qué tal", emoji: "🙂",
+    id: "cava", titreIt: "How are you?", titreFr: "Demander si ça va", titreEs: "Preguntar qué tal", emoji: "🙂",
     repliques: r(["L|Good morning, Max!|Bonjour, Max !|¡Buenos días, Max!", "M|Good morning, Lily! How are you?|Bonjour, Lily ! Comment ça va ?|¡Buenos días, Lily! ¿Qué tal?", "L|I'm fine, thank you! And you?|Ça va bien, merci ! Et toi ?|¡Muy bien, gracias! ¿Y tú?", "M|I'm tired.|J'ai sommeil.|Tengo sueño.", "L|Oh! Good night, Max!|Oh ! Bonne nuit, Max !|¡Oh! ¡Buenas noches, Max!"]),
     questions: [
       q("How are you?|Comment ça va ?|¿Qué tal?", [c("I'm fine!", "I'm fine!", "presentation"), c("I am four.", "I am four.", "presentation"), c("Yes", "Yes", "politesse")]),
@@ -78,7 +78,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "quest", titreEn: "What is it?", titreFr: "Qu'est-ce que c'est ?", titreEs: "¿Qué es?", emoji: "❓",
+    id: "quest", titreIt: "What is it?", titreFr: "Qu'est-ce que c'est ?", titreEs: "¿Qué es?", emoji: "❓",
     repliques: r(["L|Look! What is it?|Regarde ! Qu'est-ce que c'est ?|¡Mira! ¿Qué es?", "M|It's a ball.|C'est un ballon.|Es una pelota.", "L|And what is it?|Et ça, qu'est-ce que c'est ?|Y esto, ¿qué es?", "M|It's a teddy bear.|C'est un nounours.|Es un osito.", "L|Let's play!|On joue !|¡Vamos a jugar!", "M|Yes!|Oui !|¡Sí!"]),
     questions: [
       q("What is it?|Qu'est-ce que c'est ?|¿Qué es?", [c("It's a ball.", "ball", "objets"), c("It's a book.", "book", "objets"), c("It's a doll.", "doll", "objets")], { montre: ["ball", "objets"] }),
@@ -87,7 +87,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "couleur", titreEn: "What colour is it?", titreFr: "De quelle couleur ?", titreEs: "¿De qué color es?", emoji: "🎨",
+    id: "couleur", titreIt: "What colour is it?", titreFr: "De quelle couleur ?", titreEs: "¿De qué color es?", emoji: "🎨",
     repliques: r(["L|Look at my hat!|Regarde mon chapeau !|¡Mira mi sombrero!", "M|What colour is it?|Il est de quelle couleur ?|¿De qué color es?", "L|It's red.|Il est rouge.|Es rojo.", "M|And my bag?|Et mon sac ?|¿Y mi mochila?", "L|It's blue. I like blue!|Il est bleu. J'aime le bleu !|Es azul. ¡Me gusta el azul!"]),
     questions: [
       q("What colour is it?|C'est de quelle couleur ?|¿De qué color es?", [c("It's green.", "green", "couleurs"), c("It's pink.", "pink", "couleurs"), c("It's yellow.", "yellow", "couleurs")], { montre: ["green", "couleurs"] }),
@@ -95,7 +95,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "combien", titreEn: "How many?", titreFr: "Combien ?", titreEs: "¿Cuántos?", emoji: "🧮",
+    id: "combien", titreIt: "How many?", titreFr: "Combien ?", titreEs: "¿Cuántos?", emoji: "🧮",
     repliques: r(["L|How many cats?|Combien de chats ?|¿Cuántos gatos?", "M|One, two, three. Three cats!|Un, deux, trois. Trois chats !|Uno, dos, tres. ¡Tres gatos!", "L|How many stars?|Combien d'étoiles ?|¿Cuántas estrellas?", "M|One, two, three, four, five. Five stars!|Un, deux, trois, quatre, cinq. Cinq étoiles !|Uno, dos, tres, cuatro, cinco. ¡Cinco estrellas!", "L|Very good, Max!|Très bien, Max !|¡Muy bien, Max!"]),
     questions: [
       q("How many apples?|Combien de pommes ?|¿Cuántas manzanas?", [c("four", "four", "chiffres"), c("two", "two", "chiffres"), c("six", "six", "chiffres")], { montre: ["four apples", "combien"] }),
@@ -103,7 +103,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "ou", titreEn: "Where is it?", titreFr: "Où est-il ?", titreEs: "¿Dónde está?", emoji: "🔎",
+    id: "ou", titreIt: "Where is it?", titreFr: "Où est-il ?", titreEs: "¿Dónde está?", emoji: "🔎",
     repliques: r(["L|Where is my teddy bear?|Où est mon nounours ?|¿Dónde está mi osito?", "M|Is it in the basket?|Il est dans le panier ?|¿Está dentro de la cesta?", "L|No.|Non.|No.", "M|Is it under the chair?|Il est sous la chaise ?|¿Está debajo de la silla?", "L|No.|Non.|No.", "M|Look! It's on the bed!|Regarde ! Il est sur le lit !|¡Mira! ¡Está encima de la cama!", "L|Thank you, Max!|Merci, Max !|¡Gracias, Max!"]),
     questions: [
       q("Where is the cat?|Où est le chat ?|¿Dónde está el gato?", [c("It's under the chair.", "The cat is under the chair.", "ou"), c("It's on the chair.", "The cat is on the chair.", "ou")], { montre: ["The cat is under the chair.", "ou"] }),
@@ -111,7 +111,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "aimes", titreEn: "Do you like…?", titreFr: "Tu aimes… ?", titreEs: "¿Te gusta…?", emoji: "❤️",
+    id: "aimes", titreIt: "Do you like…?", titreFr: "Tu aimes… ?", titreEs: "¿Te gusta…?", emoji: "❤️",
     repliques: r(["L|Do you like pizza?|Tu aimes la pizza ?|¿Te gusta la pizza?", "M|Yes, I do! I like pizza.|Oui ! J'aime la pizza.|¡Sí! Me gusta la pizza.", "L|Do you like onions?|Tu aimes les oignons ?|¿Te gustan las cebollas?", "M|No, I don't.|Non, je n'aime pas ça.|No, no me gustan.", "L|I like ice cream.|Moi, j'aime la glace.|A mí me gusta el helado.", "M|Me too!|Moi aussi !|¡A mí también!"]),
     questions: [
       q("Do you like chocolate?|Tu aimes le chocolat ?|¿Te gusta el chocolate?", [c("Yes, I do!", "Yes", "politesse"), c("No, I don't.", "No", "politesse")], { montre: ["chocolate", "gouter"], libre: true }),
@@ -120,7 +120,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "sais", titreEn: "Can you…?", titreFr: "Tu sais… ?", titreEs: "¿Sabes…?", emoji: "💪",
+    id: "sais", titreIt: "Can you…?", titreFr: "Tu sais… ?", titreEs: "¿Sabes…?", emoji: "💪",
     repliques: r(["L|Can you jump?|Tu sais sauter ?|¿Sabes saltar?", "M|Yes, I can! Look!|Oui ! Regarde !|¡Sí! ¡Mira!", "L|Can you swim?|Tu sais nager ?|¿Sabes nadar?", "M|No, I can't.|Non, je ne sais pas.|No, no sé.", "L|I can sing. La, la, la!|Moi, je sais chanter. La, la, la !|Yo sé cantar. ¡La, la, la!", "M|Very good, Lily!|Très bien, Lily !|¡Muy bien, Lily!"]),
     questions: [
       q("Can you jump?|Tu sais sauter ?|¿Sabes saltar?", [c("Yes, I can!", "Yes", "politesse"), c("No, I can't.", "No", "politesse")], { montre: ["jump", "verbes"], libre: true }),
@@ -129,7 +129,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "meteo", titreEn: "What's the weather like?", titreFr: "Quel temps fait-il ?", titreEs: "¿Qué tiempo hace?", emoji: "🌦️",
+    id: "meteo", titreIt: "What's the weather like?", titreFr: "Quel temps fait-il ?", titreEs: "¿Qué tiempo hace?", emoji: "🌦️",
     repliques: r(["L|Look outside! What's the weather like?|Regarde dehors ! Quel temps fait-il ?|¡Mira fuera! ¿Qué tiempo hace?", "M|It's sunny.|Il y a du soleil.|Hace sol.", "L|Let's go to the park!|Allons au parc !|¡Vamos al parque!", "M|Oh no! Now it's rainy.|Oh non ! Maintenant il pleut.|¡Oh, no! Ahora llueve.", "L|Put on your coat!|Mets ton manteau !|¡Ponte el abrigo!"]),
     questions: [
       q("What's the weather like?|Quel temps fait-il ?|¿Qué tiempo hace?", [c("It's rainy.", "rainy", "meteo"), c("It's sunny.", "sunny", "meteo"), c("It's snowy.", "snowy", "meteo")], { montre: ["rainy", "meteo"] }),
@@ -137,7 +137,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "magasin", titreEn: "At the shop", titreFr: "Au magasin", titreEs: "En la tienda", emoji: "🛒",
+    id: "magasin", titreIt: "At the shop", titreFr: "Au magasin", titreEs: "En la tienda", emoji: "🛒",
     repliques: r(["M|Hello!|Bonjour !|¡Hola!", "L|Hello! Can I have an apple, please?|Bonjour ! Je peux avoir une pomme, s'il vous plaît ?|¡Hola! ¿Me da una manzana, por favor?", "M|Here you are.|Tiens, voilà.|Aquí tienes.", "L|Thank you!|Merci !|¡Gracias!", "M|You're welcome! Goodbye!|De rien ! Au revoir !|¡De nada! ¡Adiós!", "L|Goodbye!|Au revoir !|¡Adiós!"]),
     questions: [
       q("Here you are.|Tiens, voilà.|Aquí tienes.", [c("Thank you!", "Thank you!", "politesse"), c("No", "No", "politesse"), c("Good night!", "Good night!", "temps")]),
@@ -146,7 +146,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "parc", titreEn: "At the park", titreFr: "Au parc", titreEs: "En el parque", emoji: "🛝",
+    id: "parc", titreIt: "At the park", titreFr: "Au parc", titreEs: "En el parque", emoji: "🛝",
     repliques: r(["L|Let's play!|On joue !|¡Vamos a jugar!", "M|Yes! I have a ball.|Oui ! J'ai un ballon.|¡Sí! Tengo una pelota.", "L|Catch!|Attrape !|¡Cógela!", "M|Oh! Sorry!|Oh ! Pardon !|¡Oh! ¡Perdón!", "L|It's OK.|Ce n'est pas grave.|No pasa nada.", "M|I'm thirsty.|J'ai soif.|Tengo sed.", "L|Here. Drink some water.|Tiens. Bois un peu d'eau.|Toma. Bebe un poco de agua."]),
     questions: [
       q("Let's play!|On joue !|¡Vamos a jugar!", [c("Yes!", "Yes", "politesse"), c("Good night!", "Good night!", "temps")]),
@@ -154,7 +154,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "table", titreEn: "At the table", titreFr: "À table", titreEs: "En la mesa", emoji: "🍽️",
+    id: "table", titreIt: "At the table", titreFr: "À table", titreEs: "En la mesa", emoji: "🍽️",
     repliques: r(["M|I'm hungry!|J'ai faim !|¡Tengo hambre!", "L|Do you want some soup?|Tu veux de la soupe ?|¿Quieres sopa?", "M|Yes, please!|Oui, s'il te plaît !|¡Sí, por favor!", "L|Here you are.|Tiens, voilà.|Aquí tienes.", "M|Thank you! Mmm, it's good!|Merci ! Miam, c'est bon !|¡Gracias! ¡Mmm, qué rico!", "L|Do you want some more?|Tu en veux encore ?|¿Quieres más?", "M|No, thank you.|Non, merci.|No, gracias."]),
     questions: [
       q("Do you want some cake?|Tu veux du gâteau ?|¿Quieres tarta?", [c("Yes, please!", "Yes", "politesse"), c("No, thank you.", "No", "politesse")], { montre: ["cake", "gouter"], libre: true }),
@@ -162,7 +162,7 @@ export const DIALOGUES: Dialogue[] = [
     ],
   },
   {
-    id: "dodo", titreEn: "Good night!", titreFr: "Bonne nuit !", titreEs: "¡Buenas noches!", emoji: "🌙",
+    id: "dodo", titreIt: "Good night!", titreFr: "Bonne nuit !", titreEs: "¡Buenas noches!", emoji: "🌙",
     repliques: r(["M|I'm tired.|J'ai sommeil.|Tengo sueño.", "L|It's night. Look at the moon!|C'est la nuit. Regarde la lune !|Es de noche. ¡Mira la luna!", "M|Brush your teeth!|Brosse-toi les dents !|¡Cepíllate los dientes!", "L|OK!|D'accord !|¡Vale!", "M|Good night, Lily!|Bonne nuit, Lily !|¡Buenas noches, Lily!", "L|Good night, Max! Sweet dreams!|Bonne nuit, Max ! Fais de beaux rêves !|¡Buenas noches, Max! ¡Dulces sueños!"]),
     questions: [
       q("Good night!|Bonne nuit !|¡Buenas noches!", [c("Good night!", "Good night!", "temps"), c("Good morning!", "Good morning!", "temps"), c("Hello!", "Hello!", "politesse")]),

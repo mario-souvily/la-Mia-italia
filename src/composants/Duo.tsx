@@ -74,7 +74,7 @@ export function Duo() {
       ajouterBonus(j.profil.cle, bonusDuo(j.points));
     }
     sonFin();
-    const t = setTimeout(() => direSuite([[tr("Bravo {0} et {1} ! Vous formez une super équipe !", joueurs[0].profil.prenom, joueurs[1].profil.prenom), tr.langue], ["Great team!", "en"]]), 700);
+    const t = setTimeout(() => direSuite([[tr("Bravo {0} et {1} ! Vous formez une super équipe !", joueurs[0].profil.prenom, joueurs[1].profil.prenom), tr.langue], ["Great team!", "it"]]), 700);
     return () => clearTimeout(t);
   }, [termine, joueurs]);
   if (!famille || choisis === null) return <main className="min-h-screen bg-ciel" />;
@@ -194,7 +194,7 @@ export function Duo() {
         annonce={annonce}
         sansRattrapage
         onFin={({ erreurs }) => {
-          setJoueurs(joueurs.map((x, i) => (i === qui ? { ...x, points: x.points + (erreurs === 0 ? 1 : 0), resultats: [...x.resultats, { mot: q.mot.en, ok: erreurs === 0 }] } : x)));
+          setJoueurs(joueurs.map((x, i) => (i === qui ? { ...x, points: x.points + (erreurs === 0 ? 1 : 0), resultats: [...x.resultats, { mot: q.mot.it, ok: erreurs === 0 }] } : x)));
           setTour(tour + 1);
         }}
       />

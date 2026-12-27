@@ -23,36 +23,36 @@ function ajouter(texte: string, voix: "f" | "m" = "f", sorte?: Entree["sorte"]) 
   vus.add(`${voix}|${t}`);
   liste.push({ texte: t, voix, sorte: sorte ?? (t.split(/\s+/).length <= 2 ? "mot" : "phrase") });
 }
-for (const ile of ILES) for (const l of ile.lecons) for (const m of l.mots) ajouter(m.en);
-for (const g of GROUPES) ajouter(g.titreEn);
-for (const n of NIVEAUX) ajouter(n.titreEn);
-for (const c of Object.values(CONSIGNES)) ajouter(c.en);
+for (const ile of ILES) for (const l of ile.lecons) for (const m of l.mots) ajouter(m.it);
+for (const g of GROUPES) ajouter(g.titreIt);
+for (const n of NIVEAUX) ajouter(n.titreIt);
+for (const c of Object.values(CONSIGNES)) ajouter(c.it);
 for (const d of DIALOGUES) {
-  ajouter(d.titreEn);
-  for (const r of d.repliques) ajouter(r.en, r.qui === "max" ? "m" : "f");
+  ajouter(d.titreIt);
+  for (const r of d.repliques) ajouter(r.it, r.qui === "max" ? "m" : "f");
   for (const q of d.questions) {
-    ajouter(q.en, "m");
-    for (const c of q.choix) ajouter(c.en);
+    ajouter(q.it, "m");
+    for (const c of q.choix) ajouter(c.it);
   }
 }
 for (const l of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") ajouter(l, "f", "mot");
 for (const h of HISTOIRES_SIMPLES) {
-  ajouter(h.titreEn);
+  ajouter(h.titreIt);
   for (const p of h.pages) {
-    for (const [t, langue] of p.morceaux) if (langue === "en") ajouter(t, "f", "histoire");
+    for (const [t, langue] of p.morceaux) if (langue === "it") ajouter(t, "f", "histoire");
     if (p.dire) ajouter(p.dire);
   }
 }
-for (const o of ORDRES) { ajouter(o.en); ajouter(simonDit(o)); }
-for (const c of COLORIAGES) { ajouter(c.titreEn); for (const z of c.zones) ajouter(consigneZone(z)); }
+for (const o of ORDRES) { ajouter(o.it); ajouter(simonDit(o)); }
+for (const c of COLORIAGES) { ajouter(c.titreIt); for (const z of c.zones) ajouter(consigneZone(z)); }
 for (const p of PHRASES_APPLI) ajouter(p);
-// Phrases écrites en dur dans les composants : ["…", "en"], dire("…"), voixEn: "…", titre anglais des jeux.
+// Phrases écrites en dur dans les composants : ["…", "it"], dire("…"), voixIt: "…", titre anglais des jeux.
 const fichiers = (rep: string): string[] => readdirSync(rep).flatMap((f) => { const c = join(rep, f); return statSync(c).isDirectory() ? fichiers(c) : /\.tsx?$/.test(f) ? [c] : []; });
 for (const f of fichiers(join(__dirname, "../../src"))) {
   const s = readFileSync(f, "utf8");
-  for (const m of s.matchAll(/\["([^"\n]+)", "en"(?:, "m")?\]/g)) ajouter(m[1]);
+  for (const m of s.matchAll(/\["([^"\n]+)", "it"(?:, "m")?\]/g)) ajouter(m[1]);
   for (const m of s.matchAll(/\bdire\("([^"\n]+)"\)/g)) ajouter(m[1]);
-  for (const m of s.matchAll(/voixEn: "([^"\n]+)"/g)) ajouter(m[1]);
+  for (const m of s.matchAll(/voixIt: "([^"\n]+)"/g)) ajouter(m[1]);
 }
 return liste;
 }

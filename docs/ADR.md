@@ -504,3 +504,43 @@ NE PAS REVENIR SUR CE CHOIX sans validation humaine.
 - **Vérifié** : `tests/parcours.test.ts` (2 733), `tests/robot-parcours.mjs` (290, dont l'espace parent et 16 écrans en espagnol), `tests/robot-nouveautes.mjs` (96), `tests/robot-public.mjs` (13). Voix : 897 fichiers, 894 reconnus.
 - **Retour de Mario (27/12)** : la voix lui convient (« plutôt bien ») ; il a essayé l'appli, mais pas encore l'impression ni le tracé.
 - **Reste à Mario** (il le fera « à la toute fin ») : clé Pexels, compte Google Play, clé de signature, mise en ligne de la politique de confidentialité, test fermé.
+
+---
+
+# Appli d'italien (à partir du 27/12/2026)
+
+Les ADR-001 à ADR-037 ci-dessus viennent de l'appli d'anglais *My Little English World* (version test-32), dont ce
+dépôt est une copie. Ils restent valables ici (moteur, espace parent, éditions, tests) sauf mention contraire
+ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
+
+## ADR-038 — Une appli d'italien séparée, par copie du dépôt d'anglais (27/12/2026, décisions de Mario)
+
+- **Décision** : l'appli d'italien est une appli à part, dans un dépôt à part, créée en copiant le dépôt de l'appli
+  d'anglais (test-32). Les deux applis évoluent ensuite chacune de leur côté.
+- **Public** : les filles de Mario, Mario lui-même (section adulte, à concevoir : cours complet depuis le niveau
+  débutant, leçons de 5 à 10 minutes par jour) et une sortie publique sur Google Play.
+- **Consignes** : en français seulement (l'espagnol de l'ADR-035 sera retiré de cette appli ; PAS ENCORE FAIT).
+- **Alternatives écartées par Mario** : une seule appli avec deux langues ; deux applis avec un moteur commun.
+- **Conséquence** : une correction du moteur faite dans une appli doit être reportée à la main dans l'autre.
+- **Pas encore décidé** : le nom de l'appli (pistes de Mario : « La mia Italia », « Italiano in famiglia »,
+  « Piccola Italia »), donc l'identifiant Android, l'icône et la fiche Google Play.
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-039 — La langue apprise s'écrit « it » dans le code (27/12/2026)
+
+- **Décision** : tout ce qui s'appelait `en` pour « la langue apprise » s'appelle `it` : champ `it` des mots, des
+  dialogues, des histoires et des consignes ; `titreIt` ; code de langue `"it"` (voix.ts, `CODES.it = "it-IT"`) ;
+  mode de consigne `"it"` ; `SEUIL_ITALIEN` ; attribut `data-it` (robots de test) ; clé `it` de
+  `public/mot-du-jour.json` (lue par `MotDuJourWidget.java`) ; champ `italien` de `contes-audio.ts`.
+  1 095 lignes dans 63 fichiers, renommage mécanique contrôlé par le compilateur TypeScript.
+- **Alternatives écartées** : garder `en` avec de l'italien dedans (piège permanent pour le suivant) ; un nom neutre
+  (`cible`) : `data-cible` existe déjà dans `JeuEcoute` avec un autre sens, et le dépôt n'a qu'une langue apprise.
+- **État au 27/12/2026 — À LIRE** : seul le NOM a changé. Les contenus rangés dans `it` sont ENCORE EN ANGLAIS
+  (mots, phrases, dialogues, histoires, chansons, textes anglais écrits en dur dans les écrans), et les fichiers de
+  `public/voix/` sont la voix anglaise. L'appli fonctionne, mais elle enseigne encore l'anglais.
+- **Vérifié le 27/12/2026** (dans l'atelier, Chrome) : `tsc` (seule erreur, déjà présente avant : `LayoutProps` de
+  `layout.tsx`), `tests/fusion.test.ts`, `tests/parcours.test.ts` (2 732), `tests/recompenses.test.ts` (27 126),
+  construction des deux éditions, `robot-parcours.mjs` (290), `robot-nouveautes.mjs` (96), `robot-public.mjs` (13).
+- **Non vérifié** : `tests/partage-deux-appareils.py` (non lancé), la construction de l'APK (widget Java modifié :
+  `getString("it")`), tout essai sur téléphone.
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

@@ -38,7 +38,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
     return () => clearTimeout(t);
   }, [enfant]);
   // Animal ou couleur touché : en français puis en anglais tant que l'enfant débute (consignes.ts).
-  const direNom = (x: { fr: string; en: string }) => direSuite(mode === "en" ? [[x.en, "en"]] : [[x.fr, "fr"], [x.en, "en"]]);
+  const direNom = (x: { fr: string; it: string }) => direSuite(mode === "it" ? [[x.it, "it"]] : [[x.fr, "fr"], [x.it, "it"]]);
   const hex = hexDe(couleur);
 
   return (
@@ -91,7 +91,7 @@ function ChoixCompagnonPour({ enfant, prenom }: { enfant: string; prenom: string
         type="button"
         onClick={() => {
           ecrireCompagnon(enfant, { animal, couleur });
-          direSuite([[phrase({ animal, couleur }), "en"]]);
+          direSuite([[phrase({ animal, couleur }), "it"]]);
           router.push(`/enfant/${enfant}/`);
         }}
         className="titre self-stretch h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px]"

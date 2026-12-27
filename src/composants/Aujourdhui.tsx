@@ -70,8 +70,8 @@ function AujourdhuiPour({ enfant, prenom }: { enfant: string; prenom: string }) 
     // Le jour est du vocabulaire : en français puis en anglais tant que l'enfant débute, puis anglais seul.
     const d = new Date();
     const fr: [string, Langue][] = [langueFamille() === "es" ? [`¡Hola, ${prenom}! Hoy es ${JOURS_ES[d.getDay()]}.`, "es"] : [`Bonjour ${prenom} ! Aujourd'hui, c'est ${JOURS_FR[d.getDay()]}.`, "fr"]];
-    const en: [string, Langue][] = [[`Hello ${prenom}! Today is ${jour}.`, "en"]];
-    const t = setTimeout(() => direSuite([...(mode === "en" ? [] : fr), ...en, ...morceauxConsigne("meteo", mode)]), 400);
+    const it: [string, Langue][] = [[`Hello ${prenom}! Today is ${jour}.`, "it"]];
+    const t = setTimeout(() => direSuite([...(mode === "it" ? [] : fr), ...it, ...morceauxConsigne("meteo", mode)]), 400);
     return () => clearTimeout(t);
   }, [jour, prenom, mode]);
   if (!date) return <main className="min-h-screen bg-ciel" />;
@@ -85,13 +85,13 @@ function AujourdhuiPour({ enfant, prenom }: { enfant: string; prenom: string }) 
         <Link href={`/compagnon/${enfant}/`} aria-label="Changer de compagnon" className="flex items-center gap-2">
           {compagnon && <Compagnon animal={compagnon.animal} couleur={hexDe(compagnon.couleur)} taille={60} />}
         </Link>
-        <BoutonSon onClick={() => direSuite([[`Today is ${jour}.`, "en"], [`${date.getDate()} ${MOIS[date.getMonth()]}.`, "en"], [`It's ${nomSaison}.`, "en"]])} />
+        <BoutonSon onClick={() => direSuite([[`Today is ${jour}.`, "it"], [`${date.getDate()} ${MOIS[date.getMonth()]}.`, "it"], [`It's ${nomSaison}.`, "it"]])} />
       </div>
       <h1 className="titre text-[38px] leading-none text-encre text-center">Hello {prenom}!</h1>
       <div className="w-full bg-white rounded-[36px] shadow-[0_8px_0_#CFE3F5] flex flex-col items-center py-5 gap-1">
         <span className="text-[18px] font-bold text-[#3D5A78]">Today is…</span>
         <span className="titre text-[44px] leading-none text-corail">{jour}</span>
-        {mode !== "en" && <span className="text-[16px] font-bold text-[#3D5A78]">{langueFamille() === "es" ? `Hoy es ${JOURS_ES[date.getDay()]} ${date.getDate()} de ${MOIS_ES[date.getMonth()]} (${SAISONS_ES[nomSaison]})` : `Aujourd'hui, c'est ${JOURS_FR[date.getDay()]} ${date.getDate()} ${MOIS_FR[date.getMonth()]} (${SAISONS_FR[nomSaison]})`}</span>}
+        {mode !== "it" && <span className="text-[16px] font-bold text-[#3D5A78]">{langueFamille() === "es" ? `Hoy es ${JOURS_ES[date.getDay()]} ${date.getDate()} de ${MOIS_ES[date.getMonth()]} (${SAISONS_ES[nomSaison]})` : `Aujourd'hui, c'est ${JOURS_FR[date.getDay()]} ${date.getDate()} ${MOIS_FR[date.getMonth()]} (${SAISONS_FR[nomSaison]})`}</span>}
         <div className="flex items-center gap-4 mt-2">
           <span className="titre w-[78px] h-[78px] rounded-[22px] bg-[#FFF1E2] flex items-center justify-center text-[44px] text-encre">{date.getDate()}</span>
           <span className="flex flex-col">
@@ -103,17 +103,17 @@ function AujourdhuiPour({ enfant, prenom }: { enfant: string; prenom: string }) 
         </div>
       </div>
       {/* Mot du jour (ADR-030) : le même que sur le widget de l'écran d'accueil du téléphone. */}
-      <button type="button" data-mot-du-jour={mot.en} onClick={() => direSuite(mode === "en" ? [[mot.en, "en"]] : [[mot.fr, "fr"], [mot.en, "en"]]) /* le mot du jour vient du fichier du widget : en français */} className="w-full bg-white rounded-[28px] shadow-[0_6px_0_#CFE3F5] flex items-center gap-4 px-4 py-3 active:translate-y-1">
-        <ImageMot en={mot.en} cat={mot.cat} taille={72} />
+      <button type="button" data-mot-du-jour={mot.it} onClick={() => direSuite(mode === "it" ? [[mot.it, "it"]] : [[mot.fr, "fr"], [mot.it, "it"]]) /* le mot du jour vient du fichier du widget : en français */} className="w-full bg-white rounded-[28px] shadow-[0_6px_0_#CFE3F5] flex items-center gap-4 px-4 py-3 active:translate-y-1">
+        <ImageMot it={mot.it} cat={mot.cat} taille={72} />
         <span className="flex flex-col items-start min-w-0">
-          <span className="text-[15px] font-bold text-[#3D5A78]">Word of the day{mode !== "en" && " · le mot du jour"}</span>
-          <span className="titre text-[30px] leading-none text-encre truncate max-w-full">{mot.en}</span>
-          {mode !== "en" && <span className="text-[15px] font-bold text-[#3D5A78]">{mot.fr}</span>}
+          <span className="text-[15px] font-bold text-[#3D5A78]">Word of the day{mode !== "it" && " · le mot du jour"}</span>
+          <span className="titre text-[30px] leading-none text-encre truncate max-w-full">{mot.it}</span>
+          {mode !== "it" && <span className="text-[15px] font-bold text-[#3D5A78]">{mot.fr}</span>}
         </span>
         <span aria-hidden="true" className="ml-auto text-[26px]">🔊</span>
       </button>
       <p className="titre text-[22px] text-encre">What&apos;s the weather like?</p>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3">{sousTitre("meteo", mode)}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3">{sousTitre("meteo", mode)}</p>}
       <div className="grid grid-cols-4 gap-2 w-full">
         {METEO.map(([cle, emoji, nom]) => (
           <button
@@ -121,7 +121,7 @@ function AujourdhuiPour({ enfant, prenom }: { enfant: string; prenom: string }) 
             type="button"
             onClick={() => {
               setMeteo(cle);
-              direSuite(mode === "en" ? [[`It's ${cle}!`, "en"]] : [langueFamille() === "es" ? [METEO_ES[cle], "es"] : [METEO_FR[cle], "fr"], [`It's ${cle}!`, "en"]]);
+              direSuite(mode === "it" ? [[`It's ${cle}!`, "it"]] : [langueFamille() === "es" ? [METEO_ES[cle], "es"] : [METEO_FR[cle], "fr"], [`It's ${cle}!`, "it"]]);
             }}
             className={`rounded-[22px] bg-white py-2 flex flex-col items-center border-4 ${meteo === cle ? "border-[#2B6CB0]" : "border-transparent"} shadow-[0_5px_0_#CFE3F5]`}
           >

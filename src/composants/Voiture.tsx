@@ -63,7 +63,7 @@ export function Voiture({ enfant }: { enfant: string }) {
       if (rang === MOTS_PAR_SERIE && chansons.current.length) {
         // Une chanson entière, puis on continue.
         const c = chansons.current[Math.floor(etape / (MOTS_PAR_SERIE + 1)) % chansons.current.length];
-        setAffiche({ titre: `🎵 ${c.titreEn}`, sous: c.titreFr });
+        setAffiche({ titre: `🎵 ${c.titreIt}`, sous: c.titreFr });
         const a = new Audio(`${process.env.NEXT_PUBLIC_BASE ?? ""}${c.audio!.fichier}`);
         audio.current = a;
         await new Promise<void>((fini) => {
@@ -74,12 +74,12 @@ export function Voiture({ enfant }: { enfant: string }) {
       } else {
         const m = mots.current[(etape - Math.floor(etape / (MOTS_PAR_SERIE + 1))) % mots.current.length];
         const fr = m.fr.replace(/\s*\(.*\)/, "");
-        setAffiche({ titre: m.en, sous: fr });
-        await direSuite([langueFamille() === "es" && m.es ? [m.es.replace(/\s*\(.*\)/, ""), "es"] : [fr, "fr"], [m.en, "en"]]);
+        setAffiche({ titre: m.it, sous: fr });
+        await direSuite([langueFamille() === "es" && m.es ? [m.es.replace(/\s*\(.*\)/, ""), "es"] : [fr, "fr"], [m.it, "it"]]);
         if (!encore()) return;
         await attendre(1800); // le temps de répéter
         if (!encore()) return;
-        await direSuite([[m.en, "en"]], 0.6);
+        await direSuite([[m.it, "it"]], 0.6);
         if (!encore()) return;
         await attendre(1200);
       }

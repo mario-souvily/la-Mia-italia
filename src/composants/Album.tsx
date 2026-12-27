@@ -40,13 +40,13 @@ export function Album({ enfant }: { enfant: string }) {
 
   const appris = (id: string) => (progres.lecons[id] ?? 0) > 0;
   const nombre = ILES.flatMap((i) => i.lecons).filter((l) => appris(l.id)).reduce((n, l) => n + l.mots.length, 0);
-  const direMot = (m: { en: string; fr: string; es?: string }) => direSuite(direFr ? [morceauTraduit(m), [m.en, "en"]] : [[m.en, "en"]]);
+  const direMot = (m: { it: string; fr: string; es?: string }) => direSuite(direFr ? [morceauTraduit(m), [m.it, "it"]] : [[m.it, "it"]]);
   const vignette = (m: Mot, connu: boolean, cle: string) =>
     connu ? (
-      <button key={cle} type="button" data-autocollant={m.en} aria-label={m.fr} onClick={() => direMot(m)} className="relative h-[92px] rounded-[18px] bg-white flex flex-col items-center justify-center gap-0.5 shadow-[0_4px_0_#DCCFF5] active:translate-y-1">
-        <ImageMot en={m.en} cat={m.cat} photo={m.photo} taille={52} />
-        <span className="text-[11px] font-extrabold text-encre leading-none text-center px-0.5 max-w-full truncate">{m.en}</span>
-        {(progres.mots[m.en]?.ok ?? 0) >= SEUIL_BRILLANT && <span aria-label="brillant" className="absolute -top-1.5 -right-1.5 text-[18px]">🌟</span>}
+      <button key={cle} type="button" data-autocollant={m.it} aria-label={m.fr} onClick={() => direMot(m)} className="relative h-[92px] rounded-[18px] bg-white flex flex-col items-center justify-center gap-0.5 shadow-[0_4px_0_#DCCFF5] active:translate-y-1">
+        <ImageMot it={m.it} cat={m.cat} photo={m.photo} taille={52} />
+        <span className="text-[11px] font-extrabold text-encre leading-none text-center px-0.5 max-w-full truncate">{m.it}</span>
+        {(progres.mots[m.it]?.ok ?? 0) >= SEUIL_BRILLANT && <span aria-label="brillant" className="absolute -top-1.5 -right-1.5 text-[18px]">🌟</span>}
       </button>
     ) : (
       <span key={cle} aria-label="Autocollant à gagner" className="h-[92px] rounded-[18px] border-[3px] border-dashed border-[#C9B8EE] flex items-center justify-center titre text-[30px] text-[#C9B8EE]">
@@ -72,7 +72,7 @@ export function Album({ enfant }: { enfant: string }) {
       {mesMots.length > 0 && (
         <section className="self-stretch bg-white/70 rounded-[26px] p-3 flex flex-col gap-2">
           <h2 className="titre text-[20px] text-[#2E1A5C]">📸 My family words</h2>
-          <div className="grid grid-cols-4 gap-2">{mesMots.map((m) => vignette({ en: m.en, fr: m.fr, cat: "", photo: m.photo }, true, m.id))}</div>
+          <div className="grid grid-cols-4 gap-2">{mesMots.map((m) => vignette({ it: m.it, fr: m.fr, cat: "", photo: m.photo }, true, m.id))}</div>
         </section>
       )}
       {ILES.map((ile) => {
@@ -82,13 +82,13 @@ export function Album({ enfant }: { enfant: string }) {
           <section key={ile.cle} className="self-stretch bg-white/70 rounded-[26px] p-3 flex flex-col gap-2">
             <h2 className="titre text-[20px] text-[#2E1A5C] flex items-center justify-between">
               <span>
-                {ile.emoji} {ile.titreEn}
+                {ile.emoji} {ile.titreIt}
               </span>
               <span className="text-[15px] text-[#5B3A9E]">
                 {faits} / {total} {faits === total && "🏆"}
               </span>
             </h2>
-            <div className="grid grid-cols-4 gap-2">{ile.lecons.flatMap((l) => l.mots.map((m) => vignette(m, appris(l.id), `${l.id}-${m.en}`)))}</div>
+            <div className="grid grid-cols-4 gap-2">{ile.lecons.flatMap((l) => l.mots.map((m) => vignette(m, appris(l.id), `${l.id}-${m.it}`)))}</div>
           </section>
         );
       })}

@@ -25,7 +25,7 @@ export interface PageHistoire {
   notes?: [number, number][]; // air joué avant la voix (intro des comptines seulement)
   /** CONTES AUDIO (ADR-019) : seconde du fichier audio où la page commence ; `anglais` = texte lu ; `francais` = résumé pour le parent */
   debut?: number;
-  anglais?: string;
+  italien?: string;
   francais?: string;
   /** traduction espagnole de la page (histoires-simples.ts) : dite et affichée à la place du français (ADR-035) */
   espagnol?: string;
@@ -39,7 +39,7 @@ export interface AudioHistoire {
 export interface Histoire {
   id: string;
   sorte: "histoire" | "comptine";
-  titreEn: string;
+  titreIt: string;
   titreFr: string;
   titreEs?: string;
   emoji: string;

@@ -34,7 +34,7 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
   useEffect(() => {
     if (!q) return;
     // Première question : la consigne (français d'abord, puis anglais au fil des îles, consignes.ts), puis le mot.
-    const t = setTimeout(() => direSuite(index === 0 ? [...(annonce ?? morceauxConsigne("jeu", mode)), [q.mot.en, "en"]] : [[q.mot.en, "en"]]), 350);
+    const t = setTimeout(() => direSuite(index === 0 ? [...(annonce ?? morceauxConsigne("jeu", mode)), [q.mot.it, "it"]] : [[q.mot.it, "it"]]), 350);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `annonce` est recréée à chaque rendu : la suivre redirait le mot sans arrêt
   }, [q, index, mode]);
@@ -44,25 +44,25 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
 
   function toucher(m: Mot) {
     if (gagne) return;
-    if (m.en === q.mot.en) {
+    if (m.it === q.mot.it) {
       sonBravo();
-      setGagne(m.en);
-      if (!resultats.current.some((r) => r.mot === m.en)) resultats.current.push({ mot: m.en, ok: rates.length === 0 });
-      plusTard(() => dire(m.en), 250);
+      setGagne(m.it);
+      if (!resultats.current.some((r) => r.mot === m.it)) resultats.current.push({ mot: m.it, ok: rates.length === 0 });
+      plusTard(() => dire(m.it), 250);
       plusTard(() => {
         setGagne(null);
         setRates([]);
         if (index + 1 < file.length) setIndex(index + 1);
         else onFin({ resultats: resultats.current, erreurs: erreurs.current });
       }, 1500);
-    } else if (!rates.includes(m.en)) {
+    } else if (!rates.includes(m.it)) {
       sonEssaieEncore();
       erreurs.current += 1;
-      setRates([...rates, m.en]);
-      plusTard(() => direSuite([...morceauxConsigne("rate", mode), [q.mot.en, "en"]]), 450);
+      setRates([...rates, m.it]);
+      plusTard(() => direSuite([...morceauxConsigne("rate", mode), [q.mot.it, "it"]]), 450);
       // Le mot raté revient une fois en fin de partie, avec d'autres dessins.
-      if (!sansRattrapage && !dejaRepose.current.has(q.mot.en)) {
-        dejaRepose.current.add(q.mot.en);
+      if (!sansRattrapage && !dejaRepose.current.has(q.mot.it)) {
+        dejaRepose.current.add(q.mot.it);
         setFile((f) => [...f, questionPour(q.mot, q.choix.length, ileCle)]);
       }
     }
@@ -70,7 +70,7 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
 
   const colonnes = q.choix.length <= 2 ? "grid-cols-2" : "grid-cols-2";
   return (
-    <div className="flex flex-col items-center gap-5 w-full" data-cible={q.mot.en}>
+    <div className="flex flex-col items-center gap-5 w-full" data-cible={q.mot.it}>
       <div className="flex gap-1.5 w-full" aria-label={`Question ${index + 1} sur ${total}`}>
         {file.map((_, i) => (
           <span key={i} className={`h-3 flex-1 rounded-full ${i < index ? "bg-feuille" : i === index ? "bg-[#F08A3C]" : "bg-white"}`} />
@@ -78,31 +78,31 @@ export function JeuEcoute({ questions, onFin, onRetour, ileCle, mode = "fr", ann
       </div>
       <div className="flex items-center gap-4">
         <h1 className="titre text-[32px] leading-none text-encre">Find the…</h1>
-        <BoutonSon taille={64} onClick={() => dire(q.mot.en)} etiquette="Réécouter le mot" />
+        <BoutonSon taille={64} onClick={() => dire(q.mot.it)} etiquette="Réécouter le mot" />
       </div>
-      {mode !== "en" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3">{sousTitre("jeu", mode)}</p>}
+      {mode !== "it" && <p className="text-[16px] font-bold text-[#3D5A78] -mt-3">{sousTitre("jeu", mode)}</p>}
       <div className={`grid ${colonnes} gap-4 w-full`}>
         {q.choix.map((m) => {
-          const bon = gagne === m.en;
-          const rate = rates.includes(m.en);
+          const bon = gagne === m.it;
+          const rate = rates.includes(m.it);
           return (
             <button
-              key={m.en + index}
+              key={m.it + index}
               type="button"
               aria-label={m.fr}
-              data-en={m.en}
+              data-it={m.it}
               onClick={() => toucher(m)}
               disabled={rate}
               className={`h-[150px] rounded-[30px] flex items-center justify-center border-[5px] transition-all ${
                 bon ? "bg-[#DFF5E8] border-feuille scale-105" : rate ? "bg-[#EEF1F5] border-transparent opacity-40 animate-[secoue_0.4s]" : "bg-white border-transparent shadow-[0_6px_0_#CFE3F5] active:translate-y-1"
               }`}
             >
-              <ImageMot en={m.en} cat={m.cat} photo={m.photo} taille={q.choix.length > 2 ? 96 : 116} />
+              <ImageMot it={m.it} cat={m.cat} photo={m.photo} taille={q.choix.length > 2 ? 96 : 116} />
             </button>
           );
         })}
       </div>
-      {gagne && <p className="titre text-[30px] text-feuille">{q.mot.en}</p>}
+      {gagne && <p className="titre text-[30px] text-feuille">{q.mot.it}</p>}
       {/* Précédent : question d'avant ; sur la première question, retour aux mots de la leçon (si `onRetour`). */}
       {!gagne && (index > 0 || onRetour) && (
         <button

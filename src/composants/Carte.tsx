@@ -91,7 +91,7 @@ export function Carte({ enfant }: { enfant: string }) {
 
       {/* Les niveaux (ADR-032) : un onglet par niveau, plus les îles de saison. */}
       <div className="self-stretch grid grid-cols-5 gap-1.5" role="tablist" aria-label="Niveaux">
-        {[...NIVEAUX.map((n) => ({ n: n.n as number, emoji: n.emoji, nom: n.titreEn })), { n: 0, emoji: saison[0]?.emoji ?? "🎉", nom: "Seasons" }].map((n) => {
+        {[...NIVEAUX.map((n) => ({ n: n.n as number, emoji: n.emoji, nom: n.titreIt })), { n: 0, emoji: saison[0]?.emoji ?? "🎉", nom: "Seasons" }].map((n) => {
           const ferme = n.n > 0 && !niveauOuvert(n.n, progres.lecons, toutOuvert);
           return (
             <button key={n.n} type="button" role="tab" aria-selected={niveauVu === n.n} data-niveau={n.n} onClick={() => setOnglet(n.n)} className={`titre min-h-[64px] rounded-[18px] px-1 py-1.5 flex flex-col items-center justify-center gap-0.5 leading-none ${niveauVu === n.n ? "bg-[#123A63] text-white shadow-[0_4px_0_#0B2743]" : "bg-white text-encre shadow-[0_4px_0_#9ACFE3]"} ${n.n === 0 && saison.length ? "ring-2 ring-[#F5C842]" : ""}`}>
@@ -114,12 +114,12 @@ export function Carte({ enfant }: { enfant: string }) {
         const faites = ile.etapes.filter((l) => progres.lecons[l.id]).length;
         return (
           <section key={ile.cle} data-ile={ile.cle} className={`self-stretch rounded-[34px] p-4 flex flex-col gap-3 ${ouverteIle ? "bg-white shadow-[0_8px_0_#9ACFE3]" : "bg-white/55"} ${estDeSaison(ile) ? "ring-4 ring-[#F5C842]" : ""}`}>
-            <button type="button" onClick={() => ouverteIle && dire(ile.titreEn)} className="flex items-center gap-3 text-left">
+            <button type="button" onClick={() => ouverteIle && dire(ile.titreIt)} className="flex items-center gap-3 text-left">
               <span className="w-[64px] h-[64px] rounded-full flex items-center justify-center text-[34px] shrink-0" style={{ background: ouverteIle ? ile.couleur : "#D5DEE8" }}>
                 {ouverteIle ? ile.emoji : "💤"}
               </span>
               <span className="flex flex-col">
-                <span className="titre text-[26px] leading-tight text-encre">{ile.titreEn}</span>
+                <span className="titre text-[26px] leading-tight text-encre">{ile.titreIt}</span>
                 <span className="text-[15px] font-bold text-[#3D5A78]">
                   {langue === "es" ? ile.titreEs : ile.titreFr} · {faites}/{ile.etapes.length}
                 </span>

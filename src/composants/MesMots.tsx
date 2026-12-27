@@ -36,7 +36,7 @@ export function MesMots({ enfant }: { enfant: string }) {
   const [partie, setPartie] = useState(0);
   useEffect(() => {
     const p = lireProgres(enfant);
-    setMots(lireMesMots().map((m) => ({ en: m.en, fr: m.fr, cat: "", photo: m.photo })));
+    setMots(lireMesMots().map((m) => ({ it: m.it, fr: m.fr, cat: "", photo: m.photo })));
     setCompagnon(lireCompagnon(enfant));
     setAccessoires(accessoiresPortes(p));
     setMode(modeConsigne(p));
@@ -45,7 +45,7 @@ export function MesMots({ enfant }: { enfant: string }) {
   const mot = mots && etape.nom === "decouverte" ? (mots[etape.i] ?? null) : null;
   useEffect(() => {
     if (!mot) return;
-    const dit: [string, Langue][] = direFr && mot.fr ? [[mot.fr, tr.langue], [mot.en, "en"]] : [[mot.en, "en"]];
+    const dit: [string, Langue][] = direFr && mot.fr ? [[mot.fr, tr.langue], [mot.it, "it"]] : [[mot.it, "it"]];
     const premier = etape.nom === "decouverte" && etape.i === 0;
     const t = setTimeout(() => direSuite(premier ? [...morceauxConsigne("mesMots", mode), ...dit] : dit), 400);
     return () => clearTimeout(t);
@@ -57,7 +57,7 @@ export function MesMots({ enfant }: { enfant: string }) {
   function lancerJeu() {
     if (!mots) return;
     const n = Math.min(mots.length, lireReglagesEnfant(enfant).niveau === "petit" ? 2 : 4);
-    const questions = melanger(mots).slice(0, 8).map((m) => ({ mot: m, choix: melanger([m, ...melanger(mots.filter((x) => x.en !== m.en)).slice(0, n - 1)]) }));
+    const questions = melanger(mots).slice(0, 8).map((m) => ({ mot: m, choix: melanger([m, ...melanger(mots.filter((x) => x.it !== m.it)).slice(0, n - 1)]) }));
     setEtape({ nom: "jeu", questions });
   }
 
@@ -77,15 +77,15 @@ export function MesMots({ enfant }: { enfant: string }) {
             ))}
           </div>
           <div className="w-full bg-white rounded-[40px] shadow-[0_10px_0_#F6D2B2] flex flex-col items-center gap-3 py-7 px-4">
-            <ImageMot en={mot.en} photo={mot.photo} taille={210} />
-            <span className="titre text-[44px] leading-none text-encre text-center">{mot.en}</span>
+            <ImageMot it={mot.it} photo={mot.photo} taille={210} />
+            <span className="titre text-[44px] leading-none text-encre text-center">{mot.it}</span>
             {mot.fr && <span className="text-[20px] text-[#8A4B14] font-bold">{mot.fr}</span>}
           </div>
           <div className="flex items-center gap-3 w-full">
             <button type="button" aria-label="Mot précédent" disabled={etape.i === 0} onClick={() => setEtape({ nom: "decouverte", i: etape.i - 1 })} className="titre w-[72px] h-[72px] shrink-0 rounded-full bg-[#F08A3C] shadow-[0_7px_0_#B85F1C] text-white text-[30px] active:translate-y-1 disabled:opacity-30 disabled:shadow-none">
               ←
             </button>
-            <BoutonSon taille={72} onClick={() => direSuite([[mot.en, "en"]], 0.6)} etiquette="Écouter lentement" />
+            <BoutonSon taille={72} onClick={() => direSuite([[mot.it, "it"]], 0.6)} etiquette="Écouter lentement" />
             {etape.i + 1 < mots.length ? (
               <button type="button" onClick={() => setEtape({ nom: "decouverte", i: etape.i + 1 })} className="titre flex-1 h-[72px] rounded-full bg-feuille shadow-[0_7px_0_#1C6646] text-white text-[26px] active:translate-y-1">
                 Next →

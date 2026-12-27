@@ -50,7 +50,7 @@ export function Maison({ enfant }: { enfant: string }) {
   const { age, rang, manque, avancement } = ageDe(total);
   const achats = progres.achats ?? [];
   const portes = accessoiresPortes(progres);
-  const direMot = (c: Cadeau) => direSuite(mode === "en" ? [[c.en, "en"]] : [[tr(c.fr), tr.langue], [c.en, "en"]]);
+  const direMot = (c: Cadeau) => direSuite(mode === "it" ? [[c.it, "it"]] : [[tr(c.fr), tr.langue], [c.it, "it"]]);
 
   function toucher(c: Cadeau) {
     if (achats.includes(c.id)) {
@@ -113,7 +113,7 @@ export function Maison({ enfant }: { enfant: string }) {
 
       <div className="w-full bg-white rounded-[24px] px-4 py-3 flex flex-col gap-1.5 shadow-[0_5px_0_#F1DFA0]">
         <div className="flex items-baseline justify-between gap-x-3 flex-wrap">
-          <span className="titre text-[22px] text-encre">{age.en}</span>
+          <span className="titre text-[22px] text-encre">{age.it}</span>
           <span className="text-[14px] font-bold text-[#8A6A00]">
             {manque === null ? tr("Ton ami est un champion !") : tr("{0} · encore {1} ⭐ pour grandir", tr(age.fr), manque)}
           </span>
@@ -149,13 +149,13 @@ export function Maison({ enfant }: { enfant: string }) {
               }`}
             >
               <span className={`text-[40px] leading-none ${!achete && !payable ? "opacity-50" : ""}`}>{c.emoji}</span>
-              <span className="text-[13px] font-extrabold text-encre leading-tight text-center px-1">{c.en}</span>
+              <span className="text-[13px] font-extrabold text-encre leading-tight text-center px-1">{c.it}</span>
               <span className="titre text-[16px] leading-none text-[#8A6A00]">{achete ? (porte ? "✓ on" : "✓") : rare ? (payable ? "🎁 free" : `🏅 ${rare}`) : `⭐ ${c.prix}`}</span>
             </button>
           );
         })}
       </div>
-      {mode !== "en" && <p className="text-[14px] font-bold text-[#8A6A00] text-center">{tr("Gagne des étoiles dans les leçons et les jeux, puis touche un cadeau pour l'offrir à ton ami.")}</p>}
+      {mode !== "it" && <p className="text-[14px] font-bold text-[#8A6A00] text-center">{tr("Gagne des étoiles dans les leçons et les jeux, puis touche un cadeau pour l'offrir à ton ami.")}</p>}
     </main>
   );
 }

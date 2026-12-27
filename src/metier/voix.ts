@@ -22,8 +22,8 @@
  */
 import MANIFESTE from "@/contenus/voix-enregistrees.json";
 
-export type Langue = "en" | "fr" | "es";
-const CODES: Record<Langue, string> = { en: "en-GB", fr: "fr-FR", es: "es-ES" };
+export type Langue = "it" | "fr" | "es";
+const CODES: Record<Langue, string> = { it: "it-IT", fr: "fr-FR", es: "es-ES" };
 const TABLE = MANIFESTE as Record<string, string>;
 /**
  * Un morceau à dire : [texte, langue] ; un troisième élément "m" demande la voix d'homme (Max, dans les dialogues).
@@ -31,7 +31,7 @@ const TABLE = MANIFESTE as Record<string, string>;
  */
 export type Morceau = [string, Langue] | [string, Langue, "m"];
 /** Le fichier son d'un texte anglais (nom sans extension), ou undefined s'il n'est pas enregistré. */
-export const fichierVoix = (texte: string, langue: Langue = "en", voix?: "m"): string | undefined => (langue === "en" ? ((voix && TABLE[`${voix}|${texte.trim()}`]) || TABLE[texte.trim()]) : undefined);
+export const fichierVoix = (texte: string, langue: Langue = "it", voix?: "m"): string | undefined => (langue === "it" ? ((voix && TABLE[`${voix}|${texte.trim()}`]) || TABLE[texte.trim()]) : undefined);
 let audio: HTMLAudioElement | null = null; // l'enregistrement en cours de lecture
 
 /** Joue un enregistrement ; la promesse vaut false si le fichier n'a pas pu être lu (on retombe alors sur la synthèse). */
@@ -78,8 +78,7 @@ async function direNatif(texte: string, langue: Langue, vitesse: number): Promis
   try {
     await TextToSpeech.speak({ text: texte, lang: CODES[langue], rate: vitesse, pitch: 1, volume: 1, category: "playback" });
   } catch {
-    // Voix britannique absente : on essaie l'anglais américain, puis on abandonne en silence.
-    if (langue === "en") await TextToSpeech.speak({ text: texte, lang: "en-US", rate: vitesse, volume: 1, category: "playback" }).catch(() => {});
+    // Voix italienne absente du téléphone : on abandonne en silence (il n'existe pas de variante de secours comme l'anglais américain pour l'anglais).
   }
 }
 
@@ -127,7 +126,7 @@ export async function arreter(): Promise<void> {
   }
 }
 
-/** Colle les morceaux voisins de même langue : [["Écoute.","fr"],["Maman","fr"],["Mum","en"]] → 2 phrases. */
+/** Colle les morceaux voisins de même langue : [["Écoute.","fr"],["Maman","fr"],["Mum","it"]] → 2 phrases. */
 export function regrouper(morceaux: [string, Langue][]): [string, Langue][] {
   const sortie: [string, Langue][] = [];
   for (const [texte, langue] of morceaux) {
@@ -140,7 +139,7 @@ export function regrouper(morceaux: [string, Langue][]): [string, Langue][] {
   return sortie;
 }
 
-/** Dit une suite de morceaux dans l'ordre, ex. [["bonjour","fr"],["Hello!","en"]]. */
+/** Dit une suite de morceaux dans l'ordre, ex. [["bonjour","fr"],["Hello!","it"]]. */
 export async function direSuite(morceaux: Morceau[], vitesse = VITESSE_PAR_DEFAUT): Promise<void> {
   await arreter();
   const moi = jeton;
@@ -169,4 +168,4 @@ export async function direSuite(morceaux: Morceau[], vitesse = VITESSE_PAR_DEFAU
   }
 }
 
-export const dire = (texte: string, langue: Langue = "en", vitesse = VITESSE_PAR_DEFAUT) => direSuite([[texte, langue]], vitesse);
+export const dire = (texte: string, langue: Langue = "it", vitesse = VITESSE_PAR_DEFAUT) => direSuite([[texte, langue]], vitesse);

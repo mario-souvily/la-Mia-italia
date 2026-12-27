@@ -50,9 +50,9 @@ export function distincts(mots: Mot[], combien: number): Mot[] {
   for (const m of mots) {
     if (r.length >= combien) break;
     const s = signature(m);
-    if (vus.has(s) || dits.has(m.en.toLowerCase())) continue;
+    if (vus.has(s) || dits.has(m.it.toLowerCase())) continue;
     vus.add(s);
-    dits.add(m.en.toLowerCase());
+    dits.add(m.it.toLowerCase());
     r.push(m);
   }
   return r;
@@ -69,7 +69,7 @@ export interface QuestionVraiFaux {
 export function partieVraiFaux(pool: Mot[], combien = 8): QuestionVraiFaux[] {
   const images = distincts(melanger(pool), combien);
   return images.map((image, i) => {
-    const autre = melanger(pool).find((m) => signature(m) !== signature(image) && m.en.toLowerCase() !== image.en.toLowerCase());
+    const autre = melanger(pool).find((m) => signature(m) !== signature(image) && m.it.toLowerCase() !== image.it.toLowerCase());
     // Une question sur deux est vraie en moyenne ; la première est toujours vraie (l'enfant comprend la règle).
     const vrai = i === 0 || !autre || Math.random() < 0.5;
     return { image, dit: vrai ? image : autre!, vrai };
@@ -131,9 +131,9 @@ export function partieIntrus(pool: Mot[], combien = 6): QuestionIntrus[] {
     const cat = melanger(cats)[0];
     const trois = distincts(motsDe(cat), 3);
     const ailleurs = melanger(cats.filter((c) => FAMILLES[c] !== FAMILLES[cat]));
-    const intrus = ailleurs.length ? distincts(motsDe(ailleurs[0]).filter((m) => !trois.some((t) => signature(t) === signature(m) || t.en === m.en)), 1)[0] : undefined;
+    const intrus = ailleurs.length ? distincts(motsDe(ailleurs[0]).filter((m) => !trois.some((t) => signature(t) === signature(m) || t.it === m.it)), 1)[0] : undefined;
     if (trois.length < 3 || !intrus) continue;
-    r.push({ choix: melanger([...trois, intrus]), intrus, groupe: ILES.find((x) => x.cle === cat)?.titreEn ?? "" });
+    r.push({ choix: melanger([...trois, intrus]), intrus, groupe: ILES.find((x) => x.cle === cat)?.titreIt ?? "" });
   }
   return r;
 }
@@ -156,6 +156,6 @@ export function partieBingo(pool: Mot[]): Mot[] {
 }
 /** Puzzle : 3 mots appris dont l'image est un fichier (une photo de famille ou un dessin tracé ne se découpe pas). */
 export function partiePuzzle(pool: Mot[], combien = 3): Mot[] {
-  const decoupable = (m: Mot) => !m.photo && imageDe(m.en, m.cat).type === "fichier" && !("scene" in imageDe(m.en, m.cat) && (imageDe(m.en, m.cat) as { scene?: boolean }).scene);
+  const decoupable = (m: Mot) => !m.photo && imageDe(m.it, m.cat).type === "fichier" && !("scene" in imageDe(m.it, m.cat) && (imageDe(m.it, m.cat) as { scene?: boolean }).scene);
   return distincts([...melanger(pool.filter(decoupable)), ...MOTS_NIVEAU_1.filter(decoupable)], combien);
 }

@@ -46,7 +46,7 @@ export interface Etape {
 }
 export interface Groupe {
   cle: string;
-  titreEn: string;
+  titreIt: string;
   titreFr: string;
   titreEs: string;
   couleur: string;
@@ -58,19 +58,19 @@ export interface Groupe {
 }
 
 export const NIVEAUX = [
-  { n: 1, titreEn: "My first words", titreFr: "Mes premiers mots", titreEs: "Mis primeras palabras", emoji: "🌱" },
-  { n: 2, titreEn: "My little sentences", titreFr: "Mes petites phrases", titreEs: "Mis frases cortas", emoji: "🧩" },
-  { n: 3, titreEn: "Let's talk!", titreFr: "Je parle", titreEs: "Hablo", emoji: "💬" },
-  { n: 4, titreEn: "Read and write", titreFr: "Je lis et j'écris", titreEs: "Leo y escribo", emoji: "✏️" },
+  { n: 1, titreIt: "My first words", titreFr: "Mes premiers mots", titreEs: "Mis primeras palabras", emoji: "🌱" },
+  { n: 2, titreIt: "My little sentences", titreFr: "Mes petites phrases", titreEs: "Mis frases cortas", emoji: "🧩" },
+  { n: 3, titreIt: "Let's talk!", titreFr: "Je parle", titreEs: "Hablo", emoji: "💬" },
+  { n: 4, titreIt: "Read and write", titreFr: "Je lis et j'écris", titreEs: "Leo y escribo", emoji: "✏️" },
 ] as const;
 
 /** Retrouve un mot du vocabulaire : m("cat", "animaux"). Erreur au build si le mot n'existe pas (faute de frappe). */
-function m(en: string, cat: string): Mot {
-  const mot = ILES.find((i) => i.cle === cat)?.lecons.flatMap((l) => l.mots).find((x) => x.en === en);
-  if (!mot) throw new Error(`parcours.ts : mot inconnu « ${en} » dans « ${cat} »`);
+function m(it: string, cat: string): Mot {
+  const mot = ILES.find((i) => i.cle === cat)?.lecons.flatMap((l) => l.mots).find((x) => x.it === it);
+  if (!mot) throw new Error(`parcours.ts : mot inconnu « ${it} » dans « ${cat} »`);
   return mot;
 }
-const liste = (texte: string): Mot[] => texte.split(",").map((x) => { const [en, cat] = x.trim().split("@"); return m(en, cat); });
+const liste = (texte: string): Mot[] => texte.split(",").map((x) => { const [it, cat] = x.trim().split("@"); return m(it, cat); });
 
 /* ---------- Niveau 3 : dialogues ---------- */
 const GROUPES_DIALOGUES: [string, string, string, string, string, string, string[]][] = [
@@ -148,10 +148,10 @@ const GROUPES_LECTURE: [string, string, string, string, string, string][] = [
 
 /** Tous les groupes (îles) du parcours, dans l'ordre : niveaux 1 à 4, puis les îles de saison. */
 const TOUS_LES_GROUPES: Groupe[] = [
-  ...ILES.filter((i) => !i.bonus).map((i) => ({ cle: i.cle, titreEn: i.titreEn, titreFr: i.titreFr, titreEs: i.titreEs, couleur: i.couleur, emoji: i.emoji, niveau: i.niveau, etapes: i.lecons.map((l) => ({ id: l.id, numero: l.numero, type: "lecon" as const })) })),
-  ...GROUPES_DIALOGUES.map(([cle, titreEn, titreFr, titreEs, couleur, emoji]) => ({ cle, titreEn, titreFr, titreEs, couleur, emoji, niveau: 3 as const, etapes: etapesDe(cle) })),
-  ...GROUPES_LECTURE.map(([cle, titreEn, titreFr, titreEs, couleur, emoji]) => ({ cle, titreEn, titreFr, titreEs, couleur, emoji, niveau: 4 as const, etapes: etapesDe(cle) })),
-  ...ILES.filter((i) => i.bonus).map((i) => ({ cle: i.cle, titreEn: i.titreEn, titreFr: i.titreFr, titreEs: i.titreEs, couleur: i.couleur, emoji: i.emoji, niveau: 1 as const, bonus: true, mois: i.mois, etapes: i.lecons.map((l) => ({ id: l.id, numero: l.numero, type: "lecon" as const })) })),
+  ...ILES.filter((i) => !i.bonus).map((i) => ({ cle: i.cle, titreIt: i.titreIt, titreFr: i.titreFr, titreEs: i.titreEs, couleur: i.couleur, emoji: i.emoji, niveau: i.niveau, etapes: i.lecons.map((l) => ({ id: l.id, numero: l.numero, type: "lecon" as const })) })),
+  ...GROUPES_DIALOGUES.map(([cle, titreIt, titreFr, titreEs, couleur, emoji]) => ({ cle, titreIt, titreFr, titreEs, couleur, emoji, niveau: 3 as const, etapes: etapesDe(cle) })),
+  ...GROUPES_LECTURE.map(([cle, titreIt, titreFr, titreEs, couleur, emoji]) => ({ cle, titreIt, titreFr, titreEs, couleur, emoji, niveau: 4 as const, etapes: etapesDe(cle) })),
+  ...ILES.filter((i) => i.bonus).map((i) => ({ cle: i.cle, titreIt: i.titreIt, titreFr: i.titreFr, titreEs: i.titreEs, couleur: i.couleur, emoji: i.emoji, niveau: 1 as const, bonus: true, mois: i.mois, etapes: i.lecons.map((l) => ({ id: l.id, numero: l.numero, type: "lecon" as const })) })),
 ];
 export const GROUPES: Groupe[] = TOUS_LES_GROUPES.sort((a, b) => Number(!!a.bonus) - Number(!!b.bonus) || a.niveau - b.niveau);
 

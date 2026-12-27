@@ -17,12 +17,12 @@ import type { Histoire, PageHistoire } from "@/contenus/histoires";
 type Images = PageHistoire["images"];
 type Page = [string, Images] | [string, Images, string];
 const histoire = (id: string, emoji: string, titres: string, pages: Page[]): Histoire => {
-  const [titreEn, titreFr, titreEs] = titres.split("|");
+  const [titreIt, titreFr, titreEs] = titres.split("|");
   return {
-    id, sorte: "histoire", emoji, titreEn, titreFr, titreEs,
+    id, sorte: "histoire", emoji, titreIt, titreFr, titreEs,
     pages: pages.map(([texte, images, dire]) => {
-      const [en, fr, es] = texte.split("|");
-      return { images, morceaux: [[fr, "fr"], [en, "en"]], affiche: en, francais: fr, espagnol: es, ...(dire ? { dire } : {}) };
+      const [it, fr, es] = texte.split("|");
+      return { images, morceaux: [[fr, "fr"], [it, "it"]], affiche: it, francais: fr, espagnol: es, ...(dire ? { dire } : {}) };
     }),
   };
 };

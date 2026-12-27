@@ -19,7 +19,7 @@ import brut2 from "../../contenus/niveau-2-phrases.json";
 import saisons from "../../contenus/iles-de-saison.json";
 
 export interface Mot {
-  en: string;
+  it: string;
   fr: string;
   /** traduction espagnole (familles hispanophones, ADR-035) */
   es?: string;
@@ -36,7 +36,7 @@ export interface Lecon {
 }
 export interface Ile {
   cle: string;
-  titreEn: string;
+  titreIt: string;
   titreFr: string;
   titreEs: string;
   couleur: string;
@@ -48,7 +48,7 @@ export interface Ile {
   bonus?: boolean;
   mois?: number[];
 }
-const TITRES_EN: Record<string, [string, string, string]> = {
+const TITRES_IT: Record<string, [string, string, string]> = {
   politesse: ["Hello!", "#FF9F6B", "👋"],
   politesse2: ["Magic words", "#FF8A65", "✨"],
   presentation: ["Me!", "#F58FB5", "🙋"],
@@ -91,22 +91,22 @@ function decouper<T>(liste: T[], max = 4): T[][] {
   return morceaux;
 }
 
-type CategorieBrute = { cle: string; titre: string; titre_es?: string; titre_en?: string; couleur?: string; emoji?: string; ordre: number; mois?: number[]; mots: { en: string; fr: string; es?: string }[] };
+type CategorieBrute = { cle: string; titre: string; titre_es?: string; titre_it?: string; couleur?: string; emoji?: string; ordre: number; mois?: number[]; mots: { it: string; fr: string; es?: string }[] };
 const iles = (categories: CategorieBrute[], niveau: 1 | 2, bonus = false): Ile[] =>
   [...categories]
     .sort((a, b) => a.ordre - b.ordre)
     .map((c) => {
-      const [titreEn, couleur, emoji] = TITRES_EN[c.cle] ?? [c.titre_en ?? c.titre, c.couleur ?? "#5BA8F0", c.emoji ?? "⭐"];
+      const [titreIt, couleur, emoji] = TITRES_IT[c.cle] ?? [c.titre_it ?? c.titre, c.couleur ?? "#5BA8F0", c.emoji ?? "⭐"];
       return {
         cle: c.cle,
-        titreEn,
+        titreIt,
         titreFr: c.titre,
         titreEs: c.titre_es ?? c.titre,
         couleur,
         emoji,
         niveau,
         ...(bonus ? { bonus: true, mois: c.mois ?? [] } : {}),
-        lecons: decouper(c.mots.map((m) => ({ en: m.en, fr: m.fr, es: m.es, cat: c.cle }))).map((mots, i) => ({ id: `${c.cle}-${i + 1}`, ile: c.cle, numero: i + 1, mots })),
+        lecons: decouper(c.mots.map((m) => ({ it: m.it, fr: m.fr, es: m.es, cat: c.cle }))).map((mots, i) => ({ id: `${c.cle}-${i + 1}`, ile: c.cle, numero: i + 1, mots })),
       };
     });
 /** Toutes les îles « de mots » : niveau 1, puis niveau 2, puis les îles de saison (bonus). */
