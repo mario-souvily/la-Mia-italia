@@ -38,7 +38,7 @@ POUR LES PARENTS
 • un bilan chaque semaine : mots acquis, mots à revoir, et trois phrases à dire à la maison
 • deux niveaux (3-5 ans et 6-8 ans), jusqu'à 4 enfants sur le même appareil
 • une pause proposée après trois leçons : l'appli n'est pas faite pour retenir l'enfant
-• « Il mio italiano » : un cours d'italien pour l'adulte, dans l'espace parent. 60 leçons (les niveaux A1 et A2 et le début du B1) : dialogue à écouter, vocabulaire, grammaire, exercices ; ce qui est raté revient à la leçon suivante
+• « Il mio italiano » : un cours d'italien pour l'adulte, dans l'espace parent. 72 leçons (les niveaux A1, A2 et B1) : dialogue à écouter, vocabulaire, grammaire, exercices ; ce qui est raté revient à la leçon suivante
 
 VOTRE VIE PRIVÉE
 • aucune publicité, aucun achat intégré
@@ -83,7 +83,7 @@ FOR PARENTS
 • a weekly report: words learnt, words to review, and three sentences to say at home
 • two levels (ages 3-5 and 6-8), up to 4 children on one device
 • a break is suggested after three lessons
-• “Il mio italiano”: an Italian course for the adult, in the parent area. 60 lessons, levels A1 and A2 and the start of B1 (explanations in French); mistakes come back in the next lesson
+• “Il mio italiano”: an Italian course for the adult, in the parent area. 72 lessons, levels A1, A2 and B1 (explanations in French); mistakes come back in the next lesson
 
 YOUR PRIVACY
 • no ads, no in-app purchases

@@ -80,7 +80,7 @@ export function Adulte() {
             })}
           </div>
         ))}
-        <p className="text-[15px] text-[#3D5A78]">Les niveaux A1 et A2 sont complets, le niveau B1 est à moitié écrit. La suite (fin du B1, puis B2 et C1) n’est pas encore écrite.</p>
+        <p className="text-[15px] text-[#3D5A78]">Les niveaux A1, A2 et B1 sont complets. La suite (B2 et C1) n’est pas encore écrite.</p>
       </section>
     </main>
   );
