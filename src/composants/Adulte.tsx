@@ -80,7 +80,7 @@ export function Adulte() {
             })}
           </div>
         ))}
-        <p className="text-[15px] text-[#3D5A78]">Les niveaux A1, A2 et B1 sont complets, le niveau B2 est à moitié écrit. La suite (fin du B2, puis C1) n’est pas encore écrite.</p>
+        <p className="text-[15px] text-[#3D5A78]">Le cours est complet : cinq niveaux, du A1 au C1, 120 leçons. Refais les leçons dont le score est bas : dix minutes par jour suffisent.</p>
       </section>
     </main>
   );
