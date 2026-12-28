@@ -27,9 +27,21 @@
   "entendu": "e come le fante",
   "score": 0.93
  },
+ "Gliele porto subito.": {
+  "entendu": "Glierele porto subito.",
+  "score": 0.95
+ },
+ "Glielo portiamo domenica.": {
+  "entendu": "Gli lo portiamo domenica.",
+  "score": 0.96
+ },
  "H come hotel.": {
   "entendu": "H con hotel.",
   "score": 0.87
+ },
+ "Ha detto che sarebbe venuta il ventitré.": {
+  "entendu": "ha detto che sarebbe venuta il 23",
+  "score": 0.86
  },
  "Ho due figlie": {
   "entendu": "o due figlie",
@@ -143,6 +155,10 @@
   "entendu": "Quello rosso costa 50 euro.",
   "score": 0.81
  },
+ "Questo palazzo è stato costruito nel Settecento.": {
+  "entendu": "Questo palazzo è stato costruito nel 700.",
+  "score": 0.85
+ },
  "Sono tre euro e cinquanta.": {
   "entendu": "Sono 3 euro e 50.",
   "score": 0.74
@@ -159,9 +175,17 @@
   "entendu": "Tocca te!",
   "score": 0.89
  },
+ "Tuo nonno nacque a Napoli nel millenovecentotrenta.": {
+  "entendu": "Tu o non non acqua Napoli nel 1930.",
+  "score": 0.64
+ },
  "U": {
   "entendu": "Oh!",
   "score": 0.0
+ },
+ "Verrà a Natale?": {
+  "entendu": "Verrà natale.",
+  "score": 0.92
  },
  "W": {
   "entendu": "Dopiavo.",
@@ -199,6 +223,14 @@
   "entendu": "Li zaini.",
   "score": 0.94
  },
+ "gliela": {
+  "entendu": "Liela.",
+  "score": 0.91
+ },
+ "glielo": {
+  "entendu": "L'ielo.",
+  "score": 0.83
+ },
  "ho fame": {
   "entendu": "o fame?",
   "score": 0.92
@@ -211,6 +243,10 @@
   "entendu": "o letto",
   "score": 0.93
  },
+ "ho paura che": {
+  "entendu": "o paura che?",
+  "score": 0.96
+ },
  "ho sete": {
   "entendu": "Ossete.",
   "score": 0.77
@@ -219,13 +255,33 @@
   "entendu": "o sonno?",
   "score": 0.93
  },
+ "il Settecento": {
+  "entendu": "Il 700.",
+  "score": 0.32
+ },
  "il semaforo": {
   "entendu": "I semaforo.",
   "score": 0.95
  },
+ "l'affitto": {
+  "entendu": "L'ha fitto.",
+  "score": 0.84
+ },
  "l'ascensore": {
   "entendu": "Lasciensore.",
   "score": 0.91
+ },
+ "l'ho vista": {
+  "entendu": "Lo vista!",
+  "score": 0.89
+ },
+ "l'ho visto": {
+  "entendu": "Lo visto.",
+  "score": 0.89
+ },
+ "li ho visti": {
+  "entendu": "Lio Visti",
+  "score": 0.9
  },
  "m|Ho fame!": {
   "entendu": "o fame?",
@@ -254,6 +310,10 @@
  "ragno": {
   "entendu": "Tragno.",
   "score": 0.91
+ },
+ "richiamo più tardi": {
+  "entendu": "Ricchiamo più tardi.",
+  "score": 0.97
  },
  "sciarpa": {
   "entendu": "Ciarpa!",
