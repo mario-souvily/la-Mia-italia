@@ -519,7 +519,7 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
   d'anglais (test-32). Les deux applis évoluent ensuite chacune de leur côté.
 - **Public** : les filles de Mario, Mario lui-même (section adulte, à concevoir : cours complet depuis le niveau
   débutant, leçons de 5 à 10 minutes par jour) et une sortie publique sur Google Play.
-- **Consignes** : en français seulement (l'espagnol de l'ADR-035 sera retiré de cette appli ; PAS ENCORE FAIT).
+- **Consignes** : en français seulement (fait le 28/12/2026, voir ADR-045).
 - **Alternatives écartées par Mario** : une seule appli avec deux langues ; deux applis avec un moteur commun.
 - **Conséquence** : une correction du moteur faite dans une appli doit être reportée à la main dans l'autre.
 - **Nom** : « La mia Italia » (choisi par Mario le 27/12/2026, voir ADR-040).
@@ -613,4 +613,13 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **AUCUN ITALOPHONE N'A RELU CE COURS.** Il a été écrit par l'assistant. Avant de s'y fier, le faire relire.
 - **Pas fait** : révision espacée des mots ratés ; exercices où l'on PARLE (micro) ou où l'on ÉCRIT au clavier ; les progrès de l'adulte ne sont ni dans le partage entre appareils ni dans la sauvegarde par code.
 - **Alternatives écartées** : une appli séparée pour l'adulte (Mario la veut dans cette appli) ; un accès depuis l'accueil des enfants (un enfant y entrerait) ; fabriquer les exercices au hasard (tests instables, et l'affichage du build et celui du navigateur différeraient).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-045 — Consignes en français seulement : l'espagnol est éteint (28/12/2026, décision de Mario)
+
+- **Décision** : dans l'appli d'italien, les consignes, les traductions et les écrans sont en FRANÇAIS seulement. Le choix « Français / Español » a disparu de l'écran de bienvenue et de l'espace parent. `lireReglagesCommuns()` rend toujours `langue: "fr"` : un ancien réglage « es » est ignoré.
+- **Ce qui est resté dans le code, volontairement** : tout le mécanisme hérité de l'appli d'anglais (ADR-035) : `useTr()`, `metier/langue.ts`, `contenus/traductions-es.ts`, les champs `es` des contenus, les tests qui vérifient ces traductions. Il n'est plus jamais activé.
+  - **Pourquoi ne pas l'avoir supprimé** : il touche plus de 100 fichiers (chaque texte d'écran passe par `tr()`). Le supprimer ne change rien pour l'enfant et fait courir le risque de casser un écran. Le rallumer un jour (par exemple pour une famille italienne ou espagnole) tient en une ligne de `stockage.ts` et deux boutons.
+  - **Conséquence pour toi** : quand tu ajoutes un texte français passé à `tr("…")`, le test demande toujours sa traduction dans `traductions-es.ts`. Ajoute-la, ou écris le texte sans `tr()` (comme dans le cours de l'adulte).
+- **Alternative écartée** : supprimer tout l'espagnol (voir ci-dessus).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

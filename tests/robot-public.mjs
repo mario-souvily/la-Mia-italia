@@ -20,7 +20,7 @@ await p.addInitScript(() => { window.speechSynthesis.speak = () => {}; window.sp
 await p.goto(`${BASE}/`);
 await p.waitForSelector('[data-ecran="bienvenue"]');
 ok(!(await p.content()).includes("Alessia"), "pas de prénom par défaut");
-ok((await p.locator('[data-langue="fr"]').count()) === 1 && (await p.locator('[data-langue="es"]').count()) === 1, "choix de la langue de la famille dès la bienvenue");
+ok((await p.locator("[data-langue]").count()) === 0, "pas de choix de langue : consignes en français seulement (ADR-045)");
 ok(await p.getByRole("button", { name: "Andiamo!" }).isDisabled(), "bouton grisé sans prénom");
 await p.locator("#prenom-enfant").fill("  Léa  ");
 await p.getByRole("button", { name: "6 à 8 ans" }).click();
@@ -30,7 +30,7 @@ ok(JSON.parse(await p.evaluate(() => localStorage.getItem("lmi.reglages.enfant1"
 await p.goto(`${BASE}/`);
 // Premier lancement : le tutoriel du parent s'affiche une fois (ADR-035), puis l'accueil.
 await p.waitForSelector('[data-tutoriel="0"]');
-ok((await p.locator('[data-langue="es"]').count()) === 0, "tutoriel affiché après la création de l'enfant");
+ok((await p.locator('[data-ecran="bienvenue"]').count()) === 0, "tutoriel affiché après la création de l'enfant");
 await p.locator("[data-tutoriel-passer]").click();
 await p.getByText("Léa").waitFor();
 ok((await p.getByRole("link", { name: /Giochiamo insieme/ }).count()) === 0, "pas de jeu à deux avec un seul enfant");

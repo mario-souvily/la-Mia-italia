@@ -336,14 +336,18 @@ export const ecrireReglagesEnfant = (enfant: string, r: ReglagesEnfant) => ecrir
 export interface ReglagesCommuns {
   /** dire aussi le mot dans la langue de la famille pendant la découverte */
   direFrancais: boolean;
-  /** langue de la famille : consignes et traductions (ADR-035). Français par défaut. */
+  /**
+   * Langue des consignes : TOUJOURS « fr » dans l'appli d'italien (ADR-045, décision de Mario). Un ancien réglage « es »
+   * enregistré sur l'appareil est ignoré. Le type garde « es » : tout le code de traduction hérité de l'appli d'anglais
+   * (useTr, langue.ts, traductions-es.ts, champs `es`) est resté en place, simplement jamais activé.
+   */
   langue: "fr" | "es";
   /** le tutoriel du premier lancement a été vu (ou passé) */
   tutorielVu: boolean;
 }
 export function lireReglagesCommuns(): ReglagesCommuns {
   const r = lire<ReglagesCommuns>("lmi.reglages");
-  return { direFrancais: r?.direFrancais ?? true, langue: r?.langue === "es" ? "es" : "fr", tutorielVu: r?.tutorielVu === true };
+  return { direFrancais: r?.direFrancais ?? true, langue: "fr", tutorielVu: r?.tutorielVu === true };
 }
 export const ecrireReglagesCommuns = (r: ReglagesCommuns) => ecrire("lmi.reglages", { ...r, maj: Date.now() });
 

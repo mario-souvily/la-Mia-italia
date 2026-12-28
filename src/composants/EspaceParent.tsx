@@ -232,12 +232,10 @@ export function EspaceParent() {
   const tr = useTr(); // textes dans la langue de la famille (useTr.ts)
   const [ouvert, setOuvert] = useState(false);
   const [direFr, setDireFr] = useState(true);
-  const [langue, setLangue] = useState<"fr" | "es">("fr");
   const famille = useFamille() ?? [];
   useEffect(() => {
     const r = lireReglagesCommuns();
     setDireFr(r.direFrancais);
-    setLangue(r.langue);
   }, []);
   return (
     <main className="min-h-screen bg-ciel flex flex-col items-center px-5 pt-5 pb-10 gap-4 max-w-[560px] mx-auto w-full">
@@ -273,17 +271,7 @@ export function EspaceParent() {
               <input type="checkbox" className="w-6 h-6" checked={direFr} onChange={(e) => { setDireFr(e.target.checked); ecrireReglagesCommuns({ ...lireReglagesCommuns(), direFrancais: e.target.checked }); }} />
               {tr("Dire aussi le mot dans la langue de la famille pendant la découverte")}
             </label>
-            <div className="flex flex-col gap-1">
-              <span className="text-[15px] font-bold">{tr("Langue de la famille (consignes et traductions)")}</span>
-              <div className="flex gap-2">
-                {(["fr", "es"] as const).map((l) => (
-                  <button key={l} type="button" data-langue={l} aria-pressed={langue === l} onClick={() => { setLangue(l); ecrireReglagesCommuns({ ...lireReglagesCommuns(), langue: l }); }} className={`flex-1 h-12 rounded-full font-extrabold border-2 ${langue === l ? "bg-encre text-white border-encre" : "bg-white border-[#9ACFE3]"}`}>
-                    {l === "fr" ? "Français" : "Español"}
-                  </button>
-                ))}
-              </div>
-              <span className="text-[13px] text-[#3D5A78]">{tr("Les consignes, les traductions et les écrans passent dans cette langue. Les deux pages légales restent en français.")}</span>
-            </div>
+            {/* Pas de choix de langue : les consignes sont en français seulement (ADR-045). */}
             <Link href="/tutoriel/" data-lien-tutoriel className="self-start h-12 px-5 rounded-full border-2 border-[#9ACFE3] font-bold flex items-center">{tr("📘 Revoir le tutoriel")}</Link>
             <button type="button" onClick={() => direSuite([[tr("Bonjour !"), tr.langue], ["Ciao! Come stai?", "it"]])} className="self-start h-12 px-5 rounded-full bg-corail text-white font-extrabold">
               {tr("🔊 Tester la voix")}

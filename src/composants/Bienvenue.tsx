@@ -12,7 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PRENOM_MAX, type Niveau } from "@/donnees/enfants";
-import { ajouterEnfant, ecrireReglagesCommuns, ecrireReglagesEnfant, lireReglagesCommuns } from "@/donnees/stockage";
+import { ajouterEnfant, ecrireReglagesEnfant } from "@/donnees/stockage";
 
 export function Bienvenue() {
   const router = useRouter();
@@ -31,14 +31,7 @@ export function Bienvenue() {
         <p className="titre text-[22px] text-[#2B6CB0] tracking-wide">La mia Italia</p>
         <h1 className="titre text-[44px] leading-none text-encre">Benvenuti!</h1>
         <p className="text-[17px] font-bold text-[#3D5A78]">{t("Bienvenue ! Un parent prépare l’appli en dix secondes.", "¡Bienvenidos! Un adulto prepara la app en diez segundos.", langue)}</p>
-        {/* Langue de la famille (ADR-035) : consignes et traductions en français ou en espagnol. */}
-        <div className="flex gap-2 mt-1" role="group" aria-label="Langue · Idioma">
-          {(["fr", "es"] as const).map((l) => (
-            <button key={l} type="button" data-langue={l} aria-pressed={langue === l} onClick={() => ecrireReglagesCommuns({ ...lireReglagesCommuns(), langue: l })} className={`h-11 px-5 rounded-full font-extrabold text-[15px] ${langue === l ? "bg-encre text-white" : "bg-white border-2 border-[#9ACFE3]"}`}>
-              {l === "fr" ? "Français" : "Español"}
-            </button>
-          ))}
-        </div>
+        {/* Pas de choix de langue : les consignes sont en français seulement (ADR-045). */}
       </div>
       <form className="w-full bg-white rounded-[30px] p-5 flex flex-col gap-4 shadow-[0_8px_0_#CFE3F5]" onSubmit={(e) => { e.preventDefault(); commencer(); }}>
         <label className="flex flex-col gap-1.5 text-[16px] font-bold" htmlFor="prenom-enfant">

@@ -6,7 +6,7 @@
  * île nouvelle, niveau 2, dialogue (bonne et mauvaise réponse, question libre), premiers sons, épeler, lire,
  * construire une phrase, tracer (gribouillage refusé, tracé accepté), Simon says, bingo, puzzle, coloriage,
  * histoires d'aujourd'hui, karaoké, micro refusé sans erreur, tutoriel, sauvegarde et transfert, fiches à imprimer,
- * espagnol, tous les écrans sans débordement sur 7 tailles d'appareil, et aucune erreur JavaScript.
+ * consignes en français seulement, tous les écrans sans débordement sur 7 tailles d'appareil, et aucune erreur JavaScript.
  */
 import { FAUSSE_VOIX, NOMBRE_DE_VOIX, VOIX } from "./outils-robot.mjs";
 const { chromium } = await import(process.env.PLAYWRIGHT ?? "playwright-core");
@@ -314,33 +314,16 @@ await premier.reload(); await premier.waitForSelector("text=Chi gioca?");
 ok((await premier.locator("[data-tutoriel]").count()) === 0, "le tutoriel n'est montré qu'une fois");
 await premier.context().close();
 
-// ---------- J. Espagnol ----------
+// ---------- J. Consignes en français seulement (ADR-045) : un ancien réglage « espagnol » est ignoré ----------
 const es = await ouvrir({ "lmi.reglages": { tutorielVu: true, langue: "es", direFrancais: true } });
 await es.goto(`${BASE}/lecon/alessia/politesse-1/`);
-await es.waitForSelector("text=¡Hola!");
+await es.waitForSelector("text=Bonjour !");
 await es.waitForTimeout(2500);
-ok((await dit(es)).includes("Escucha bien y repite la palabra.") && (await dit(es)).includes("¡Hola!") && (await dit(es)).includes("Ciao!"), "consigne et traduction en espagnol, mot en italien : " + (await dit(es)));
-ok(!(await dit(es)).includes("Bonjour"), "plus de français dans la leçon");
-await photo(es, "espagnol");
-await es.goto(`${BASE}/carte/alessia/`);
-await es.waitForSelector("text=Los colores");
-// Les autres écrans en espagnol : aucun écart avec la page exportée (erreur React n° 418), relevé en fin de robot.
-for (const e of ["/", "/enfant/alessia/", "/lecon/alessia/verbes-1/", "/jeux/alessia/simon/", "/activite/alessia/dialogue-bonjour/", "/imprimer/", "/tutoriel/", "/histoires/alessia/couleurs-de-lily/", "/jeux/alessia/coloriage/", "/maison/alessia/", "/defis/alessia/", "/chasse/alessia/", "/album/alessia/", "/duo/", "/diplome/alessia/", "/voiture/alessia/"]) { await es.goto(`${BASE}${e}`); await es.waitForTimeout(500); }
-await es.goto(`${BASE}/jeux/alessia/`);
-await es.waitForSelector("text=Simón dice");
-ok(!(await es.locator("main").innerText()).includes("Trouve les paires"), "menu des jeux en espagnol");
+ok((await dit(es)).includes("Ciao!") && !(await dit(es)).includes("¡Hola!") && !(await dit(es)).includes("Escucha"), "pas d'espagnol dans la leçon : " + (await dit(es)).slice(0, 90));
 await es.goto(`${BASE}/parents/`);
-{ const [a, c] = (await es.getByText(/Cuánto es/).innerText()).match(/\d+/g).map(Number); await es.locator("#rep").fill(String(a * c)); await es.locator("#rep").press("Enter"); }
-await es.waitForSelector("text=Espacio de padres");
-const parent = await es.locator("main").innerText();
-ok(["Copia de seguridad y cambio de teléfono", "Las palabras de la familia", "Resumen de la semana", "Añadir un niño", "Fichas para imprimir", "Ajustes"].every((x) => parent.includes(x)), "espace parent en espagnol");
-ok(!/Sauvegarde|Réglages|Ajouter un enfant|Bilan de la semaine/.test(parent), "plus de titres français dans l'espace parent");
-await photo(es, "parents-espagnol");
-await es.goto(`${BASE}/tutoriel/`);
-await es.waitForSelector("text=¡Bienvenidos!");
-ok(true, "tutoriel en espagnol");
-await es.goto(`${BASE}/histoires/alessia/couleurs-de-lily/`); await es.waitForTimeout(2600);
-ok((await dit(es)).includes("Lily tiene una pelota roja."), "histoire traduite en espagnol : " + (await dit(es)).slice(-90));
+{ const [a, c] = (await es.getByText(/Combien font/).innerText()).match(/\d+/g).map(Number); await es.locator("#rep").fill(String(a * c)); await es.locator("#rep").press("Enter"); }
+await es.waitForSelector('[data-section="bilan"]');
+ok((await es.locator("[data-langue]").count()) === 0 && !(await es.locator("main").innerText()).includes("Español"), "plus de choix de langue dans l'espace parent");
 await es.context().close();
 
 // ---------- K. Tous les écrans, sur 7 tailles d'appareil : rien ne dépasse en largeur ----------
