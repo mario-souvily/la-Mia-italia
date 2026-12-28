@@ -7,6 +7,10 @@ Lancer : `npx tsx scripts/store/compagnon-svg.tsx && python3 scripts/store/icone
 ICÔNE ADAPTATIVE : le premier plan (ic_launcher_foreground.png) est un carré de 108 dp dont Android ne montre que
 le centre (66 %) : le sujet doit tenir dans ce centre. Le fond est la couleur `ic_launcher_background` (values/).
 NE CHANGE PAS le nom des fichiers : le manifeste et Capacitor les référencent.
+APPLI D'ITALIEN (ADR-046) : le fond de l'icône est le DRAPEAU ITALIEN (vert, blanc, rouge, en trois bandes), pour ne pas
+la confondre avec l'icône de l'appli d'anglais (même licorne sur fond ciel) quand les deux sont sur le même téléphone.
+Le fond de l'icône adaptative est donc un dessin (drawable/ic_launcher_background.xml, écrit ici), plus une couleur.
+L'écran de démarrage garde le fond ciel.
 """
 import io, os, subprocess
 from PIL import Image, ImageDraw
@@ -14,6 +18,16 @@ from PIL import Image, ImageDraw
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(RACINE, "android", "app", "src", "main", "res")
 CIEL = (191, 230, 251, 255)  # #BFE6FB
+VERT, BLANC, ROUGE = "#3DAA6D", "#FFFFFF", "#E5584F"  # drapeau italien, tons un peu adoucis
+
+
+def drapeau(cote: int) -> Image.Image:
+    """Carré aux trois bandes verticales du drapeau italien."""
+    im = Image.new("RGBA", (cote, cote), BLANC)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, cote // 3, cote), fill=VERT)
+    d.rectangle((cote - cote // 3, 0, cote, cote), fill=ROUGE)
+    return im
 
 
 def licorne(cote: int) -> Image.Image:
@@ -21,9 +35,9 @@ def licorne(cote: int) -> Image.Image:
     return Image.open(io.BytesIO(brut)).convert("RGBA")
 
 
-def carre(cote: int, part: float, fond=CIEL) -> Image.Image:
-    """Carré `cote` rempli du fond, licorne centrée occupant `part` du côté."""
-    im = Image.new("RGBA", (cote, cote), fond)
+def carre(cote: int, part: float, fond=None) -> Image.Image:
+    """Carré `cote` au fond drapeau (ou de la couleur `fond`), licorne centrée occupant `part` du côté."""
+    im = drapeau(cote) if fond is None else Image.new("RGBA", (cote, cote), fond)
     t = int(cote * part)
     im.alpha_composite(licorne(t), ((cote - t) // 2, (cote - t) // 2 + int(cote * 0.01)))
     return im
@@ -45,8 +59,13 @@ def main() -> None:
         rond.resize((base, base), Image.LANCZOS).save(os.path.join(d, "ic_launcher_round.png"))
         avant = int(base * 108 / 48)
         carre(avant, 0.56, (0, 0, 0, 0)).save(os.path.join(d, "ic_launcher_foreground.png"))
-    with open(os.path.join(RES, "values", "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#BFE6FB</color>\n</resources>\n')
+    # Fond de l'icône adaptative : trois bandes (108 dp de large, 36 dp chacune).
+    with open(os.path.join(RES, "drawable", "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="utf-8"?>\n<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">\n'
+                f'    <path android:fillColor="{VERT}" android:pathData="M0,0h36v108h-36z" />\n    <path android:fillColor="{BLANC}" android:pathData="M36,0h36v108h-36z" />\n    <path android:fillColor="{ROUGE}" android:pathData="M72,0h36v108h-36z" />\n</vector>\n')
+    for nom in ("ic_launcher.xml", "ic_launcher_round.xml"):
+        with open(os.path.join(RES, "mipmap-anydpi-v26", nom), "w", encoding="utf-8") as f:
+            f.write('<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@drawable/ic_launcher_background"/>\n    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n</adaptive-icon>\n')
     # Écrans de démarrage : mêmes tailles que les fichiers existants, fond ciel, licorne au centre.
     for dossier in sorted(os.listdir(RES)):
         chemin = os.path.join(RES, dossier, "splash.png")
