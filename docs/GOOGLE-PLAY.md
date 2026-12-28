@@ -48,7 +48,7 @@ Règles « Familles » respectées : contenu adapté aux enfants, pas de publici
 - **Tout change dès qu'une donnée sort du téléphone** (partage entre appareils, statistiques, comptes, envoi d'un bilan par e-mail) : il faudrait alors une base légale, le consentement vérifiable du parent, un hébergement en Europe, une politique réécrite, la rubrique « Sécurité des données » refaite, et un moyen de demander la suppression. Ne rebranche PAS le partage dans l'édition publique sans ce travail.
 
 ## 5. Référencement de la fiche (ASO)
-- Les mots cherchés par les parents sont dans le titre et les descriptions : anglais, enfants, 3-8 ans, maternelle, jeux, histoires, chansons, sans publicité.
+- Les mots cherchés par les parents sont dans le titre et les descriptions : italien, enfants, 3-8 ans, maternelle, jeux, histoires, sans publicité.
 - Les captures comptent plus que le texte : la première doit montrer un enfant qui joue (carte ou jeu), pas un menu.
 - Les avis : demande aux 12 testeurs un avis honnête à la sortie.
 - Fiche en français d'abord ; la fiche anglaise précise que les consignes sont en français.
@@ -62,7 +62,7 @@ Règles « Familles » respectées : contenu adapté aux enfants, pas de publici
 ## Mise à jour du 26/12/2026 (ADR-031 à ADR-037) : ce qui change pour la fiche Google Play
 
 - **Permission micro** (`RECORD_AUDIO`) : nouvelle. Dans la console, rubrique « Sécurité des données » : *Audio → Enregistrements vocaux* : **non collecté, non partagé** (traité sur l'appareil, de façon éphémère, pour que l'enfant s'écoute). La politique de confidentialité (`store/politique-de-confidentialite.html`, datée du 26/12/2026) le dit ; remets-la en ligne.
-- **Contenus** : les contes de 1900 sont retirés ; 15 histoires écrites pour l'appli ; voix anglaise de synthèse embarquée (Piper, voix ARU, CC BY 4.0 : créditée dans l'appli, rien à déclarer de plus).
+- **Contenus** : les contes de 1900 sont retirés ; 15 histoires écrites pour l'appli ; voix italienne de synthèse embarquée (Piper, voix Serena, CC BY 4.0 : créditée dans l'appli, rien à déclarer de plus).
 - **Textes de la fiche** (`store/fiche-google-play.md`) : mis à jour (4 niveaux, 396 mots et phrases, 10 jeux, 15 histoires, espagnol).
 - **Captures d'écran** (`store/captures/`) : refaites le 27/12/2026 (10 images ; Google Play en accepte 8 par type d'appareil : choisis-en 8).
 - **Public visé** : l'appli couvre maintenant 3 à 8 ans (lire et écrire) : coche les tranches « 5 ans et moins » et « 6-8 ans ».
