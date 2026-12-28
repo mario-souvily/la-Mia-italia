@@ -11,6 +11,14 @@
   "entendu": "ci come cane",
   "score": 0.96
  },
+ "Costa quarantacinque euro.": {
+  "entendu": "costa 45 euro",
+  "score": 0.58
+ },
+ "Costa sessantasette euro.": {
+  "entendu": "Costa 67 euro.",
+  "score": 0.59
+ },
  "D come delfino.": {
   "entendu": "Di come delfino.",
   "score": 0.97
@@ -22,6 +30,10 @@
  "H come hotel.": {
   "entendu": "H con hotel.",
   "score": 0.87
+ },
+ "Ho due figlie": {
+  "entendu": "o due figlie",
+  "score": 0.96
  },
  "Ho fame.": {
   "entendu": "o fame",
@@ -71,6 +83,10 @@
   "entendu": "la mucca famua",
   "score": 0.9
  },
+ "La spiaggia è a cinque chilometri.": {
+  "entendu": "La spiaggia è a 5 km.",
+  "score": 0.83
+ },
  "Lily ha sonno.": {
   "entendu": "Lili a sonno.",
   "score": 0.88
@@ -103,6 +119,10 @@
   "entendu": "Moviamoci!",
   "score": 0.95
  },
+ "Ottanta euro. Sono in saldo.": {
+  "entendu": "80 euro sono in saldo",
+  "score": 0.81
+ },
  "P come pesce.": {
   "entendu": "Pi come pesce.",
   "score": 0.96
@@ -114,6 +134,14 @@
  "Q come quaderno.": {
   "entendu": "Cu come quaderno.",
   "score": 0.9
+ },
+ "Sono tre euro e cinquanta.": {
+  "entendu": "Sono 3 euro e 50.",
+  "score": 0.74
+ },
+ "Sono trentuno euro.": {
+  "entendu": "sono 31 euro",
+  "score": 0.67
  },
  "T come treno.": {
   "entendu": "ti come treno",
@@ -139,6 +167,10 @@
   "entendu": "y come io io.",
   "score": 0.83
  },
+ "cinquanta": {
+  "entendu": "50",
+  "score": 0.0
+ },
  "conchiglia": {
   "entendu": "Conchilla.",
   "score": 0.84
@@ -146,6 +178,30 @@
  "coniglietto": {
   "entendu": "con ilietto",
   "score": 0.91
+ },
+ "gli spaghetti": {
+  "entendu": "i spaghetti",
+  "score": 0.92
+ },
+ "gli zaini": {
+  "entendu": "Li zaini.",
+  "score": 0.94
+ },
+ "ho fame": {
+  "entendu": "o fame?",
+  "score": 0.92
+ },
+ "ho fretta": {
+  "entendu": "o fretta",
+  "score": 0.94
+ },
+ "ho sete": {
+  "entendu": "Ossete.",
+  "score": 0.77
+ },
+ "ho sonno": {
+  "entendu": "o sonno?",
+  "score": 0.93
  },
  "m|Ho fame!": {
   "entendu": "o fame?",
@@ -159,6 +215,10 @@
   "entendu": "o sonno?",
   "score": 0.93
  },
+ "quaranta": {
+  "entendu": "40.",
+  "score": 0.0
+ },
  "ragno": {
   "entendu": "Tragno.",
   "score": 0.91
@@ -170,5 +230,9 @@
  "scimmia": {
   "entendu": "Cimia",
   "score": 0.83
+ },
+ "ventuno": {
+  "entendu": "Venti uno!",
+  "score": 0.88
  }
 }

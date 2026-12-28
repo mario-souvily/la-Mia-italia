@@ -227,3 +227,12 @@
 - **Les secrets GitHub gardent le préfixe `MLEW_`** et la base les noms `mlew_…` : c'est voulu (ADR-040).
 - **Dans les ADR-001 à 037 et les sections anciennes de ce fichier**, les noms `mlew.`, `littleenglish`, 3333 et `/anglais` sont ceux de l'appli d'anglais : lis `lmi.`, `lamiaitalia`, 3334 et `/italien`.
 - **La clé de `traductions-es.ts` est le texte français EXACT** : si tu changes un texte français d'un écran, change sa clé en même temps (sinon le test des traductions échoue).
+
+## Cours de l'adulte « Il mio italiano » (ADR-044)
+- **La bonne réponse est TOUJOURS `choix[0]`** dans `contenus/adulte.ts`. L'écran mélange ; ne compare jamais avec une position.
+- **Le mélange est fixe** (`melanger()` dans `LeconAdulte.tsx`, calculé à partir du texte). Ne le remplace pas par `Math.random()` : le build et le navigateur n'afficheraient pas le même ordre (erreur d'hydratation), et le robot ne serait plus stable.
+- **Une phrase « ordre »** : 3 à 8 mots, découpée aux espaces (la ponctuation reste collée au mot).
+- **Une phrase « trou »** : un seul `___`. La phrase complète est enregistrée, pas la phrase à trou.
+- **Après tout changement d'un texte italien du cours**, relance la fabrication des voix : le test `parcours.test.ts` vérifie que chaque phrase a son fichier.
+- **Le bouton retour de l'accueil du cours mène à l'accueil de l'appli**, pas à l'espace parent : c'est voulu, sinon la barrière redemande sa multiplication.
+- **Les tableaux de grammaire ne sont pas dits** : « ce, ci », « 21 » ne se lisent pas tels quels.

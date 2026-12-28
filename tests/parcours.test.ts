@@ -1,10 +1,13 @@
 /**
  * Tests sans navigateur du parcours complet (npx tsx tests/parcours.test.ts) — ADR-031 à ADR-036 :
- * contenus (espagnol, images), ordre et ouverture des niveaux, dialogues, histoires, jeux, sauvegarde, voix.
+ * contenus (espagnol, images), ordre et ouverture des niveaux, dialogues, histoires, jeux, cours de l'adulte, sauvegarde, voix.
  * Affiche « OK n » ou lève une erreur. À lancer après toute modification d'un contenu.
  */
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { LECONS_ADULTE, exercicesDe, phraseComplete, textesItaliensAdulte } from "../src/contenus/adulte";
+import { serieDeJours } from "../src/composants/Adulte";
+import { melanger } from "../src/composants/LeconAdulte";
 import { DIALOGUES } from "../src/contenus/dialogues";
 import { HISTOIRES } from "../src/contenus/histoires";
 import { HISTOIRES_SIMPLES } from "../src/contenus/histoires-simples";
@@ -133,6 +136,32 @@ const inst = { version: 1 as const, enfants: { alessia: { compagnon: 1, progres:
 const adapte = adapterAuxPlaces(inst, ["enfant1", "enfant2", "enfant3", "enfant4"]);
 ok(Object.keys(adapte.enfants).join() === "enfant1,enfant2" && (adapte.famille as { liste: { cle: string; prenom: string }[] }).liste.map((p) => `${p.cle}=${p.prenom}`).join() === "enfant1=A,enfant2=E", "places adaptées");
 ok(adapterAuxPlaces(inst, ["alessia", "eleanor", "enfant3", "enfant4"]) === inst, "même édition : rien ne change");
+
+// --- Cours de l'adulte « Il mio italiano » (ADR-044) ---
+ok(LECONS_ADULTE.length >= 12 && new Set(LECONS_ADULTE.map((l) => l.id)).size === LECONS_ADULTE.length, "leçons de l'adulte : identifiants uniques");
+for (const l of LECONS_ADULTE) {
+  ok(/^a1-\d\d$/.test(l.id) && l.titreIt && l.titre && l.objectif, `${l.id} : titres et objectif`);
+  ok(l.dialogue.length >= 4 && l.dialogue.every((r) => r.qui && r.it && r.fr), `${l.id} : dialogue complet`);
+  ok(l.vocabulaire.length >= 10 && l.vocabulaire.every((m) => m.it && m.fr), `${l.id} : au moins 10 mots`);
+  ok(new Set(l.vocabulaire.map((m) => m.it)).size === l.vocabulaire.length && new Set(l.vocabulaire.map((m) => m.fr)).size === l.vocabulaire.length, `${l.id} : pas de mot en double`);
+  ok(l.grammaire.titre && l.grammaire.lignes.length >= 2 && l.grammaire.tableau.length >= 4 && l.grammaire.tableau.every((r) => r.length === 2 && r[0] && r[1]), `${l.id} : grammaire`);
+  ok(l.exercices.length >= 5, `${l.id} : au moins 5 exercices écrits`);
+  const exos = exercicesDe(l);
+  ok(exos.length >= l.exercices.length + 5, `${l.id} : exercices fabriqués à partir du vocabulaire et du dialogue`);
+  for (const e of exos) {
+    if (e.type === "ordre") {
+      const mots = e.it.split(" ");
+      ok(mots.length >= 3 && mots.length <= 8 && e.fr, `${l.id} : phrase à remettre en ordre « ${e.it} »`);
+      ok(melanger(mots, e.it).slice().sort().join() === mots.slice().sort().join(), "le mélange garde tous les mots");
+    } else {
+      ok(e.choix.length >= 3 && new Set(e.choix).size === e.choix.length, `${l.id} : au moins 3 réponses différentes (${e.choix.join(" / ")})`);
+      if (e.type === "trou") ok(e.phrase.split("___").length === 2 && !phraseComplete(e).includes("___") && e.fr, `${l.id} : un seul trou dans « ${e.phrase} »`);
+    }
+  }
+}
+for (const t of textesItaliensAdulte()) ok(fichierVoix(t), `voix de l'adulte : ${t}`);
+ok(melanger([1, 2, 3, 4, 5], "a").join() === melanger([1, 2, 3, 4, 5], "a").join(), "le mélange est fixe");
+ok(serieDeJours(["2026-12-26", "2026-12-27", "2026-12-28"], "2026-12-28") === 3 && serieDeJours(["2026-12-26", "2026-12-27"], "2026-12-28") === 2 && serieDeJours(["2026-12-25"], "2026-12-28") === 0 && serieDeJours([], "2026-12-28") === 0, "série de jours de l'adulte");
 
 // --- Voix : chaque texte italien dit par l'appli a son enregistrement ---
 const textes = textesAEnregistrer();

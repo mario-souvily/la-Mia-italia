@@ -599,3 +599,18 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Pourquoi** : une appli d'italien ne peut pas faire chanter en anglais. Trouver des comptines italiennes dont le texte ET l'enregistrement sont libres demande une recherche et une écoute qui ne sont pas faites.
 - **Reste à faire (demande de Mario : chansons du domaine public avec un enregistrement libre)** : chercher sur LibriVox et Wikimedia Commons des comptines italiennes chantées, vérifier la licence de chaque enregistrement, les minuter, puis les ajouter comme dans l'appli d'anglais (ADR-019 à ADR-025).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine** : ne remets pas les chansons anglaises.
+
+## ADR-044 — « Il mio italiano » : le cours d'italien de l'adulte (28/12/2026, demande de Mario)
+
+- **Demande de Mario** : une section pour lui, adulte, débutant complet : un cours COMPLET d'italien (plaisir, voyage, famille, travail : c'est la langue de ses origines), 5 à 10 minutes par jour, avec vocabulaire, grammaire et conjugaison, écoute et conversation.
+- **Décision**
+  - Une section à part, `/adulte/`, ouverte depuis l'ESPACE PARENT (derrière la barrière). Aucun lien depuis l'espace enfant. Présente dans les deux éditions (famille et publique) : un parent de l'édition publique peut apprendre aussi.
+  - Une leçon = 4 temps : **Ascolta** (dialogue), **Parole** (vocabulaire), **Grammatica** (un point, expliqué en français, avec un tableau), **Esercizi** (choix, phrase à trou, mots à remettre en ordre, compréhension à l'oreille), puis un bilan.
+  - Les contenus sont dans `src/contenus/adulte.ts` ; les écrans dans `Adulte.tsx` (accueil) et `LeconAdulte.tsx` ; les progrès dans `stockage.ts` (clé `lmi.adulte`).
+  - Score = exercices réussis du premier coup. Un exercice raté revient une fois à la fin. On peut ouvrir n'importe quelle leçon.
+  - Voix : Serena, comme pour les enfants (ADR-041). Tous les textes italiens entendus sont enregistrés.
+- **ÉTAT AU 28/12/2026 — À LIRE** : seules les **12 premières leçons du niveau A1** existent (saluer, se présenter, prononciation, articles, au café, avoir, nombres, verbes en -are, -ere et -ire, négation et questions, famille et possessifs, « c'è / ci sono »). Le cours « complet » demandé n'est PAS fait : il reste la fin du A1 (heure, jours, verbes irréguliers, prépositions, passé composé…), puis A2, B1, B2, C1, soit plusieurs centaines de leçons.
+- **AUCUN ITALOPHONE N'A RELU CE COURS.** Il a été écrit par l'assistant. Avant de s'y fier, le faire relire.
+- **Pas fait** : révision espacée des mots ratés ; exercices où l'on PARLE (micro) ou où l'on ÉCRIT au clavier ; les progrès de l'adulte ne sont ni dans le partage entre appareils ni dans la sauvegarde par code.
+- **Alternatives écartées** : une appli séparée pour l'adulte (Mario la veut dans cette appli) ; un accès depuis l'accueil des enfants (un enfant y entrerait) ; fabriquer les exercices au hasard (tests instables, et l'affichage du build et celui du navigateur différeraient).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

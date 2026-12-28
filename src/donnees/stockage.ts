@@ -381,3 +381,34 @@ export function appliquerInstantane(inst: Instantane): void {
 }
 
 export const EVENEMENT_CHANGEMENT = EVENEMENT;
+
+/* ---------- Cours de l'adulte « Il mio italiano » (ADR-044) ---------- */
+
+/**
+ * Progrès de l'adulte dans son cours (clé lmi.adulte). UN SEUL adulte par appareil : pas de prénom, pas de profil.
+ * `lecons` : pour chaque leçon terminée, le meilleur score (bonnes réponses du premier coup, en %) et le nombre de fois.
+ * `jours` : les jours où une leçon a été terminée (pour la série « jours de suite »).
+ * PAS dans le partage entre appareils ni dans la sauvegarde par code (instantane()) : ce sont les progrès des enfants
+ * qui y sont. « Effacer toutes les données » l'efface (la clé commence par « lmi. »).
+ */
+export interface ProgresAdulte {
+  lecons: Record<string, { score: number; fois: number }>;
+  jours: string[];
+}
+
+export function lireAdulte(): ProgresAdulte {
+  const p = lire<ProgresAdulte>("lmi.adulte");
+  return { lecons: p?.lecons ?? {}, jours: p?.jours ?? [] };
+}
+
+/** Enregistre une leçon terminée : garde le MEILLEUR score, compte la fois, note le jour. */
+export function enregistrerLeconAdulte(id: string, score: number): void {
+  const p = lireAdulte();
+  const avant = p.lecons[id];
+  const jour = aujourdhui();
+  ecrire("lmi.adulte", {
+    lecons: { ...p.lecons, [id]: { score: Math.max(avant?.score ?? 0, Math.round(score)), fois: (avant?.fois ?? 0) + 1 } },
+    jours: p.jours.includes(jour) ? p.jours : [...p.jours, jour].slice(-400),
+    maj: Date.now(),
+  });
+}

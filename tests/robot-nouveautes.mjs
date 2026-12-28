@@ -197,6 +197,55 @@ ok((await p.locator('[data-bilan="alessia"]').innerText()).includes("Mots acquis
 ok((await p.locator('[data-bilan="alessia"] button').count()) === 3, "trois phrases à dire");
 ok((await p.locator('[data-bilan="eleanor"]').innerText()).includes("Pas encore de partie"), "bilan vide d'Eléanor");
 await photo(p, "parent-bilan");
+
+// ---------- E bis. Cours de l'adulte « Il mio italiano » (ADR-044) : une leçon entière ----------
+await p.locator("[data-lien-adulte]").click();
+await p.waitForSelector("[data-adulte-resume]");
+ok((await p.locator("[data-adulte-lecon]").count()) >= 12, "au moins 12 leçons pour l'adulte");
+ok((await p.locator("[data-adulte-resume]").innerText()).includes("0 leçon sur"), "aucune leçon faite au départ");
+await photo(p, "adulte-accueil");
+await p.locator("[data-adulte-suivante]").click();
+await p.waitForSelector('[data-temps="ascolta"]');
+await p.evaluate(() => (window.__dit = []));
+await p.getByRole("button", { name: /^Écouter : / }).first().click(); await p.waitForTimeout(400);
+ok(await p.evaluate(() => window.__dit.join("|").includes("Buongiorno! Come sta?")), "le dialogue de l'adulte est dit");
+await p.locator("[data-avancer]").click(); await p.waitForSelector('[data-temps="parole"]');
+ok((await p.locator("[data-parola]").count()) >= 10, "le vocabulaire de la leçon");
+await p.locator("[data-avancer]").click(); await p.waitForSelector('[data-temps="grammatica"]');
+ok((await p.locator('[data-temps="grammatica"] tr').count()) >= 4, "le tableau de grammaire");
+await photo(p, "adulte-grammaire");
+await p.locator("[data-avancer]").click(); await p.waitForSelector("[data-exercice]");
+// Le robot répond juste aux questions à choix, et FAUX aux phrases à remettre en ordre (il pose les mots à l'envers) :
+// l'exercice raté doit revenir une fois à la fin, et le score doit être sous 100 %.
+let sortes = new Set(), fautes = 0;
+for (let k = 0; k < 40 && (await p.locator('[data-temps="bilan"]').count()) === 0; k++) {
+  const sorte = await p.locator("[data-exercice]").getAttribute("data-exercice");
+  sortes.add(sorte);
+  if (sorte === "ordre") {
+    const mots = p.locator("[data-mot]");
+    for (let i = (await mots.count()) - 1; i >= 0; i--) await mots.nth(i).click();
+  } else await p.locator('[data-bon="oui"]').click();
+  await p.locator("[data-valider]").click();
+  const resultat = await p.locator("[data-resultat]").getAttribute("data-resultat");
+  ok(resultat === (sorte === "ordre" ? "faux" : "juste"), `exercice « ${sorte} » corrigé (${resultat})`);
+  if (resultat === "faux") fautes++;
+  if (k === 0) await photo(p, "adulte-exercice");
+  await p.locator("[data-continuer]").click();
+}
+ok(sortes.size === 4, `les 4 sortes d'exercices sont passées (${[...sortes].join(", ")})`);
+ok(fautes === 2, `la phrase ratée est revenue une fois à la fin (${fautes} fautes)`);
+const bilanAdulte = await p.locator('[data-temps="bilan"]').innerText();
+ok(/Leçon terminée : \d+ %/.test(bilanAdulte) && !bilanAdulte.includes("100 %") && bilanAdulte.includes("1 exercice à revoir"), "bilan de la leçon de l'adulte");
+const pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+ok(pa.lecons["a1-01"].fois === 1 && pa.lecons["a1-01"].score > 50 && pa.jours.length === 1, "la leçon de l'adulte est enregistrée");
+await photo(p, "adulte-bilan");
+await p.getByRole("link", { name: "Mes leçons" }).click();
+await p.waitForSelector("[data-adulte-resume]");
+ok((await p.locator("[data-adulte-resume]").innerText()).includes("1 leçon sur") && (await p.locator("[data-adulte-resume]").innerText()).includes("1 jour de suite"), "l'accueil de l'adulte compte la leçon et le jour");
+ok((await p.locator("[data-adulte-suivante]").innerText()).includes("Mi chiamo Mario"), "la leçon suivante est proposée");
+await p.goto(`${BASE}/parents/`);
+await p.locator("#rep").fill(String((([a, b]) => a * b)((await p.getByText(/Combien font/).innerText()).match(/\d+/g).map(Number)))); await p.locator("#rep").press("Enter");
+await p.waitForSelector('[data-section="bilan"]');
 const png = (couleur) => p.evaluate(async (c) => { const k = document.createElement("canvas"); k.width = 900; k.height = 600; const g = k.getContext("2d"); g.fillStyle = c; g.fillRect(0, 0, 900, 600); g.fillStyle = "#fff"; g.beginPath(); g.arc(450, 300, 200, 0, 7); g.fill(); return k.toDataURL("image/png").split(",")[1]; }, couleur);
 for (const [it, fr, c] of [["Minou", "notre chat", "#c33"], ["nonna Rosa", "mamie Rosa", "#36c"], ["la mia camera", "ma chambre", "#3a6"]]) {
   await p.locator("#mot-it").fill(it); await p.locator("#mot-fr").fill(fr);

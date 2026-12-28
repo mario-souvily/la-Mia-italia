@@ -1,10 +1,11 @@
-// textes.ts — Liste TOUS les textes anglais que l'appli dit, pour les enregistrer (scripts/voix/generer_voix.py).
+// textes.ts — Liste TOUS les textes italiens que l'appli dit (espace enfant ET cours de l'adulte), pour les enregistrer (scripts/voix/generer_voix.py).
 //   npx tsx scripts/voix/textes.ts > /tmp/textes-voix.json
 // Sortie : [{ texte, voix: "f" | "m", sorte: "mot" | "phrase" | "histoire" }] ; « m » = voix de Max (dialogues).
 // SOURCES : le vocabulaire (niveaux 1 et 2, saisons), les titres, les consignes, les dialogues, les lettres et
 // chiffres, les histoires, les jeux (Simon, coloriage), et les phrases écrites en dur dans les composants.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { textesItaliensAdulte } from "../../src/contenus/adulte";
 import { DIALOGUES } from "../../src/contenus/dialogues";
 import { HISTOIRES_SIMPLES } from "../../src/contenus/histoires-simples";
 import { COLORIAGES, ORDRES, PHRASES_APPLI, consigneZone, simonDit } from "../../src/contenus/jeux-plus";
@@ -46,7 +47,9 @@ for (const h of HISTOIRES_SIMPLES) {
 for (const o of ORDRES) { ajouter(o.it); ajouter(simonDit(o)); }
 for (const c of COLORIAGES) { ajouter(c.titreIt); for (const z of c.zones) ajouter(consigneZone(z)); }
 for (const p of PHRASES_APPLI) ajouter(p);
-// Phrases écrites en dur dans les composants : ["…", "it"], dire("…"), voixIt: "…", titre anglais des jeux.
+// Le cours de l'adulte (ADR-044) : dialogues, vocabulaire, phrases des exercices.
+for (const t of textesItaliensAdulte()) ajouter(t);
+// Phrases écrites en dur dans les composants : ["…", "it"], dire("…"), voixIt: "…", titre italien des jeux.
 const fichiers = (rep: string): string[] => readdirSync(rep).flatMap((f) => { const c = join(rep, f); return statSync(c).isDirectory() ? fichiers(c) : /\.tsx?$/.test(f) ? [c] : []; });
 for (const f of fichiers(join(__dirname, "../../src"))) {
   const s = readFileSync(f, "utf8");

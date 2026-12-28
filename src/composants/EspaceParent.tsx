@@ -248,6 +248,12 @@ export function EspaceParent() {
       {!ouvert && <Barriere onOk={() => setOuvert(true)} />}
       {ouvert && (
         <>
+          {/* Le cours de l'adulte (ADR-044) : derrière la barrière des parents, jamais dans l'espace enfant. */}
+          <section className="w-full bg-white rounded-[30px] p-5 flex flex-col gap-3 shadow-[0_6px_0_#CFE3F5]">
+            <h2 className="titre text-[22px]">🇮🇹 Il mio italiano</h2>
+            <p className="text-[16px] text-[#3D5A78]">Ton cours d’italien à toi, pour adulte : une leçon de 5 à 10 minutes par jour.</p>
+            <Link href="/adulte/" data-lien-adulte className="titre self-start h-12 px-6 rounded-full bg-feuille shadow-[0_4px_0_#1C6646] text-white text-[18px] flex items-center active:translate-y-1">Ouvrir mon cours</Link>
+          </section>
           <SectionBilan famille={famille} />
           {famille.map((e) => <FicheEnfant key={`${e.cle}-${e.prenom}`} cle={e.cle} prenom={e.prenom} peutRetirer={famille.length > 1} />)}
           <AjoutEnfant nombre={famille.length} />
