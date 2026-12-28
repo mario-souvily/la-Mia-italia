@@ -1,4 +1,12 @@
 {
+ "Ah… E « pena » e « penna »?": {
+  "entendu": "aepen aepen",
+  "score": 0.71
+ },
+ "Altro che! Cinquanta euro a testa.": {
+  "entendu": "Altro che, 50 euro a testa.",
+  "score": 0.81
+ },
  "Arrivai, vidi, capii": {
   "entendu": "arrivai, vidi, capi",
   "score": 0.97
@@ -14,6 +22,10 @@
  "C come cane.": {
   "entendu": "ci come cane",
   "score": 0.96
+ },
+ "Ci servirebbe uno sconto del venti per cento.": {
+  "entendu": "Ci servirebbe uno sconto del 20%",
+  "score": 0.87
  },
  "Costa quarantacinque euro.": {
   "entendu": "costa 45 euro",
@@ -34,6 +46,10 @@
  "E come elefante.": {
   "entendu": "e come le fante",
   "score": 0.93
+ },
+ "Entro e non oltre il trenta giugno.": {
+  "entendu": "Entro, e non oltre il 30 giugno.",
+  "score": 0.88
  },
  "Gliele porto subito.": {
   "entendu": "Glierele porto subito.",
@@ -87,6 +103,10 @@
   "entendu": "e come isola",
   "score": 0.92
  },
+ "Il fatturato è cresciuto del dieci per cento.": {
+  "entendu": "Il fatturato è cresciuto del 10%",
+  "score": 0.87
+ },
  "J": {
   "entendu": "Il lunga.",
   "score": 0.0
@@ -135,9 +155,17 @@
   "entendu": "Metti il capotto.",
   "score": 0.97
  },
+ "Milioni di italiani emigrarono tra l'Ottocento e il Novecento.": {
+  "entendu": "Milioni di italiani emigrarono tra l'800 e il 900.",
+  "score": 0.78
+ },
  "Mio fratello maggiore ha quarant'anni.": {
   "entendu": "mio fratello maggiore a 40 anni.",
   "score": 0.85
+ },
+ "Mio nonno ha novant'anni.": {
+  "entendu": "Mio nonno a 90 anni.",
+  "score": 0.79
  },
  "Muoviamoci!": {
   "entendu": "Moviamoci!",
@@ -150,6 +178,10 @@
  "Ottanta euro. Sono in saldo.": {
   "entendu": "80 euro sono in saldo",
   "score": 0.81
+ },
+ "Ottocento euro, spese condominiali escluse.": {
+  "entendu": "800 euro, spese condominiali esclusive.",
+  "score": 0.82
  },
  "P come pesce.": {
   "entendu": "Pi come pesce.",
@@ -175,6 +207,10 @@
   "entendu": "Questo palazzo è stato costruito nel 700.",
   "score": 0.85
  },
+ "Sarei disposto ad arrivare al dieci per cento.": {
+  "entendu": "sarei disposto ad arrivare al 10%",
+  "score": 0.88
+ },
  "Sono tre euro e cinquanta.": {
   "entendu": "Sono 3 euro e 50.",
   "score": 0.74
@@ -183,12 +219,24 @@
   "entendu": "sono 31 euro",
   "score": 0.67
  },
+ "Sto leggendo un romanzo dell'Ottocento.": {
+  "entendu": "Sto leggendo un romanzo dell'800.",
+  "score": 0.83
+ },
+ "Sì, nel millenovecentotrenta. Ecco il mio documento.": {
+  "entendu": "Sì, nel 1930, ecco il mio documento.",
+  "score": 0.71
+ },
  "T come treno.": {
   "entendu": "ti come treno",
   "score": 0.96
  },
  "Tocca a te!": {
   "entendu": "Tocca te!",
+  "score": 0.89
+ },
+ "Tra l'Ottocento e il Novecento, milioni di italiani emigrarono.": {
+  "entendu": "Tra l'Ottocentro e il 900 milioni di italiani emigrarono.",
   "score": 0.89
  },
  "Tuo nonno nacque a Napoli nel millenovecentotrenta.": {
@@ -219,6 +267,18 @@
   "entendu": "y come io io.",
   "score": 0.83
  },
+ "a decorrere da": {
+  "entendu": "Ad decorrere da.",
+  "score": 0.97
+ },
+ "a lungo termine": {
+  "entendu": "Allungo termine.",
+  "score": 0.93
+ },
+ "beh": {
+  "entendu": "be",
+  "score": 0.8
+ },
  "boh": {
   "entendu": "Doh.",
   "score": 0.67
@@ -227,6 +287,10 @@
   "entendu": "50",
   "score": 0.0
  },
+ "commuoversi": {
+  "entendu": "Comuoversi.",
+  "score": 0.95
+ },
  "conchiglia": {
   "entendu": "Conchilla.",
   "score": 0.84
@@ -234,6 +298,14 @@
  "coniglietto": {
   "entendu": "con ilietto",
   "score": 0.91
+ },
+ "darsela a gambe": {
+  "entendu": "Darse la gambe.",
+  "score": 0.9
+ },
+ "egli": {
+  "entendu": "Eli",
+  "score": 0.86
  },
  "eppure": {
   "entendu": "e pure.",
@@ -311,6 +383,10 @@
   "entendu": "Lio Visti",
   "score": 0.9
  },
+ "mah": {
+  "entendu": "Ma",
+  "score": 0.8
+ },
  "m|Ho fame!": {
   "entendu": "o fame?",
   "score": 0.92
@@ -370,6 +446,10 @@
  "ventuno": {
   "entendu": "Venti uno!",
   "score": 0.88
+ },
+ "vergognarsi": {
+  "entendu": "vegognarsi",
+  "score": 0.95
  },
  "vi": {
   "entendu": "V",
