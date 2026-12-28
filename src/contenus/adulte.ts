@@ -2,8 +2,8 @@
  * adulte.ts — « Il mio italiano » : le cours d'italien pour l'ADULTE (ADR-044). Rien à voir avec l'espace enfant.
  *
  * POUR QUI : le parent (Mario, débutant complet, 5 à 10 minutes par jour). But : un cours complet, de zéro jusqu'à
- * l'autonomie. CE FICHIER CONTIENT LES NIVEAUX A1, A2 ET B1 EN ENTIER (24 leçons chacun).
- * Les niveaux B2 et C1 sont à écrire, sur ce modèle.
+ * l'autonomie. CE FICHIER CONTIENT LES NIVEAUX A1, A2 ET B1 EN ENTIER (24 leçons chacun) ET LA PREMIÈRE MOITIÉ DU B2 (12 leçons).
+ * La fin du B2 et le niveau C1 sont à écrire, sur ce modèle.
  * UNE LEÇON = 4 temps, toujours dans cet ordre (LeconAdulte.tsx) :
  *   1. Ascolta : un petit dialogue à écouter, avec sa traduction ;
  *   2. Parole : le vocabulaire de la leçon (10 à 12 mots ou expressions) ;
@@ -32,9 +32,9 @@ export type Exercice =
   | { type: "ecoute"; it: string; choix: string[] };
 
 /** Les niveaux écrits. Pour en ajouter un (B1…), ajoute-le ici ET dans NIVEAUX_ADULTE. */
-export type Niveau = "A1" | "A2" | "B1";
+export type Niveau = "A1" | "A2" | "B1" | "B2";
 /** Titre de chaque niveau sur l'accueil du cours, dans l'ordre. */
-export const NIVEAUX_ADULTE: [Niveau, string][] = [["A1", "les bases"], ["A2", "raconter, comparer, voyager"], ["B1", "donner son avis, nuancer"]];
+export const NIVEAUX_ADULTE: [Niveau, string][] = [["A1", "les bases"], ["A2", "raconter, comparer, voyager"], ["B1", "donner son avis, nuancer"], ["B2", "argumenter, comprendre les médias"]];
 
 export interface Replique { qui: string; it: string; fr: string }
 export interface MotAdulte { it: string; fr: string }
@@ -2240,6 +2240,384 @@ export const LECONS_ADULTE: LeconAdulte[] = [
       ch("« Grazie mille! — Figurati! » : « figurati » veut dire…", "De rien !", "Imagine-toi !", "Regarde !"),
       ordre("Non ti preoccupare, andrà tutto bene.", "Ne t'inquiète pas, tout ira bien."),
       ecoute("Mi raccomando, fammi sapere com'è andato il colloquio.", "Surtout, dis-moi comment s'est passé l'entretien.", "Ne t'inquiète pas, l'entretien est annulé.", "J'ai hâte de passer l'entretien demain."),
+    ],
+  },
+  // ---------- Niveau B2 : argumenter, comprendre les médias, parler avec aisance ----------
+  {
+    id: "b2-01", niveau: "B2", titreIt: "Purché tu venga", titre: "Le subjonctif après les conjonctions", objectif: "Poser une condition, une concession, un but : purché, sebbene, a meno che.",
+    dialogue: dial([
+      "Moglie|Andiamo dai tuoi cugini domenica?|On va chez tes cousins dimanche ?",
+      "Mario|Sì, purché non piova e a patto che partiamo presto.|Oui, pourvu qu'il ne pleuve pas et à condition que nous partions tôt.",
+      "Moglie|Sebbene sia lontano, le bambine ci tengono.|Bien que ce soit loin, les petites y tiennent.",
+      "Mario|Allora partiamo, a meno che tu non abbia da lavorare.|Alors partons, à moins que tu n'aies du travail.",
+      "Moglie|No. Porto un dolce, nel caso in cui la zia non abbia cucinato.|Non. J'apporte un gâteau, au cas où ma tante n'aurait pas cuisiné.",
+      "Mario|Usciamo piano, senza che i vicini ci sentano.|Sortons doucement, sans que les voisins nous entendent.",
+    ]),
+    vocabulaire: voc(["purché|pourvu que", "a patto che|à condition que", "malgrado|malgré", "sebbene|bien que", "nonostante|malgré, bien que", "ovunque|où que, partout où", "a meno che non|à moins que", "nel caso in cui|au cas où", "senza che|sans que", "affinché|afin que", "prima che|avant que", "qualora|au cas où (soutenu)", "comunque|de quelque façon que", "chiunque|quiconque"]),
+    grammaire: {
+      titre: "Les conjonctions qui veulent le subjonctif",
+      lignes: [
+        "Condition : « purché », « a patto che », « a condizione che », « nel caso in cui », « qualora ».",
+        "Concession : « sebbene », « benché », « nonostante », « malgrado ». Mais « anche se » garde l'indicatif : « Anche se piove, esco ».",
+        "« a meno che » s'accompagne d'un « non » qui ne nie rien : « a meno che non piova » = à moins qu'il pleuve.",
+        "But et temps : « affinché », « perché » (pour que), « prima che », « senza che ».",
+        "Même sujet : on préfère l'infinitif : « prima di partire », « senza dire niente », « per capire ».",
+        "Les indéfinis en « -unque » aussi : « chiunque venga », « ovunque tu vada », « qualunque cosa tu dica ».",
+      ],
+      tableau: tab(["Vengo, purché tu sia d'accordo.|Je viens, pourvu que tu sois d'accord.", "Sebbene sia tardi, resto.|Bien qu'il soit tard, je reste.", "Anche se è tardi, resto.|Même s'il est tard, je reste.", "A meno che non piova.|À moins qu'il pleuve.", "Senza che lui lo sappia.|Sans qu'il le sache.", "Qualunque cosa tu dica…|Quoi que tu dises…"]),
+    },
+    exercices: [
+      trou("Vengo, purché non ___.", "Je viens, pourvu qu'il ne pleuve pas.", "piova", "piove", "pioverà"),
+      trou("___ sia lontano, ci andiamo.", "Bien que ce soit loin, nous y allons.", "Sebbene", "Anche se", "Siccome"),
+      trou("Anche se ___ lontano, ci andiamo.", "Même si c'est loin, nous y allons.", "è", "sia", "fosse"),
+      trou("Partiamo, a meno che tu non ___ da lavorare.", "Partons, à moins que tu n'aies du travail.", "abbia", "hai", "avrai"),
+      ordre("Usciamo senza che i vicini ci sentano.", "Sortons sans que les voisins nous entendent."),
+      ecoute("Qualunque cosa tu decida, io sono con te.", "Quoi que tu décides, je suis avec toi.", "Si tu décides vite, je viens avec toi.", "Quoi que je décide, tu n'es jamais d'accord."),
+    ],
+  },
+  {
+    id: "b2-02", niveau: "B2", titreIt: "Qui si mangia bene", titre: "« si » : on, et le passif", objectif: "Maîtriser « si mangia », « si vendono », « ci si alza », « si è stanchi ».",
+    dialogue: dial([
+      "Turista|Scusi, dove si mangia bene qui?|Excusez-moi, où mange-t-on bien ici ?",
+      "Mario|In quella trattoria si mangiano ottimi spaghetti.|Dans cette trattoria, on mange d'excellents spaghettis.",
+      "Turista|Si può pagare con la carta?|Peut-on payer par carte ?",
+      "Mario|Sì. Ma la domenica ci si deve prenotare.|Oui. Mais le dimanche, il faut réserver.",
+      "Turista|E dopo pranzo?|Et après le déjeuner ?",
+      "Mario|Quando si è stanchi, ci si riposa in piazza. Qui si vive bene.|Quand on est fatigué, on se repose sur la place. Ici, on vit bien.",
+    ]),
+    vocabulaire: voc(["si dice che|on dit que", "si sa che|on sait que", "si vede che|on voit que", "si può|on peut", "si deve|on doit", "ci si alza|on se lève", "ci si abitua|on s'habitue", "si è felici|on est heureux", "affittasi|à louer", "vendesi|à vendre", "cercasi|on recherche", "la trattoria|la trattoria, le petit restaurant", "riposarsi|se reposer", "abituarsi a|s'habituer à"]),
+    grammaire: {
+      titre: "Les emplois de « si »",
+      lignes: [
+        "« si » IMPERSONNEL (on) : verbe à la 3e personne du singulier : « Qui si mangia bene ».",
+        "« si » PASSIVANT : avec un complément, le verbe s'accorde avec lui : « Si mangia la pizza » mais « Si mangiano gli spaghetti ». C'est l'erreur que font les Français.",
+        "Avec un verbe réfléchi, « si si » devient « ci si » : « ci si alza », « ci si diverte ».",
+        "Avec « essere » + adjectif, l'adjectif est au MASCULIN PLURIEL : « Quando si è stanchi », « Si è felici ».",
+        "Aux temps composés, l'auxiliaire est toujours « essere » : « Si è mangiato bene », « Si sono visti molti film ».",
+        "Petites annonces : le « si » se colle au verbe : « Vendesi casa », « Affittasi camera ».",
+      ],
+      tableau: tab(["Qui si parla italiano.|Ici, on parle italien.", "Si vendono case.|On vend des maisons.", "Ci si alza presto.|On se lève tôt.", "Quando si è giovani…|Quand on est jeune…", "Si è mangiato bene.|On a bien mangé.", "Affittasi appartamento.|Appartement à louer."]),
+    },
+    exercices: [
+      trou("In quella trattoria si ___ ottimi spaghetti.", "Dans cette trattoria, on mange d'excellents spaghettis.", "mangiano", "mangia", "mangiamo"),
+      trou("La domenica ___ si deve prenotare.", "Le dimanche, il faut réserver.", "ci", "si", "ne"),
+      trou("Quando si è ___, ci si riposa.", "Quand on est fatigué, on se repose.", "stanchi", "stanco", "stanca"),
+      trou("Ieri si ___ mangiato bene.", "Hier, on a bien mangé.", "è", "ha", "sono"),
+      ordre("Qui si vive bene.", "Ici, on vit bien."),
+      ecoute("In Italia ci si abitua presto a cenare tardi.", "En Italie, on s'habitue vite à dîner tard.", "En Italie, on dîne toujours très tôt.", "En Italie, on se lève tard pour déjeuner."),
+    ],
+  },
+  {
+    id: "b2-03", niveau: "B2", titreIt: "Come se fosse ieri", titre: "« come se », « magari » et le souhait", objectif: "Comparer avec l'imaginaire, exprimer un souhait ou un doute.",
+    dialogue: dial([
+      "Zia|Ti ricordi del nonno?|Tu te souviens de grand-père ?",
+      "Mario|Me lo ricordo come se fosse ieri.|Je m'en souviens comme si c'était hier.",
+      "Zia|Parlava come se avesse vissuto cento vite.|Il parlait comme s'il avait vécu cent vies.",
+      "Mario|Magari potessi parlargli ancora una volta!|Si seulement je pouvais lui parler encore une fois !",
+      "Zia|Che abbia lasciato delle lettere?|Aurait-il laissé des lettres ?",
+      "Mario|Chissà. Almeno le avessimo conservate!|Qui sait. Si au moins nous les avions gardées !",
+    ]),
+    vocabulaire: voc(["come se|comme si", "magari|si seulement", "almeno|au moins, si au moins", "chissà se|qui sait si", "che sia vero?|serait-ce vrai ?", "ricordarsi di|se souvenir de", "conservare|garder, conserver", "la lettera|la lettre", "vivere|vivre", "ho vissuto|j'ai vécu", "fingere|faire semblant", "comportarsi|se comporter", "il desiderio|le souhait", "ancora una volta|encore une fois"]),
+    grammaire: {
+      titre: "Le subjonctif seul dans la phrase",
+      lignes: [
+        "« come se » est TOUJOURS suivi du subjonctif imparfait (même moment) ou plus-que-parfait (avant) : « come se fosse », « come se avesse visto ». Jamais le présent.",
+        "Le souhait : « Magari » + subjonctif imparfait : « Magari fosse vero! ». Pour un regret : « Magari l'avessi saputo! ».",
+        "« Almeno » + subjonctif : « Almeno telefonasse! » (si au moins il téléphonait !).",
+        "Le doute en question : « Che » + subjonctif : « Che sia malato? » (serait-il malade ?).",
+        "Le souhait solennel : « Che Dio ti benedica », « Viva l'Italia! ».",
+      ],
+      tableau: tab(["come se fosse facile|comme si c'était facile", "come se non avesse capito|comme s'il n'avait pas compris", "Magari venisse!|Si seulement il venait !", "Magari l'avessi saputo!|Si seulement je l'avais su !", "Che sia già partito?|Serait-il déjà parti ?", "Almeno smettesse di piovere!|Si au moins il arrêtait de pleuvoir !"]),
+    },
+    exercices: [
+      trou("Me lo ricordo come se ___ ieri.", "Je m'en souviens comme si c'était hier.", "fosse", "sia", "era"),
+      trou("Parlava come se ___ vissuto cento vite.", "Il parlait comme s'il avait vécu cent vies.", "avesse", "abbia", "aveva"),
+      trou("Magari ___ parlargli ancora!", "Si seulement je pouvais lui parler encore !", "potessi", "posso", "potrei"),
+      trou("Che ___ malato?", "Serait-il malade ?", "sia", "è", "sarebbe"),
+      ordre("Almeno le avessimo conservate!", "Si au moins nous les avions gardées !"),
+      ecoute("Si comporta come se non fosse successo niente.", "Il se comporte comme si rien ne s'était passé.", "Il se comporte bien parce que rien ne s'est passé.", "Il se souvient de tout ce qui s'est passé."),
+    ],
+  },
+  {
+    id: "b2-04", niveau: "B2", titreIt: "Un caffettino?", titre: "Les suffixes : -ino, -one, -accio", objectif: "Comprendre les petits mots qui changent la taille et le ton.",
+    dialogue: dial([
+      "Zio|Prendiamo un caffettino?|On prend un petit café ?",
+      "Mario|Volentieri. Che tempaccio oggi!|Volontiers. Quel sale temps aujourd'hui !",
+      "Zio|Sì, ma ho portato un ombrellone.|Oui, mais j'ai apporté un grand parasol.",
+      "Mario|Guarda quel gattino sotto il tavolino.|Regarde ce petit chat sous la petite table.",
+      "Zio|Poverino! Diamogli un pezzetto di pane.|Le pauvre ! Donnons-lui un petit morceau de pain.",
+      "Mario|Che bella giornatina, alla fine. E tuo figlio è diventato un ragazzone!|Quelle bonne petite journée, finalement. Et ton fils est devenu un grand gaillard !",
+    ]),
+    vocabulaire: voc(["il caffettino|le petit café", "il gattino|le chaton", "il tavolino|la petite table", "il pezzetto|le petit morceau", "la casetta|la maisonnette", "il fratellino|le petit frère", "il ragazzone|le grand gaillard", "il librone|le gros livre", "l'ombrellone|le parasol", "il tempaccio|le sale temps", "la parolaccia|le gros mot", "la giornataccia|la sale journée", "poverino|le pauvre", "benino|pas trop mal"]),
+    grammaire: {
+      titre: "Les nomi alterati",
+      lignes: [
+        "L'italien change le sens d'un mot avec un suffixe, là où le français ajoute « petit », « gros », « sale ».",
+        "Petit, mignon : « -ino », « -etto », « -ello » : gatto → gattino ; casa → casetta ; albero → alberello.",
+        "Grand, gros : « -one ». Le mot devient souvent MASCULIN : la donna → il donnone ; la porta → il portone.",
+        "Laid, mauvais : « -accio » : tempo → tempaccio ; parola → parolaccia ; ragazzo → ragazzaccio.",
+        "On peut en mettre aussi sur les adjectifs et les adverbes : bello → bellino ; bene → benino, benone ; caro → carino.",
+        "PIÈGE : certains mots ont un sens à part entière : « il panino » (le sandwich), « il telefonino » (le portable), « lo spazzolino » (la brosse à dents), « il cavallone » (la grosse vague).",
+      ],
+      tableau: tab(["un gatto → un gattino|un chat → un chaton", "una casa → una casetta|une maison → une maisonnette", "un libro → un librone|un livre → un gros livre", "la porta → il portone|la porte → le portail", "il tempo → il tempaccio|le temps → le sale temps", "bene → benino, benone|bien → pas mal, très bien"]),
+    },
+    exercices: [
+      ch("« Un tempaccio » veut dire…", "un sale temps", "un petit moment", "un beau temps"),
+      ch("« Il portone » est…", "une grande porte", "une petite porte", "une vilaine porte"),
+      trou("Guarda quel ___ sotto il tavolo: è nato ieri.", "Regarde ce chaton sous la table : il est né hier.", "gattino", "gattone", "gattaccio"),
+      trou("Non dire ___ davanti alle bambine!", "Ne dis pas de gros mots devant les petites !", "parolacce", "paroline", "parolone"),
+      ordre("Diamogli un pezzetto di pane.", "Donnons-lui un petit morceau de pain."),
+      ecoute("Ho avuto una giornataccia, ma adesso sto benone.", "J'ai eu une sale journée, mais maintenant je vais très bien.", "J'ai eu une bonne petite journée, mais maintenant je vais mal.", "J'ai eu une longue journée et je suis fatigué."),
+    ],
+  },
+  {
+    id: "b2-05", niveau: "B2", titreIt: "Secondo le prime notizie", titre: "Comprendre les informations", objectif: "Lire un titre de journal, écouter un journal télévisé.",
+    dialogue: dial([
+      "Giornalista|Buonasera. Secondo le prime notizie, l'incendio sarebbe scoppiato nella notte.|Bonsoir. Selon les premières informations, l'incendie se serait déclaré dans la nuit.",
+      "Giornalista|Non ci sarebbero feriti, ma i danni sono ingenti.|Il n'y aurait pas de blessés, mais les dégâts sont considérables.",
+      "Moglie|Hai sentito? È successo vicino a casa dei tuoi zii.|Tu as entendu ? C'est arrivé près de chez ton oncle et ta tante.",
+      "Mario|Sì. Pare che i vigili del fuoco siano ancora sul posto.|Oui. Il paraît que les pompiers sont encore sur place.",
+      "Giornalista|Il sindaco ha dichiarato che le scuole resteranno chiuse.|Le maire a déclaré que les écoles resteront fermées.",
+      "Mario|Chiamo subito lo zio.|J'appelle tout de suite mon oncle.",
+    ]),
+    vocabulaire: voc(["la notizia|l'information, la nouvelle", "il telegiornale|le journal télévisé", "il quotidiano|le quotidien", "il titolo|le titre", "l'incendio|l'incendie", "il ferito|le blessé", "il danno|le dégât", "ingente|considérable", "i vigili del fuoco|les pompiers", "il sindaco|le maire", "dichiarare|déclarer", "scoppiare|éclater, se déclarer", "pare che|il paraît que", "sul posto|sur place"]),
+    grammaire: {
+      titre: "La langue des journaux",
+      lignes: [
+        "LE CONDITIONNEL DE PRUDENCE : pour une information non confirmée, le journaliste emploie le conditionnel : « Il ladro sarebbe fuggito » = le voleur se serait enfui.",
+        "« pare che », « sembra che », « si dice che » + subjonctif : « Pare che sia vero ».",
+        "Les titres suppriment articles et verbes : « Maltempo, scuole chiuse a Napoli ».",
+        "Mots fréquents : « il governo » (le gouvernement), « lo sciopero » (la grève), « il maltempo » (le mauvais temps), « la manovra » (le budget de l'État), « il vertice » (le sommet).",
+        "« secondo » + source : « secondo la polizia », « secondo fonti ufficiali » (selon des sources officielles).",
+      ],
+      tableau: tab(["Sarebbe stato arrestato.|Il aurait été arrêté.", "Ci sarebbero tre feriti.|Il y aurait trois blessés.", "Pare che sia vero.|Il paraît que c'est vrai.", "secondo fonti ufficiali|selon des sources officielles", "Sciopero dei treni domani.|Grève des trains demain.", "Maltempo al Sud.|Mauvais temps dans le Sud."]),
+    },
+    exercices: [
+      ch("« L'incendio sarebbe scoppiato nella notte » : le journaliste…", "n'en est pas sûr", "en est certain", "parle du futur"),
+      trou("Non ci ___ feriti.", "Il n'y aurait pas de blessés.", "sarebbero", "saranno", "erano"),
+      trou("Pare che i vigili del fuoco ___ ancora sul posto.", "Il paraît que les pompiers sont encore sur place.", "siano", "sono", "saranno"),
+      trou("Domani c'è lo ___ dei treni.", "Demain, il y a la grève des trains.", "sciopero", "sindaco", "danno"),
+      ordre("Le scuole resteranno chiuse domani.", "Les écoles resteront fermées demain."),
+      ecoute("Secondo la polizia, il ladro sarebbe fuggito in macchina.", "Selon la police, le voleur se serait enfui en voiture.", "La police a arrêté le voleur dans sa voiture.", "Selon le maire, le voleur a été blessé."),
+    ],
+  },
+  {
+    id: "b2-06", niveau: "B2", titreIt: "Tuttavia, pertanto, eppure", titre: "Argumenter", objectif: "Construire un raisonnement : concéder, opposer, conclure.",
+    dialogue: dial([
+      "Collega|Lavorare da casa è più comodo, non trovi?|Travailler de chez soi est plus pratique, tu ne trouves pas ?",
+      "Mario|Innanzitutto, si risparmia tempo. Tuttavia, si perde il contatto con i colleghi.|Tout d'abord, on gagne du temps. Toutefois, on perd le contact avec les collègues.",
+      "Collega|Eppure tu lavori meglio da solo.|Et pourtant tu travailles mieux seul.",
+      "Mario|È vero. Ciononostante, credo che ci voglia un equilibrio.|C'est vrai. Malgré cela, je crois qu'il faut un équilibre.",
+      "Collega|Pertanto, due giorni in ufficio e tre a casa?|Par conséquent, deux jours au bureau et trois à la maison ?",
+      "Mario|Esatto. In conclusione, dipende dal lavoro che si fa.|Exactement. En conclusion, cela dépend du travail qu'on fait.",
+    ]),
+    vocabulaire: voc(["innanzitutto|tout d'abord", "in primo luogo|en premier lieu", "inoltre|en outre", "tuttavia|toutefois", "eppure|et pourtant", "ciononostante|malgré cela", "pertanto|par conséquent", "dunque|donc", "infatti|en effet", "in effetti|effectivement", "d'altronde|d'ailleurs", "anziché|au lieu de", "in conclusione|en conclusion", "l'equilibrio|l'équilibre"]),
+    grammaire: {
+      titre: "Les connecteurs du raisonnement",
+      lignes: [
+        "Ordonner : « innanzitutto », « in primo luogo », « in secondo luogo », « infine ».",
+        "Ajouter : « inoltre », « per di più », « d'altronde ».",
+        "Opposer : « tuttavia » et « eppure » (pourtant), « ciononostante » (malgré cela), « invece » (en revanche), « bensì » (mais plutôt, après une négation).",
+        "Conclure : « pertanto », « dunque », « quindi », « di conseguenza », « in conclusione ».",
+        "FAUX AMIS : « infatti » = en effet (confirme) ; « in effetti » = effectivement (concède) ; « in realtà » = en réalité (corrige).",
+        "« anziché » + infinitif = au lieu de : « Anziché lamentarti, agisci ».",
+      ],
+      tableau: tab(["È caro; tuttavia lo compro.|C'est cher ; toutefois je l'achète.", "Era stanco, eppure è venuto.|Il était fatigué, et pourtant il est venu.", "Non è pigro, bensì stanco.|Il n'est pas paresseux, mais plutôt fatigué.", "Piove; pertanto restiamo.|Il pleut ; par conséquent nous restons.", "In effetti, hai ragione.|Effectivement, tu as raison.", "Anziché parlare, ascolta.|Au lieu de parler, écoute."]),
+    },
+    exercices: [
+      trou("Si risparmia tempo. ___, si perde il contatto.", "On gagne du temps. Toutefois, on perd le contact.", "Tuttavia", "Pertanto", "Infatti"),
+      trou("Era stanco, ___ è venuto.", "Il était fatigué, et pourtant il est venu.", "eppure", "dunque", "inoltre"),
+      trou("Piove; ___ restiamo a casa.", "Il pleut ; par conséquent nous restons à la maison.", "pertanto", "eppure", "anziché"),
+      trou("___ lamentarti, agisci!", "Au lieu de te plaindre, agis !", "Anziché", "Tuttavia", "Bensì"),
+      ordre("In conclusione, dipende dal lavoro.", "En conclusion, cela dépend du travail."),
+      ecoute("Non è una questione di soldi, bensì di tempo.", "Ce n'est pas une question d'argent, mais plutôt de temps.", "C'est une question d'argent et de temps.", "Ce n'est pas une question de temps, mais d'argent."),
+    ],
+  },
+  {
+    id: "b2-07", niveau: "B2", titreIt: "Mi parli di Lei", titre: "L'entretien d'embauche", objectif: "Se présenter, parler de son parcours et de ses qualités.",
+    dialogue: dial([
+      "Direttrice|Buongiorno. Mi parli un po' di Lei.|Bonjour. Parlez-moi un peu de vous.",
+      "Mario|Sono sviluppatore. Ho lavorato vent'anni nel commercio prima di cambiare mestiere.|Je suis développeur. J'ai travaillé vingt ans dans le commerce avant de changer de métier.",
+      "Direttrice|Perché ha scelto di riqualificarsi?|Pourquoi avez-vous choisi de vous reconvertir ?",
+      "Mario|Volevo un lavoro che mi permettesse di creare. Oggi gestisco un progetto dall'inizio alla fine.|Je voulais un travail qui me permette de créer. Aujourd'hui, je gère un projet du début à la fin.",
+      "Direttrice|Quali sono i Suoi punti di forza?|Quels sont vos points forts ?",
+      "Mario|Sono affidabile, imparo in fretta e so lavorare in squadra.|Je suis fiable, j'apprends vite et je sais travailler en équipe.",
+    ]),
+    vocabulaire: voc(["il colloquio di lavoro|l'entretien d'embauche", "il curriculum|le CV", "l'esperienza|l'expérience", "il mestiere|le métier", "riqualificarsi|se reconvertir", "lo sviluppatore|le développeur", "gestire|gérer", "i punti di forza|les points forts", "i punti deboli|les points faibles", "affidabile|fiable", "la squadra|l'équipe", "lo stipendio|le salaire", "il contratto a tempo indeterminato|le CDI", "assumere|embaucher"]),
+    grammaire: {
+      titre: "Parler de son parcours",
+      lignes: [
+        "Le parcours terminé se raconte au passato prossimo : « Ho lavorato dieci anni a… », « Mi sono laureato nel… ».",
+        "Ce qui dure encore : présent + « da » : « Lavoro in questa azienda da un anno ».",
+        "LA RELATIVE AU SUBJONCTIF : quand on cherche une chose qui n'existe pas encore, « che » + subjonctif : « Cerco un lavoro che mi piaccia » ; au passé : « Volevo un lavoro che mi permettesse di creare ».",
+        "« sapere » + infinitif = savoir faire : « So lavorare in squadra ». « essere in grado di » = être capable de.",
+        "Les métiers se disent sans article après « essere » : « Sono sviluppatore », mais « Faccio lo sviluppatore ».",
+      ],
+      tableau: tab(["Ho lavorato vent'anni nel commercio.|J'ai travaillé vingt ans dans le commerce.", "Lavoro qui da un anno.|Je travaille ici depuis un an.", "Cerco un lavoro che mi piaccia.|Je cherche un travail qui me plaise.", "So lavorare in squadra.|Je sais travailler en équipe.", "Sono in grado di gestire un progetto.|Je suis capable de gérer un projet.", "Faccio lo sviluppatore.|Je suis développeur."]),
+    },
+    exercices: [
+      trou("Lavoro in questa azienda ___ un anno.", "Je travaille dans cette entreprise depuis un an.", "da", "per", "fa"),
+      trou("Cerco un lavoro che mi ___.", "Je cherche un travail qui me plaise.", "piaccia", "piace", "piacerà"),
+      trou("So lavorare in ___.", "Je sais travailler en équipe.", "squadra", "stipendio", "mestiere"),
+      trou("Faccio ___ sviluppatore.", "Je suis développeur.", "lo", "uno", "il"),
+      ordre("Quali sono i Suoi punti di forza?", "Quels sont vos points forts ?"),
+      ecoute("Ho cambiato mestiere perché volevo un lavoro che mi permettesse di creare.", "J'ai changé de métier parce que je voulais un travail qui me permette de créer.", "J'ai gardé mon métier parce que j'aime gérer une équipe.", "Je cherche un métier qui me permette de gagner plus."),
+    ],
+  },
+  {
+    id: "b2-08", niveau: "B2", titreIt: "Arrivai, vidi, capii", titre: "Le passé simple : le conjuguer", objectif: "Raconter une histoire au passato remoto.",
+    dialogue: dial([
+      "Mario|Nonna, come conoscesti il nonno?|Mamie, comment as-tu rencontré grand-père ?",
+      "Nonna|Lo vidi per la prima volta a una festa di paese.|Je le vis pour la première fois à une fête de village.",
+      "Mario|E che cosa ti disse?|Et que te dit-il ?",
+      "Nonna|Mi chiese di ballare. Io risposi di no!|Il me demanda de danser. Moi, je répondis non !",
+      "Mario|E poi?|Et ensuite ?",
+      "Nonna|Tornò ogni domenica. Dopo un anno ci sposammo e partimmo per la Francia.|Il revint chaque dimanche. Un an plus tard, nous nous mariâmes et nous partîmes pour la France.",
+    ]),
+    vocabulaire: voc(["vidi|je vis", "dissi|je dis", "chiesi|je demandai", "risposi|je répondis", "presi|je pris", "misi|je mis", "seppi|je sus", "volli|je voulus", "venni|je vins", "scrissi|j'écrivis", "sposarsi|se marier", "ballare|danser", "la festa di paese|la fête de village", "per la prima volta|pour la première fois"]),
+    grammaire: {
+      titre: "Conjuguer le passato remoto",
+      lignes: [
+        "Réguliers : -are → -ai, -asti, -ò, -ammo, -aste, -arono ; -ere → -ei, -esti, -é, -emmo, -este, -erono ; -ire → -ii, -isti, -ì, -immo, -iste, -irono.",
+        "LA RÈGLE 1-3-3 : les irréguliers ne le sont qu'à trois personnes (io, lui, loro) ; les autres restent régulières : « presi, prendesti, prese, prendemmo, prendeste, presero ».",
+        "Il suffit donc de connaître la 1re personne : vidi → vide, videro ; dissi → disse, dissero ; chiesi → chiese, chiesero.",
+        "« essere » : fui, fosti, fu, fummo, foste, furono. « avere » : ebbi, avesti, ebbe, avemmo, aveste, ebbero.",
+        "Dans un récit, il alterne avec l'imparfait comme le passato prossimo : « Pioveva quando arrivai ».",
+      ],
+      tableau: tab(["parlai, parlasti, parlò|je parlai, tu parlas, il parla", "parlammo, parlaste, parlarono|nous parlâmes, vous parlâtes, ils parlèrent", "presi, prendesti, prese|je pris, tu pris, il prit", "prendemmo, prendeste, presero|nous prîmes, vous prîtes, ils prirent", "fui, fosti, fu|je fus, tu fus, il fut", "ebbi, avesti, ebbe|j'eus, tu eus, il eut"]),
+    },
+    exercices: [
+      trou("Lo ___ per la prima volta a una festa.", "Je le vis pour la première fois à une fête.", "vidi", "vedei", "vedo"),
+      trou("Mi ___ di ballare.", "Il me demanda de danser.", "chiese", "chiesi", "chiedé"),
+      trou("Dopo un anno ci ___.", "Un an plus tard, nous nous mariâmes.", "sposammo", "sposarono", "sposaste"),
+      ch("La 2e personne de « presi » est…", "prendesti", "presti", "presesti"),
+      ordre("Tornò ogni domenica.", "Il revint chaque dimanche."),
+      ecoute("Quando arrivarono in Francia, non conoscevano nessuno.", "Quand ils arrivèrent en France, ils ne connaissaient personne.", "Quand ils quittèrent la France, ils connaissaient tout le monde.", "Quand il arriva en France, il connaissait déjà sa femme."),
+    ],
+  },
+  {
+    id: "b2-09", niveau: "B2", titreIt: "Una volta arrivati", titre: "Participe et gérondif composés", objectif: "Raccourcir ses phrases comme à l'écrit.",
+    dialogue: dial([
+      "Mario|Una volta arrivati a Napoli, prendiamo un taxi.|Une fois arrivés à Naples, nous prenons un taxi.",
+      "Moglie|Avendo viaggiato tutta la notte, saremo stanchi.|Ayant voyagé toute la nuit, nous serons fatigués.",
+      "Mario|Finita la colazione, andiamo dallo zio.|Le petit-déjeuner terminé, nous allons chez mon oncle.",
+      "Moglie|Pur essendo stanca, voglio vedere il mare.|Bien que fatiguée, je veux voir la mer.",
+      "Mario|Dopo aver salutato la famiglia, ci andiamo.|Après avoir salué la famille, nous y allons.",
+      "Moglie|Essendo partiti presto, avremo tutto il giorno.|Étant partis tôt, nous aurons toute la journée.",
+    ]),
+    vocabulaire: voc(["una volta arrivati|une fois arrivés", "avendo finito|ayant fini", "essendo partito|étant parti", "dopo aver mangiato|après avoir mangé", "dopo essere uscito|après être sorti", "prima di partire|avant de partir", "pur essendo|bien qu'étant", "detto questo|cela dit", "tutto sommato|tout compte fait", "visto che|vu que", "dato che|étant donné que", "appena arrivato|à peine arrivé", "nonostante tutto|malgré tout", "la colazione|le petit-déjeuner"]),
+    grammaire: {
+      titre: "Les formes qui raccourcissent",
+      lignes: [
+        "Le gérondif composé : « avendo » ou « essendo » + participe : « Avendo finito, sono uscito » (ayant fini, je suis sorti).",
+        "Le participe seul : il s'accorde avec le nom : « Finita la cena, siamo usciti » ; « Arrivati a casa, abbiamo dormito ».",
+        "« dopo » + infinitif passé : « dopo aver mangiato », « dopo essere arrivati ». Jamais « dopo mangiare ».",
+        "« pur » + gérondif = bien que : « Pur sapendolo, non ha detto niente ».",
+        "Ces tournures demandent le MÊME sujet des deux côtés, comme en français.",
+      ],
+      tableau: tab(["Avendo studiato, ho capito.|Ayant étudié, j'ai compris.", "Essendo arrivata tardi, ha perso il treno.|Étant arrivée tard, elle a raté le train.", "Finito il lavoro, torno a casa.|Le travail terminé, je rentre.", "dopo aver letto|après avoir lu", "dopo essere tornati|après être rentrés", "Pur volendo, non posso.|Même en le voulant, je ne peux pas."]),
+    },
+    exercices: [
+      trou("Una volta ___ a Napoli, prendiamo un taxi.", "Une fois arrivés à Naples, nous prenons un taxi.", "arrivati", "arrivando", "arrivare"),
+      trou("___ viaggiato tutta la notte, siamo stanchi.", "Ayant voyagé toute la nuit, nous sommes fatigués.", "Avendo", "Essendo", "Avere"),
+      trou("Dopo ___ salutato la famiglia, andiamo al mare.", "Après avoir salué la famille, nous allons à la mer.", "aver", "avendo", "essere"),
+      trou("___ la colazione, andiamo dallo zio.", "Le petit-déjeuner terminé, nous allons chez mon oncle.", "Finita", "Finito", "Finendo"),
+      ordre("Pur essendo stanca, voglio vedere il mare.", "Bien que fatiguée, je veux voir la mer."),
+      ecoute("Dopo essere tornati a casa, abbiamo dormito dodici ore.", "Après être rentrés à la maison, nous avons dormi douze heures.", "Avant de rentrer à la maison, nous avons dormi deux heures.", "Après avoir dormi, nous sommes rentrés à la maison."),
+    ],
+  },
+  {
+    id: "b2-10", niveau: "B2", titreIt: "C'è molto da fare", titre: "« da » + infinitif et les prépositions fines", objectif: "Dire ce qui est à faire, à quoi sert une chose, depuis quand.",
+    dialogue: dial([
+      "Moglie|Che cosa c'è da fare prima di partire?|Qu'y a-t-il à faire avant de partir ?",
+      "Mario|C'è la casa da pulire e ci sono le valigie da preparare.|Il y a la maison à nettoyer et les valises à préparer.",
+      "Moglie|Hai qualcosa da leggere per il viaggio?|Tu as quelque chose à lire pour le voyage ?",
+      "Mario|Sì, un romanzo facile da capire. E tu, hai preso gli occhiali da sole?|Oui, un roman facile à comprendre. Et toi, tu as pris les lunettes de soleil ?",
+      "Moglie|Sì. Ho una fame da morire, mangiamo?|Oui. J'ai une faim de loup, on mange ?",
+      "Mario|Non c'è niente da mangiare: andiamo dal panettiere.|Il n'y a rien à manger : allons chez le boulanger.",
+    ]),
+    vocabulaire: voc(["da fare|à faire", "qualcosa da bere|quelque chose à boire", "niente da dire|rien à dire", "facile da capire|facile à comprendre", "difficile da trovare|difficile à trouver", "gli occhiali da sole|les lunettes de soleil", "la camera da letto|la chambre à coucher", "il costume da bagno|le maillot de bain", "la macchina da scrivere|la machine à écrire", "una fame da morire|une faim de loup", "da solo|tout seul", "da giovane|quand j'étais jeune", "il romanzo|le roman", "il panettiere|le boulanger"]),
+    grammaire: {
+      titre: "Les mille emplois de « da »",
+      lignes: [
+        "« da » + infinitif = à faire, qui doit être fait : « Ho molto da fare », « un film da vedere ».",
+        "Après « facile », « difficile », « bello » : « facile da dire » (facile à dire).",
+        "L'USAGE d'un objet : « occhiali da sole », « tazza da caffè » (tasse à café). Mais le contenu se dit avec « di » : « una tazza di caffè » (une tasse de café).",
+        "CHEZ quelqu'un : « dal medico », « da Maria », « da me ».",
+        "La conséquence : « una fame da morire », « così stanco da non poter parlare » (fatigué au point de ne pas pouvoir parler).",
+        "Rappels : l'origine (« vengo da Parigi »), la durée (« da due anni »), l'agent du passif (« scritto da Dante »), l'âge de la vie (« da bambino »).",
+      ],
+      tableau: tab(["Ho molto da fare.|J'ai beaucoup à faire.", "Non c'è niente da vedere.|Il n'y a rien à voir.", "È facile da dire.|C'est facile à dire.", "una tazza da tè|une tasse à thé", "una tazza di tè|une tasse de thé", "Vado dal medico.|Je vais chez le médecin."]),
+    },
+    exercices: [
+      trou("C'è la casa ___ pulire.", "Il y a la maison à nettoyer.", "da", "a", "di"),
+      trou("È un romanzo facile ___ capire.", "C'est un roman facile à comprendre.", "da", "a", "per"),
+      ch("« Una tazza da caffè » est…", "une tasse à café (vide ou pleine)", "une tasse pleine de café", "un café sans tasse"),
+      trou("Non c'è niente ___ mangiare.", "Il n'y a rien à manger.", "da", "di", "a"),
+      ordre("Hai qualcosa da leggere per il viaggio?", "Tu as quelque chose à lire pour le voyage ?"),
+      ecoute("Ero così stanco da non riuscire a parlare.", "J'étais fatigué au point de ne pas arriver à parler.", "J'étais fatigué mais j'ai beaucoup parlé.", "Je n'étais pas fatigué et j'avais beaucoup à dire."),
+    ],
+  },
+  {
+    id: "b2-11", niveau: "B2", titreIt: "Il caffè lo pago io", titre: "L'ordre des mots à l'oral", objectif: "Mettre en avant un mot comme le font les Italiens.",
+    dialogue: dial([
+      "Amico|Il conto, per favore.|L'addition, s'il vous plaît.",
+      "Mario|No, il caffè lo pago io!|Non, le café, c'est moi qui le paie !",
+      "Amico|Ma l'ultima volta l'hai pagato tu.|Mais la dernière fois, c'est toi qui l'as payé.",
+      "Mario|Non importa. Di soldi non ne parliamo.|Peu importe. D'argent, n'en parlons pas.",
+      "Amico|A Napoli ci torni quest'estate?|À Naples, tu y retournes cet été ?",
+      "Mario|Certo che ci torno. È lì che è nato mio nonno.|Bien sûr que j'y retourne. C'est là qu'est né mon grand-père.",
+    ]),
+    vocabulaire: voc(["lo pago io|c'est moi qui paie", "l'hai detto tu|c'est toi qui l'as dit", "ci penso io|je m'en occupe", "non importa|peu importe", "il conto|l'addition", "è lì che|c'est là que", "è per questo che|c'est pour cela que", "certo che|bien sûr que", "mica|pas du tout (familier)", "proprio|vraiment, justement", "appunto|justement", "ecco perché|voilà pourquoi", "tocca a me|c'est mon tour", "offro io|c'est moi qui offre"]),
+    grammaire: {
+      titre: "Mettre un mot en relief",
+      lignes: [
+        "LA DISLOCATION : on place en tête ce dont on parle, puis on le reprend par un pronom : « Il caffè lo pago io », « La pasta la cucino io », « A Roma ci vado domani ».",
+        "Avec « di » : reprise par « ne » : « Di soldi non ne ho ».",
+        "LE SUJET À LA FIN porte l'accent : « Pago io » = c'est moi qui paie ; « L'ha detto Maria » = c'est Maria qui l'a dit.",
+        "« è… che » : « È lui che ha telefonato », « È per questo che sono qui ».",
+        "« mica » renforce la négation à l'oral : « Non è mica facile » (ce n'est pas facile du tout) ; « Mica male! » (pas mal du tout !).",
+      ],
+      tableau: tab(["Il pane lo compro io.|Le pain, c'est moi qui l'achète.", "Le chiavi le ho prese io.|Les clés, c'est moi qui les ai prises.", "Di tempo non ne ho.|Du temps, je n'en ai pas.", "Ci penso io.|Je m'en occupe.", "È lei che ha ragione.|C'est elle qui a raison.", "Non è mica vero!|Ce n'est pas vrai du tout !"]),
+    },
+    exercices: [
+      trou("Il caffè ___ pago io.", "Le café, c'est moi qui le paie.", "lo", "la", "ne"),
+      trou("Di soldi non ___ parliamo.", "D'argent, n'en parlons pas.", "ne", "ci", "li"),
+      trou("A Napoli ___ torno quest'estate.", "À Naples, j'y retourne cet été.", "ci", "ne", "la"),
+      trou("Le chiavi ___ ho prese io.", "Les clés, c'est moi qui les ai prises.", "le", "li", "lo"),
+      ordre("È lì che è nato mio nonno.", "C'est là qu'est né mon grand-père."),
+      ecoute("Non ti preoccupare, alla spesa ci penso io.", "Ne t'inquiète pas, les courses, je m'en occupe.", "Ne t'inquiète pas, tu t'occupes des courses.", "Je m'inquiète parce que personne ne fait les courses."),
+    ],
+  },
+  {
+    id: "b2-12", niveau: "B2", titreIt: "Detto fatto", titre: "Proverbes et façons de dire", objectif: "Comprendre les proverbes et les images que les Italiens emploient.",
+    dialogue: dial([
+      "Zio|Hai finito i lavori in casa?|Tu as fini les travaux à la maison ?",
+      "Mario|Non ancora. Tra il dire e il fare c'è di mezzo il mare.|Pas encore. Il y a loin de la parole aux actes.",
+      "Zio|Chi va piano va sano e va lontano.|Qui va lentement va sûrement et va loin.",
+      "Mario|Sì, ma costa un occhio della testa!|Oui, mais ça coûte les yeux de la tête !",
+      "Zio|Meglio tardi che mai. E poi, l'appetito vien mangiando.|Mieux vaut tard que jamais. Et puis, l'appétit vient en mangeant.",
+      "Mario|Hai ragione. Non tutte le ciambelle riescono col buco.|Tu as raison. On ne réussit pas à tous les coups.",
+    ]),
+    vocabulaire: voc(["detto fatto|aussitôt dit, aussitôt fait", "costare un occhio della testa|coûter les yeux de la tête", "essere al verde|être fauché", "avere le mani bucate|être dépensier", "prendere in giro|se moquer de", "non avere peli sulla lingua|ne pas mâcher ses mots", "essere in gamba|être doué, capable", "fare bella figura|faire bonne impression", "fare brutta figura|faire mauvaise impression", "piove sul bagnato|un malheur n'arrive jamais seul", "meglio tardi che mai|mieux vaut tard que jamais", "chi dorme non piglia pesci|l'avenir appartient à ceux qui se lèvent tôt", "il proverbio|le proverbe", "il modo di dire|l'expression"]),
+    grammaire: {
+      titre: "Proverbes et images",
+      lignes: [
+        "Les proverbes commencent souvent par « chi » (celui qui) : « Chi cerca trova », « Chi tardi arriva male alloggia » (les derniers arrivés sont les plus mal servis).",
+        "« fare bella figura » est une idée très italienne : bien se présenter, faire honneur. Son contraire, « fare brutta figura », est ce qu'on veut éviter à tout prix.",
+        "« essere in gamba » se dit d'une personne capable : « È una ragazza in gamba ».",
+        "« Tra il dire e il fare c'è di mezzo il mare » : entre dire et faire, il y a la mer.",
+        "« Non tutte le ciambelle riescono col buco » : tous les beignets ne sortent pas avec leur trou, donc tout ne réussit pas toujours.",
+      ],
+      tableau: tab(["Chi cerca trova.|Qui cherche trouve.", "Chi va piano va sano e va lontano.|Qui va lentement va sûrement et va loin.", "Sono al verde.|Je suis fauché.", "È un ragazzo in gamba.|C'est un garçon capable.", "Mi prendi in giro?|Tu te moques de moi ?", "Ho fatto una brutta figura.|J'ai fait mauvaise impression."]),
+    },
+    exercices: [
+      ch("« Sono al verde » veut dire…", "Je n'ai plus d'argent.", "Je suis à la campagne.", "Je suis en bonne santé."),
+      ch("« È una ragazza in gamba » : elle est…", "capable, douée", "sportive", "blessée à la jambe"),
+      trou("Costa un occhio della ___!", "Ça coûte les yeux de la tête !", "testa", "mano", "gamba"),
+      trou("Meglio tardi che ___.", "Mieux vaut tard que jamais.", "mai", "sempre", "niente"),
+      ordre("Chi va piano va sano e va lontano.", "Qui va lentement va sûrement et va loin."),
+      ecoute("Non ha peli sulla lingua, ma è una persona in gamba.", "Il ne mâche pas ses mots, mais c'est une personne capable.", "Il parle peu, mais il se moque de tout le monde.", "Il est fauché, mais il fait bonne impression."),
     ],
   },
 ];

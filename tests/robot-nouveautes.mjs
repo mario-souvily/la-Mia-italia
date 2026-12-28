@@ -201,7 +201,7 @@ await photo(p, "parent-bilan");
 // ---------- E bis. Cours de l'adulte « Il mio italiano » (ADR-044) : une leçon entière ----------
 await p.locator("[data-lien-adulte]").click();
 await p.waitForSelector("[data-adulte-resume]");
-ok((await p.locator("[data-adulte-lecon]").count()) >= 72 && (await p.locator("[data-adulte-niveau]").count()) === 3, "72 leçons pour l'adulte, en trois niveaux");
+ok((await p.locator("[data-adulte-lecon]").count()) >= 84 && (await p.locator("[data-adulte-niveau]").count()) === 4, "84 leçons pour l'adulte, en quatre niveaux");
 ok((await p.locator("[data-adulte-resume]").innerText()).includes("0 leçon sur"), "aucune leçon faite au départ");
 await photo(p, "adulte-accueil");
 await p.locator("[data-adulte-suivante]").click();
