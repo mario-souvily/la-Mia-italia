@@ -1,4 +1,8 @@
 {
+ "Arrivai, vidi, capii": {
+  "entendu": "arrivai, vidi, capi",
+  "score": 0.97
+ },
  "B come banana.": {
   "entendu": "Bicome banana",
   "score": 0.92
@@ -151,6 +155,10 @@
   "entendu": "Pi come pesce.",
   "score": 0.96
  },
+ "Purché tu venga": {
+  "entendu": "Perché tu venga?",
+  "score": 0.93
+ },
  "Q": {
   "entendu": "",
   "score": 0.0
@@ -187,6 +195,10 @@
   "entendu": "Tu o non non acqua Napoli nel 1930.",
   "score": 0.64
  },
+ "Tuttavia, pertanto, eppure": {
+  "entendu": "Tuttavia, pertanto, è pure.",
+  "score": 0.96
+ },
  "U": {
   "entendu": "Oh!",
   "score": 0.0
@@ -222,6 +234,10 @@
  "coniglietto": {
   "entendu": "con ilietto",
   "score": 0.91
+ },
+ "eppure": {
+  "entendu": "e pure.",
+  "score": 0.83
  },
  "gli": {
   "entendu": "Lì",
@@ -315,6 +331,10 @@
   "entendu": "Bye!",
   "score": 0.0
  },
+ "purché": {
+  "entendu": "Perché?",
+  "score": 0.83
+ },
  "quaranta": {
   "entendu": "40.",
   "score": 0.0
@@ -339,6 +359,10 @@
   "entendu": "T",
   "score": 0.67
  },
+ "tocca a me": {
+  "entendu": "tocchame",
+  "score": 0.78
+ },
  "vecchio": {
   "entendu": "Becchio.",
   "score": 0.86
@@ -350,5 +374,9 @@
  "vi": {
   "entendu": "V",
   "score": 0.67
+ },
+ "volli": {
+  "entendu": "Voli!",
+  "score": 0.89
  }
 }
