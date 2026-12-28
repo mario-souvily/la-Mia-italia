@@ -624,12 +624,22 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Alternative écartée** : supprimer tout l'espagnol (voir ci-dessus).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
 
-## ADR-046 — Icône : la licorne sur le drapeau italien (28/12/2026)
+## ADR-046 — Icône : la licorne sur le drapeau italien (28/12/2026) — REMPLACÉ le soir même par ADR-048
 
 - **Décision** : l'icône de l'appli garde la licorne, sur un fond aux trois bandes du drapeau italien (vert, blanc, rouge). Fait par `scripts/store/icones.py` : icônes Android de toutes les tailles, fond de l'icône adaptative (`drawable/ic_launcher_background.xml`) et `store/icone-512.png`. L'écran de démarrage garde le fond ciel.
 - **Pourquoi** : l'appli d'anglais a la même licorne sur fond ciel. Avec les deux applis sur le même téléphone, on ne pouvait pas les distinguer.
 - **Aussi refaites le 28/12/2026** : la bannière et les 10 captures du Store (`scripts/store/captures.mjs`, à relancer après tout changement visible).
 - **Alternative écartée** : un autre animal (la licorne est le compagnon par défaut et le visage des deux applis).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-048 — Icône « Ciao » sur fond vert (28/12/2026, choix de Mario)
+
+- **Demande de Mario** : « les petits cochons roses sur l'icône, ça ne va pas du tout ». Douze propositions lui ont été montrées (deux planches de six) ; il a rejeté la première planche en entier et choisi la proposition K de la seconde.
+- **Décision** : l'icône est le mot « Ciao » en blanc (Poppins gras italique) sur un fond vert en dégradé, souligné d'un trait vert clair, blanc, rouge. Même dessin pour l'écran de démarrage et pour `store/icone-512.png`. Tout est fait par `scripts/store/icones.py`.
+- **Icône adaptative** : fond vert uni `#008541` (`drawable/ic_launcher_background.xml` et la couleur de `values/`), premier plan transparent avec le mot.
+- **Police** : `store/sources/Poppins-BoldItalic.ttf`, licence SIL OFL. Elle sert à dessiner l'icône, elle n'est pas embarquée dans l'appli.
+- **Ce qui ne change pas** : la licorne reste un compagnon dans l'appli et sur la bannière du Store.
+- **Alternatives écartées par Mario** : bulle « Ciao! », glace, cœur tricolore, chat, pizza, arc-en-ciel, scooter, monument, spaghetti, citron, livre.
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
 
 ## ADR-047 — Cours de l'adulte : ce qui est raté revient à la leçon suivante (28/12/2026, demande de Mario)

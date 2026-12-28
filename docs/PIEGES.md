@@ -238,4 +238,4 @@
 - **Les tableaux de grammaire ne sont pas dits** : « ce, ci », « 21 » ne se lisent pas tels quels.
 - **N'insère pas un exercice au milieu d'une leçon déjà publiée** (ADR-047) : la liste « à revoir » d'un appareil retient le RANG de l'exercice. Ajoute les nouveaux exercices à la fin de `exercices`.
 - **Le robot `robot-nouveautes.mjs` apprend les phrases à remettre en ordre en lisant la correction** : si tu changes le texte « La bonne réponse : … » de `LeconAdulte.tsx`, adapte-le.
-- **Icône (ADR-046)** : le fond de l'icône adaptative est `drawable/ic_launcher_background.xml` (drapeau), plus la couleur de `values/`. Les deux fichiers `mipmap-anydpi-v26/*.xml` sont réécrits par `scripts/store/icones.py`.
+- **Icône (ADR-048)** : « Ciao » sur fond vert, choisie par Mario. Ne remets pas la licorne ni le drapeau sur l'icône. Le fond de l'icône adaptative est `drawable/ic_launcher_background.xml` (vert uni) ET la couleur de `values/ic_launcher_background.xml` : garde les deux du même vert. Le mot doit tenir dans le centre (66 %) du premier plan : n'augmente pas `part` dans `icones.py` sans regarder le résultat rogné.
