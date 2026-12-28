@@ -138,7 +138,7 @@ ok(Object.keys(adapte.enfants).join() === "enfant1,enfant2" && (adapte.famille a
 ok(adapterAuxPlaces(inst, ["alessia", "eleanor", "enfant3", "enfant4"]) === inst, "même édition : rien ne change");
 
 // --- Cours de l'adulte « Il mio italiano » (ADR-044) ---
-ok(LECONS_ADULTE.length >= 36 && LECONS_ADULTE.filter((l) => l.niveau === "A1").length === 24 && new Set(LECONS_ADULTE.map((l) => l.id)).size === LECONS_ADULTE.length, "leçons de l'adulte : identifiants uniques");
+ok(LECONS_ADULTE.length >= 60 && LECONS_ADULTE.filter((l) => l.niveau === "A1").length === 24 && LECONS_ADULTE.filter((l) => l.niveau === "A2").length === 24 && new Set(LECONS_ADULTE.map((l) => l.id)).size === LECONS_ADULTE.length, "leçons de l'adulte : identifiants uniques");
 for (const l of LECONS_ADULTE) {
   ok(new RegExp(`^${l.niveau.toLowerCase()}-\\d\\d$`).test(l.id) && l.titreIt && l.titre && l.objectif, `${l.id} : titres et objectif`);
   ok(l.dialogue.length >= 4 && l.dialogue.every((r) => r.qui && r.it && r.fr), `${l.id} : dialogue complet`);
