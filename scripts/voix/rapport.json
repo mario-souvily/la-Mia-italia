@@ -119,6 +119,10 @@
   "entendu": "Moviamoci!",
   "score": 0.95
  },
+ "Novanta euro a notte, colazione compresa.": {
+  "entendu": "90 euro a notte, colazione compresa.",
+  "score": 0.88
+ },
  "Ottanta euro. Sono in saldo.": {
   "entendu": "80 euro sono in saldo",
   "score": 0.81
@@ -134,6 +138,10 @@
  "Q come quaderno.": {
   "entendu": "Cu come quaderno.",
   "score": 0.9
+ },
+ "Quello rosso? Costa cinquanta euro.": {
+  "entendu": "Quello rosso costa 50 euro.",
+  "score": 0.81
  },
  "Sono tre euro e cinquanta.": {
   "entendu": "Sono 3 euro e 50.",
@@ -179,6 +187,10 @@
   "entendu": "con ilietto",
   "score": 0.91
  },
+ "gli": {
+  "entendu": "Lì",
+  "score": 0.8
+ },
  "gli spaghetti": {
   "entendu": "i spaghetti",
   "score": 0.92
@@ -211,6 +223,10 @@
   "entendu": "I semaforo.",
   "score": 0.95
  },
+ "l'ascensore": {
+  "entendu": "Lasciensore.",
+  "score": 0.91
+ },
  "m|Ho fame!": {
   "entendu": "o fame?",
   "score": 0.92
@@ -222,6 +238,10 @@
  "m|Ho sonno.": {
   "entendu": "o sonno?",
   "score": 0.93
+ },
+ "più": {
+  "entendu": "Chiù.",
+  "score": 0.57
  },
  "poi": {
   "entendu": "Bye!",
@@ -243,6 +263,10 @@
   "entendu": "Cimia",
   "score": 0.83
  },
+ "ti": {
+  "entendu": "T",
+  "score": 0.67
+ },
  "vecchio": {
   "entendu": "Becchio.",
   "score": 0.86
@@ -250,5 +274,9 @@
  "ventuno": {
   "entendu": "Venti uno!",
   "score": 0.88
+ },
+ "vi": {
+  "entendu": "V",
+  "score": 0.67
  }
 }

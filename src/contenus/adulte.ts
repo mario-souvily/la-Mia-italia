@@ -2,7 +2,8 @@
  * adulte.ts — « Il mio italiano » : le cours d'italien pour l'ADULTE (ADR-044). Rien à voir avec l'espace enfant.
  *
  * POUR QUI : le parent (Mario, débutant complet, 5 à 10 minutes par jour). But : un cours complet, de zéro jusqu'à
- * l'autonomie. CE FICHIER CONTIENT LE NIVEAU A1 EN ENTIER (24 leçons). Les niveaux A2 à C1 sont à écrire, sur ce modèle.
+ * l'autonomie. CE FICHIER CONTIENT LE NIVEAU A1 EN ENTIER (24 leçons) ET LA PREMIÈRE MOITIÉ DU NIVEAU A2 (12 leçons).
+ * La fin du A2 et les niveaux B1 à C1 sont à écrire, sur ce modèle.
  * UNE LEÇON = 4 temps, toujours dans cet ordre (LeconAdulte.tsx) :
  *   1. Ascolta : un petit dialogue à écouter, avec sa traduction ;
  *   2. Parole : le vocabulaire de la leçon (10 à 12 mots ou expressions) ;
@@ -30,11 +31,16 @@ export type Exercice =
   /** on ENTEND la phrase italienne (elle n'est pas écrite) et on choisit son sens */
   | { type: "ecoute"; it: string; choix: string[] };
 
+/** Les niveaux écrits. Pour en ajouter un (B1…), ajoute-le ici ET dans NIVEAUX_ADULTE. */
+export type Niveau = "A1" | "A2";
+/** Titre de chaque niveau sur l'accueil du cours, dans l'ordre. */
+export const NIVEAUX_ADULTE: [Niveau, string][] = [["A1", "les bases"], ["A2", "raconter, comparer, voyager"]];
+
 export interface Replique { qui: string; it: string; fr: string }
 export interface MotAdulte { it: string; fr: string }
 export interface LeconAdulte {
   id: string;
-  niveau: "A1";
+  niveau: Niveau;
   titreIt: string;
   titre: string;
   /** ce qu'on sait faire à la fin, en une phrase */
@@ -770,6 +776,372 @@ export const LECONS_ADULTE: LeconAdulte[] = [
       ch("Quel est le participe passé de « prendere » ?", "preso", "prenduto", "prendito"),
       ordre("Siamo tornati alle otto.", "Nous sommes rentrés à huit heures."),
       ecoute("Ho visto un film e ho dormito benissimo.", "J'ai vu un film et j'ai très bien dormi.", "J'ai lu un livre et j'ai très bien dormi.", "J'ai vu un film et j'ai mal dormi."),
+    ],
+  },
+  // ---------- Niveau A2 : raconter, comparer, se débrouiller en voyage ----------
+  {
+    id: "a2-01", niveau: "A2", titreIt: "Da bambino giocavo sempre", titre: "L'imparfait", objectif: "Parler de ses habitudes et de ses souvenirs d'enfance.",
+    dialogue: dial([
+      "Figlia|Papà, com'eri da bambino?|Papa, comment étais-tu quand tu étais petit ?",
+      "Mario|Ero molto vivace. Giocavo sempre a calcio con mio fratello.|J'étais très vif. Je jouais toujours au football avec mon frère.",
+      "Figlia|E dove abitavate?|Et où habitiez-vous ?",
+      "Mario|Abitavamo in una casa piccola, vicino al mare.|Nous habitions dans une petite maison, près de la mer.",
+      "Figlia|Avevi un cane?|Tu avais un chien ?",
+      "Mario|No, ma avevamo due gatti. Dormivano sul mio letto.|Non, mais nous avions deux chats. Ils dormaient sur mon lit.",
+    ]),
+    vocabulaire: voc(["da bambino|quand j'étais petit", "da piccola|quand j'étais petite", "una volta|autrefois", "ogni estate|chaque été", "spesso|souvent", "qualche volta|quelquefois", "il calcio|le football", "giocare|jouer", "il ricordo|le souvenir", "ricordare|se rappeler", "vivace|vif, plein d'énergie", "tranquillo|calme", "la nonna cucinava|grand-mère cuisinait", "mentre|pendant que"]),
+    grammaire: {
+      titre: "L'imperfetto (l'imparfait)",
+      lignes: [
+        "Il sert à décrire le passé et à dire ce qu'on faisait d'habitude, comme l'imparfait français.",
+        "On retire -re de l'infinitif et on ajoute -vo, -vi, -va, -vamo, -vate, -vano : parlare → parlavo ; avere → avevo ; dormire → dormivo.",
+        "« essere » est irrégulier : ero, eri, era, eravamo, eravate, erano.",
+        "Quelques irréguliers : fare → facevo ; dire → dicevo ; bere → bevevo.",
+      ],
+      tableau: tab(["parlavo, parlavi, parlava|je parlais, tu parlais, il parlait", "parlavamo, parlavate, parlavano|nous parlions, vous parliez, ils parlaient", "avevo, avevi, aveva|j'avais, tu avais, il avait", "ero, eri, era|j'étais, tu étais, il était", "eravamo, eravate, erano|nous étions, vous étiez, ils étaient", "facevo, dicevo, bevevo|je faisais, je disais, je buvais"]),
+    },
+    exercices: [
+      trou("Da bambino ___ a calcio ogni giorno.", "Quand j'étais petit, je jouais au football tous les jours.", "giocavo", "gioco", "ho giocato"),
+      trou("Noi ___ vicino al mare.", "Nous habitions près de la mer.", "abitavamo", "abitavate", "abitiamo"),
+      trou("Mia nonna ___ molto gentile.", "Ma grand-mère était très gentille.", "era", "ero", "aveva"),
+      trou("I gatti ___ sul mio letto.", "Les chats dormaient sur mon lit.", "dormivano", "dormiva", "dormono"),
+      ordre("Una volta avevamo due gatti.", "Autrefois, nous avions deux chats."),
+      ecoute("Ogni estate andavamo dai nonni in Italia.", "Chaque été, nous allions chez nos grands-parents en Italie.", "Cet été, nous allons chez nos grands-parents en Italie.", "Chaque été, mes grands-parents venaient en France."),
+    ],
+  },
+  {
+    id: "a2-02", niveau: "A2", titreIt: "Mentre dormivo, è arrivato", titre: "Passé composé ou imparfait ?", objectif: "Choisir entre le passato prossimo et l'imperfetto dans un récit.",
+    dialogue: dial([
+      "Amico|Com'è andato il viaggio?|Comment s'est passé le voyage ?",
+      "Mario|Bene! Faceva bel tempo e il treno era puntuale.|Bien ! Il faisait beau et le train était à l'heure.",
+      "Amico|Che cosa hai fatto sabato?|Qu'as-tu fait samedi ?",
+      "Mario|Ho visitato il centro. Mentre camminavo, ho incontrato un cugino!|J'ai visité le centre. Pendant que je marchais, j'ai rencontré un cousin !",
+      "Amico|Davvero? Non lo sapevi?|Vraiment ? Tu ne le savais pas ?",
+      "Mario|No! Non lo vedevo da dieci anni.|Non ! Je ne le voyais plus depuis dix ans.",
+    ]),
+    vocabulaire: voc(["il viaggio|le voyage", "puntuale|à l'heure", "visitare|visiter", "camminare|marcher", "incontrare|rencontrer", "davvero?|vraiment ?", "all'improvviso|tout à coup", "prima|avant", "dopo|après", "da dieci anni|depuis dix ans", "faceva bel tempo|il faisait beau", "pioveva|il pleuvait", "ero stanco|j'étais fatigué", "è successo|c'est arrivé"]),
+    grammaire: {
+      titre: "Passato prossimo ou imperfetto ?",
+      lignes: [
+        "Le passato prossimo raconte un FAIT terminé, une action précise : « Ieri ho visitato Roma ».",
+        "L'imperfetto décrit le DÉCOR (temps, état, âge) ou une habitude : « Faceva caldo », « Avevo dieci anni », « Andavo spesso al mare ».",
+        "Dans une même phrase : l'action en cours est à l'imperfetto, le fait qui arrive est au passato prossimo : « Mentre dormivo, è arrivato Paolo ».",
+        "C'est la même logique qu'en français entre l'imparfait et le passé composé.",
+      ],
+      tableau: tab(["Ieri ho lavorato.|Hier, j'ai travaillé.", "Lavoravo ogni giorno.|Je travaillais tous les jours.", "Faceva freddo.|Il faisait froid.", "Ho preso il cappotto.|J'ai pris mon manteau.", "Mentre mangiavo, ha telefonato.|Pendant que je mangeais, il a téléphoné.", "Avevo fame e ho mangiato.|J'avais faim et j'ai mangé."]),
+    },
+    exercices: [
+      trou("Ieri ___ il centro di Napoli.", "Hier, j'ai visité le centre de Naples.", "ho visitato", "visitavo", "visito"),
+      trou("Da piccolo ___ spesso al mare.", "Quand j'étais petit, j'allais souvent à la mer.", "andavo", "sono andato", "vado"),
+      trou("Mentre ___, ho incontrato un amico.", "Pendant que je marchais, j'ai rencontré un ami.", "camminavo", "ho camminato", "cammino"),
+      trou("___ bel tempo e siamo usciti.", "Il faisait beau et nous sommes sortis.", "Faceva", "Ha fatto", "Fa"),
+      ordre("Il treno era puntuale.", "Le train était à l'heure."),
+      ecoute("Mentre dormivo, è arrivata mia sorella.", "Pendant que je dormais, ma sœur est arrivée.", "Pendant que ma sœur dormait, je suis arrivé.", "Ma sœur dormait quand je suis parti."),
+    ],
+  },
+  {
+    id: "a2-03", niveau: "A2", titreIt: "Lo prendo!", titre: "Les pronoms : le, la, les", objectif: "Ne pas répéter le nom : lo, la, li, le.",
+    dialogue: dial([
+      "Commessa|Le piace questa giacca?|Cette veste vous plaît ?",
+      "Mario|Sì, la provo subito. E quei pantaloni, li avete in blu?|Oui, je l'essaie tout de suite. Et ce pantalon, vous l'avez en bleu ?",
+      "Commessa|Certo, li porto subito.|Bien sûr, je l'apporte tout de suite.",
+      "Mario|La giacca è perfetta. La prendo.|La veste est parfaite. Je la prends.",
+      "Commessa|E le scarpe?|Et les chaussures ?",
+      "Mario|Non le compro oggi, grazie.|Je ne les achète pas aujourd'hui, merci.",
+    ]),
+    vocabulaire: voc(["lo|le (masculin)", "la|la (féminin)", "li|les (masculin)", "le|les (féminin)", "la giacca|la veste", "i pantaloni|le pantalon", "la camicia|la chemise", "la gonna|la jupe", "il maglione|le pull", "provare|essayer", "portare|porter, apporter", "comprare|acheter", "subito|tout de suite", "perfetto|parfait"]),
+    grammaire: {
+      titre: "Les pronoms compléments directs",
+      lignes: [
+        "Ils remplacent un nom déjà cité : lo (le), la (la), li (les, masculin), le (les, féminin).",
+        "Ils se placent DEVANT le verbe conjugué : « La prendo », « Non li compro ».",
+        "Avec un infinitif, ils se collent à la fin : « Voglio provarla » (ou « La voglio provare »).",
+        "Devant une voyelle ou « h », « lo » et « la » deviennent souvent « l' » : « L'ho visto ».",
+        "« i pantaloni » est un pluriel en italien : on dit donc « li ».",
+      ],
+      tableau: tab(["Prendo il libro. → Lo prendo.|Je prends le livre. → Je le prends.", "Compro la giacca. → La compro.|J'achète la veste. → Je l'achète.", "Vedo i bambini. → Li vedo.|Je vois les enfants. → Je les vois.", "Chiamo le amiche. → Le chiamo.|J'appelle mes amies. → Je les appelle.", "Non lo so.|Je ne le sais pas.", "Voglio vederla.|Je veux la voir."]),
+    },
+    exercices: [
+      trou("La giacca è bella. ___ prendo.", "La veste est jolie. Je la prends.", "La", "Lo", "Le"),
+      trou("I pantaloni? ___ provo subito.", "Le pantalon ? Je l'essaie tout de suite.", "Li", "Lo", "Le"),
+      trou("Le scarpe sono care. Non ___ compro.", "Les chaussures sont chères. Je ne les achète pas.", "le", "li", "la"),
+      trou("Il caffè? ___ bevo senza zucchero.", "Le café ? Je le bois sans sucre.", "Lo", "La", "Li"),
+      ordre("Non le compro oggi.", "Je ne les achète pas aujourd'hui."),
+      ecoute("Mi piace questa camicia, la provo.", "Cette chemise me plaît, je l'essaie.", "Ce pull me plaît, je l'achète.", "Je n'aime pas cette chemise, je ne l'essaie pas."),
+    ],
+  },
+  {
+    id: "a2-04", niveau: "A2", titreIt: "Gli telefono stasera", titre: "Les pronoms : lui, leur, me, te", objectif: "Dire à qui : mi, ti, gli, le, ci, vi.",
+    dialogue: dial([
+      "Moglie|Hai telefonato a tuo padre?|Tu as téléphoné à ton père ?",
+      "Mario|Non ancora. Gli telefono stasera.|Pas encore. Je lui téléphone ce soir.",
+      "Moglie|E a tua madre, che cosa regali?|Et à ta mère, qu'est-ce que tu offres ?",
+      "Mario|Le regalo un libro di cucina. Che ne dici?|Je lui offre un livre de cuisine. Qu'en dis-tu ?",
+      "Moglie|Bella idea. Mi dai una mano con i pacchi?|Bonne idée. Tu me donnes un coup de main avec les paquets ?",
+      "Mario|Certo, ti aiuto subito.|Bien sûr, je t'aide tout de suite.",
+    ]),
+    vocabulaire: voc(["mi|me, à moi", "ti|te, à toi", "gli|lui (à lui), leur", "le|lui (à elle)", "ci|nous, à nous", "vi|vous, à vous", "telefonare a|téléphoner à", "regalare|offrir", "scrivere a|écrire à", "chiedere a|demander à", "rispondere a|répondre à", "il regalo|le cadeau", "il pacco|le paquet", "dare una mano|donner un coup de main"]),
+    grammaire: {
+      titre: "Les pronoms compléments indirects",
+      lignes: [
+        "Ils répondent à la question « à qui ? » : mi, ti, gli (à lui), le (à elle), ci, vi, gli (à eux, à elles).",
+        "Ils se placent devant le verbe : « Gli scrivo » = « Je lui écris ».",
+        "ATTENTION : « à elle » se dit « le », et « à lui » se dit « gli ». Pour vouvoyer : « Le » (« Le telefono domani, signora »).",
+        "Les verbes « telefonare », « rispondere », « chiedere » se construisent avec « a », comme en français.",
+        "« aiutare » et « ringraziare » sont directs : « ti aiuto », « La ringrazio ».",
+      ],
+      tableau: tab(["Mi scrivi?|Tu m'écris ?", "Ti telefono domani.|Je te téléphone demain.", "Gli regalo un libro.|Je lui offre un livre (à lui).", "Le regalo un libro.|Je lui offre un livre (à elle).", "Ci dai una mano?|Tu nous donnes un coup de main ?", "Vi rispondo subito.|Je vous réponds tout de suite."]),
+    },
+    exercices: [
+      trou("Mio padre? ___ telefono stasera.", "Mon père ? Je lui téléphone ce soir.", "Gli", "Le", "Lo"),
+      trou("Mia madre? ___ regalo un libro.", "Ma mère ? Je lui offre un livre.", "Le", "Gli", "La"),
+      trou("___ dai una mano, per favore?", "Tu me donnes un coup de main, s'il te plaît ?", "Mi", "Ti", "Gli"),
+      trou("Bambini, ___ leggo una storia.", "Les enfants, je vous lis une histoire.", "vi", "ci", "gli"),
+      ordre("Ti telefono domani sera.", "Je te téléphone demain soir."),
+      ecoute("Le scrivo una lettera e gli mando una foto.", "Je lui écris une lettre (à elle) et je lui envoie une photo (à lui).", "Je leur écris une lettre et elle m'envoie une photo.", "Il m'écrit une lettre et je lui envoie une photo."),
+    ],
+  },
+  {
+    id: "a2-05", niveau: "A2", titreIt: "L'anno prossimo andrò a Napoli", titre: "Le futur", objectif: "Parler de ses projets au futur.",
+    dialogue: dial([
+      "Cugino|Quando verrete in Italia?|Quand viendrez-vous en Italie ?",
+      "Mario|Verremo l'estate prossima. Resteremo tre settimane.|Nous viendrons l'été prochain. Nous resterons trois semaines.",
+      "Cugino|Che bello! Dove dormirete?|Super ! Où dormirez-vous ?",
+      "Mario|Prenderemo una casa in affitto. Le bambine saranno felici.|Nous louerons une maison. Les petites seront heureuses.",
+      "Cugino|Vi farò vedere il paese dei nonni.|Je vous ferai voir le village des grands-parents.",
+      "Mario|Grazie! Sarà un viaggio bellissimo.|Merci ! Ce sera un très beau voyage.",
+    ]),
+    vocabulaire: voc(["l'anno prossimo|l'année prochaine", "l'estate prossima|l'été prochain", "tra un mese|dans un mois", "dopodomani|après-demain", "restare|rester", "il paese|le village, le pays", "in affitto|en location", "felice|heureux", "il progetto|le projet", "sperare|espérer", "forse|peut-être", "sicuramente|sûrement", "bellissimo|très beau", "prima o poi|tôt ou tard"]),
+    grammaire: {
+      titre: "Le futuro semplice (futur simple)",
+      lignes: [
+        "Terminaisons : -ò, -ai, -à, -emo, -ete, -anno, ajoutées à l'infinitif sans son -e final.",
+        "Les verbes en -are changent le « a » en « e » : parlare → parlerò ; restare → resterò. Les autres : prendere → prenderò ; dormire → dormirò.",
+        "Irréguliers courants : essere → sarò ; avere → avrò ; andare → andrò ; fare → farò ; venire → verrò ; potere → potrò ; dovere → dovrò ; vedere → vedrò.",
+        "Dans la langue de tous les jours, on emploie souvent le présent pour un futur proche : « Domani vado a Roma ».",
+      ],
+      tableau: tab(["parlerò, parlerai, parlerà|je parlerai, tu parleras, il parlera", "parleremo, parlerete, parleranno|nous parlerons, vous parlerez, ils parleront", "sarò, sarai, sarà|je serai, tu seras, il sera", "avrò, avrai, avrà|j'aurai, tu auras, il aura", "andrò, farò, verrò|j'irai, je ferai, je viendrai", "potrò, dovrò, vedrò|je pourrai, je devrai, je verrai"]),
+    },
+    exercices: [
+      trou("L'anno prossimo ___ a Napoli.", "L'année prochaine, j'irai à Naples.", "andrò", "andavo", "vado"),
+      trou("Noi ___ tre settimane.", "Nous resterons trois semaines.", "resteremo", "resterete", "restiamo"),
+      trou("Le bambine ___ felici.", "Les petites filles seront heureuses.", "saranno", "sarà", "erano"),
+      trou("Domani ___ molto freddo.", "Demain, il fera très froid.", "farà", "faceva", "ha fatto"),
+      ordre("Sarà un viaggio bellissimo.", "Ce sera un très beau voyage."),
+      ecoute("Tra un mese verremo in Italia e vedremo i nonni.", "Dans un mois, nous viendrons en Italie et nous verrons les grands-parents.", "Il y a un mois, nous sommes venus en Italie et nous avons vu les grands-parents.", "Dans un an, nous irons en Italie avec les grands-parents."),
+    ],
+  },
+  {
+    id: "a2-06", niveau: "A2", titreIt: "Più bello, bellissimo", titre: "Comparer", objectif: "Comparer deux choses et dire « le plus », « très ».",
+    dialogue: dial([
+      "Agente|Ho due appartamenti. Il primo è più grande del secondo.|J'ai deux appartements. Le premier est plus grand que le second.",
+      "Mario|E il prezzo?|Et le prix ?",
+      "Agente|Il secondo è meno caro, ma è più lontano dal centro.|Le second est moins cher, mais il est plus loin du centre.",
+      "Mario|Qual è il più luminoso?|Lequel est le plus lumineux ?",
+      "Agente|Il primo. Ha una vista bellissima.|Le premier. Il a une vue magnifique.",
+      "Mario|Allora preferisco il primo: è il migliore.|Alors je préfère le premier : c'est le meilleur.",
+    ]),
+    vocabulaire: voc(["più|plus", "meno|moins", "come|comme, aussi… que", "migliore|meilleur", "peggiore|pire", "meglio|mieux", "il prezzo|le prix", "la vista|la vue", "luminoso|lumineux", "comodo|confortable, pratique", "rumoroso|bruyant", "economico|bon marché", "il più grande|le plus grand", "troppo|trop"]),
+    grammaire: {
+      titre: "Le comparatif et le superlatif",
+      lignes: [
+        "« più… di » = plus… que ; « meno… di » = moins… que : « Roma è più grande di Napoli ». « di » se soude à l'article : « del », « della ».",
+        "« (così)… come » = aussi… que : « È alto come suo padre ».",
+        "Le plus… : article + più : « il più bello », « la più cara ».",
+        "Très… : on remplace la dernière voyelle par -issimo : bello → bellissimo ; cara → carissima.",
+        "Irréguliers : buono → migliore (meilleur) ; cattivo → peggiore (pire) ; bene → meglio (mieux).",
+      ],
+      tableau: tab(["più grande di|plus grand que", "meno caro di|moins cher que", "alto come me|aussi grand que moi", "il più bello|le plus beau", "bellissimo|très beau", "il migliore|le meilleur"]),
+    },
+    exercices: [
+      trou("Roma è ___ grande di Napoli.", "Rome est plus grande que Naples.", "più", "meno", "come"),
+      trou("Questo appartamento è meno caro ___ primo.", "Cet appartement est moins cher que le premier.", "del", "che", "come"),
+      trou("È il ristorante ___ della città.", "C'est le meilleur restaurant de la ville.", "migliore", "meglio", "più buono che"),
+      ch("Comment dit-on « très belle » en un mot ?", "bellissima", "più bella", "bellona"),
+      ordre("Il secondo è più lontano dal centro.", "Le second est plus loin du centre."),
+      ecoute("Mia figlia è alta come me.", "Ma fille est aussi grande que moi.", "Ma fille est plus grande que moi.", "Ma fille est moins grande que moi."),
+    ],
+  },
+  {
+    id: "a2-07", niveau: "A2", titreIt: "Vorrei, potrebbe…", titre: "Le conditionnel de politesse", objectif: "Demander poliment et exprimer un souhait.",
+    dialogue: dial([
+      "Mario|Buongiorno. Vorrei prenotare una camera per due notti.|Bonjour. Je voudrais réserver une chambre pour deux nuits.",
+      "Receptionist|Certo. Preferirebbe una camera con vista sul mare?|Bien sûr. Préféreriez-vous une chambre avec vue sur la mer ?",
+      "Mario|Sì, mi piacerebbe molto. Quanto costerebbe?|Oui, cela me plairait beaucoup. Combien cela coûterait-il ?",
+      "Receptionist|Novanta euro a notte, colazione compresa.|Quatre-vingt-dix euros la nuit, petit déjeuner compris.",
+      "Mario|Perfetto. Potrebbe svegliarmi alle sette?|Parfait. Pourriez-vous me réveiller à sept heures ?",
+      "Receptionist|Senz'altro. Mi dà un documento, per favore?|Sans faute. Vous me donnez une pièce d'identité, s'il vous plaît ?",
+    ]),
+    vocabulaire: voc(["vorrei|je voudrais", "potrei|je pourrais", "dovrei|je devrais", "mi piacerebbe|j'aimerais", "sarebbe|ce serait", "potrebbe…?|pourriez-vous… ?", "la camera|la chambre", "la notte|la nuit", "compreso|compris", "il documento|la pièce d'identité", "senz'altro|sans faute, bien sûr", "la chiave|la clé", "il piano|l'étage", "l'ascensore|l'ascenseur"]),
+    grammaire: {
+      titre: "Le condizionale presente (conditionnel présent)",
+      lignes: [
+        "Il sert à demander poliment, à exprimer un souhait ou à donner un conseil.",
+        "Même radical que le futur, avec les terminaisons -ei, -esti, -ebbe, -emmo, -este, -ebbero : parlerò → parlerei.",
+        "Mêmes irréguliers qu'au futur : essere → sarei ; avere → avrei ; volere → vorrei ; potere → potrei ; dovere → dovrei ; fare → farei.",
+        "« Dovresti riposarti » = « Tu devrais te reposer » : c'est la façon courante de donner un conseil.",
+      ],
+      tableau: tab(["vorrei, vorresti, vorrebbe|je voudrais, tu voudrais, il voudrait", "vorremmo, vorreste, vorrebbero|nous voudrions, vous voudriez, ils voudraient", "potrei, potresti, potrebbe|je pourrais, tu pourrais, il pourrait", "dovrei, dovresti, dovrebbe|je devrais, tu devrais, il devrait", "sarei, avrei, farei|je serais, j'aurais, je ferais", "mi piacerebbe|j'aimerais"]),
+    },
+    exercices: [
+      trou("___ prenotare una camera, per favore.", "Je voudrais réserver une chambre, s'il vous plaît.", "Vorrei", "Voglio", "Vorrò"),
+      trou("Scusi, ___ ripetere?", "Excusez-moi, pourriez-vous répéter ?", "potrebbe", "potrà", "poteva"),
+      trou("Mi ___ visitare la Sicilia.", "J'aimerais visiter la Sicile.", "piacerebbe", "piace", "piacerà"),
+      trou("Sei stanco: ___ riposarti.", "Tu es fatigué : tu devrais te reposer.", "dovresti", "dovrai", "dovevi"),
+      ordre("Quanto costerebbe una camera?", "Combien coûterait une chambre ?"),
+      ecoute("Vorremmo una camera con vista sul mare.", "Nous voudrions une chambre avec vue sur la mer.", "Je voudrais une chambre avec vue sur le jardin.", "Nous avons une chambre avec vue sur la mer."),
+    ],
+  },
+  {
+    id: "a2-08", niveau: "A2", titreIt: "Ci vado, ne prendo due", titre: "Les petits mots « ci » et « ne »", objectif: "Dire « y » et « en » : ci vado, ne voglio.",
+    dialogue: dial([
+      "Fruttivendolo|Buongiorno! Vuole delle mele?|Bonjour ! Vous voulez des pommes ?",
+      "Mario|Sì, ne prendo un chilo.|Oui, j'en prends un kilo.",
+      "Fruttivendolo|E pomodori? Ne ho di bellissimi.|Et des tomates ? J'en ai de très belles.",
+      "Mario|No grazie, ne ho ancora a casa.|Non merci, j'en ai encore à la maison.",
+      "Fruttivendolo|Va spesso al mercato?|Vous allez souvent au marché ?",
+      "Mario|Ci vado ogni sabato. Ci vengo con le mie figlie.|J'y vais chaque samedi. J'y viens avec mes filles.",
+    ]),
+    vocabulaire: voc(["ci|y (là)", "ne|en", "un chilo|un kilo", "mezzo chilo|une livre (un demi-kilo)", "un etto|cent grammes", "un litro|un litre", "il mercato|le marché", "il fruttivendolo|le marchand de fruits et légumes", "ancora|encore", "abbastanza|assez", "qualche|quelques", "nessuno|aucun, personne", "ci penso io|je m'en occupe", "non ne ho|je n'en ai pas"]),
+    grammaire: {
+      titre: "« ci » (y) et « ne » (en)",
+      lignes: [
+        "« ci » remplace un lieu : « Vai a Roma? — Sì, ci vado domani ». C'est le « y » français.",
+        "« ne » remplace une quantité ou « di + quelque chose » : « Quante mele vuoi? — Ne voglio tre ». C'est le « en » français.",
+        "Les deux se placent devant le verbe : « Non ci vado », « Non ne voglio ».",
+        "« ci » sert aussi dans « c'è / ci sono » et dans « ci penso » (j'y pense), « ci credo » (j'y crois).",
+        "Pour « du, de la, des » : « del pane », « della frutta », « delle mele ».",
+      ],
+      tableau: tab(["Ci vado domani.|J'y vais demain.", "Non ci vengo.|Je n'y viens pas.", "Ne prendo due.|J'en prends deux.", "Non ne ho.|Je n'en ai pas.", "Ne parliamo dopo.|Nous en parlons après.", "Ci penso io.|Je m'en occupe."]),
+    },
+    exercices: [
+      trou("Quante mele vuole? — ___ prendo tre.", "Combien de pommes voulez-vous ? — J'en prends trois.", "Ne", "Ci", "Le"),
+      trou("Vai al mercato? — Sì, ___ vado ogni sabato.", "Tu vas au marché ? — Oui, j'y vais chaque samedi.", "ci", "ne", "lo"),
+      trou("Hai dei pomodori? — No, non ___ ho.", "Tu as des tomates ? — Non, je n'en ai pas.", "ne", "ci", "li"),
+      trou("Vorrei ___ pane, per favore.", "Je voudrais du pain, s'il vous plaît.", "del", "di", "della"),
+      ordre("Ci vado con le mie figlie.", "J'y vais avec mes filles."),
+      ecoute("Ne prendo mezzo chilo, grazie.", "J'en prends une livre, merci.", "J'en prends un kilo, merci.", "Je n'en prends pas, merci."),
+    ],
+  },
+  {
+    id: "a2-09", niveau: "A2", titreIt: "Questo o quello?", titre: "Faire des achats : questo, quello", objectif: "Montrer, choisir une taille et une couleur dans un magasin.",
+    dialogue: dial([
+      "Mario|Scusi, quanto costa quel maglione in vetrina?|Excusez-moi, combien coûte ce pull en vitrine ?",
+      "Commessa|Quello rosso? Costa cinquanta euro.|Le rouge ? Il coûte cinquante euros.",
+      "Mario|Che taglia è? Io porto la media.|C'est quelle taille ? Je fais du M.",
+      "Commessa|Questa è una media. Vuole provarlo?|Celui-ci est un M. Vous voulez l'essayer ?",
+      "Mario|Sì, grazie. Dov'è il camerino?|Oui, merci. Où est la cabine d'essayage ?",
+      "Mario|Mi sta un po' stretto. Avete una taglia più grande?|Il me serre un peu. Vous avez une taille au-dessus ?",
+    ]),
+    vocabulaire: voc(["questo|ce… -ci, celui-ci", "quello|ce… -là, celui-là", "la taglia|la taille (vêtement)", "il numero|la pointure", "la vetrina|la vitrine", "il camerino|la cabine d'essayage", "stretto|serré, étroit", "largo|large", "lungo|long", "corto|court", "lo sconto|la réduction", "il colore|la couleur", "mi sta bene|ça me va bien", "la cassa|la caisse"]),
+    grammaire: {
+      titre: "Les démonstratifs « questo » et « quello »",
+      lignes: [
+        "« questo » montre ce qui est PRÈS : questo, questa, questi, queste.",
+        "« quello » montre ce qui est LOIN. Devant un nom, il se comporte comme l'article défini : quel libro, quello zaino, quell'amico, quella casa, quei libri, quegli amici, quelle case.",
+        "Seuls (sans nom), ils signifient « celui-ci », « celui-là » : « Preferisco quello ».",
+        "« Mi sta bene » = « ça me va bien » ; « Mi sta stretto » = « ça me serre ».",
+      ],
+      tableau: tab(["questo maglione|ce pull-ci", "questa giacca|cette veste-ci", "quel maglione|ce pull-là", "quella giacca|cette veste-là", "quei pantaloni|ce pantalon-là", "quelle scarpe|ces chaussures-là"]),
+    },
+    exercices: [
+      trou("Quanto costa ___ maglione in vetrina?", "Combien coûte ce pull-là, en vitrine ?", "quel", "quello", "quella"),
+      trou("___ scarpe sono troppo strette.", "Ces chaussures-ci sont trop serrées.", "Queste", "Questi", "Questa"),
+      trou("Preferisco ___ pantaloni neri.", "Je préfère ce pantalon noir, là-bas.", "quei", "quelli", "quel"),
+      ch("Le vêtement est trop petit. Que dis-tu ?", "Mi sta stretto.", "Mi sta bene.", "È in saldo."),
+      ordre("Avete una taglia più grande?", "Vous avez une taille au-dessus ?"),
+      ecoute("Questa giacca mi sta bene, la prendo.", "Cette veste me va bien, je la prends.", "Cette veste me serre, je ne la prends pas.", "Ce pull me va bien, je le prends."),
+    ],
+  },
+  {
+    id: "a2-10", niveau: "A2", titreIt: "Mi fa male la testa", titre: "La santé : chez le médecin", objectif: "Dire où l'on a mal et comprendre un conseil du médecin.",
+    dialogue: dial([
+      "Dottoressa|Buongiorno. Che cosa si sente?|Bonjour. Que ressentez-vous ?",
+      "Mario|Mi fa male la gola e ho un po' di febbre.|J'ai mal à la gorge et j'ai un peu de fièvre.",
+      "Dottoressa|Da quanto tempo?|Depuis combien de temps ?",
+      "Mario|Da tre giorni. Ho anche la tosse.|Depuis trois jours. J'ai aussi de la toux.",
+      "Dottoressa|Deve riposare e bere molto. Prenda questo sciroppo due volte al giorno.|Vous devez vous reposer et boire beaucoup. Prenez ce sirop deux fois par jour.",
+      "Mario|Grazie, dottoressa. Dov'è la farmacia più vicina?|Merci, docteur. Où est la pharmacie la plus proche ?",
+    ]),
+    vocabulaire: voc(["mi fa male|j'ai mal à (une chose)", "mi fanno male|j'ai mal à (plusieurs choses)", "la testa|la tête", "la gola|la gorge", "la pancia|le ventre", "la schiena|le dos", "il dente|la dent", "la febbre|la fièvre", "la tosse|la toux", "il raffreddore|le rhume", "la medicina|le médicament", "la ricetta|l'ordonnance", "stare male|aller mal", "guarire|guérir", "da tre giorni|depuis trois jours"]),
+    grammaire: {
+      titre: "Dire qu'on a mal",
+      lignes: [
+        "« Mi fa male » + une chose au singulier ; « Mi fanno male » + plusieurs choses : « Mi fa male la testa », « Mi fanno male i denti ». Comme « piacere ».",
+        "On peut aussi dire « Ho mal di testa », « Ho mal di gola », « Ho mal di pancia ».",
+        "Devant une partie du corps, on met l'article, pas le possessif : « Mi fa male LA schiena ».",
+        "« da » + durée = depuis : « da tre giorni ». Le verbe reste au présent : « Sto male da ieri ».",
+      ],
+      tableau: tab(["Mi fa male la testa.|J'ai mal à la tête.", "Mi fanno male i piedi.|J'ai mal aux pieds.", "Ho mal di gola.|J'ai mal à la gorge.", "Ho la febbre.|J'ai de la fièvre.", "Sto male da ieri.|Je vais mal depuis hier.", "Ho bisogno di un medico.|J'ai besoin d'un médecin."]),
+    },
+    exercices: [
+      trou("Mi ___ male la gola.", "J'ai mal à la gorge.", "fa", "fanno", "ho"),
+      trou("Mi ___ male i denti.", "J'ai mal aux dents.", "fanno", "fa", "sono"),
+      trou("Sto male ___ tre giorni.", "Je vais mal depuis trois jours.", "da", "per", "di"),
+      trou("Ho mal ___ testa.", "J'ai mal à la tête.", "di", "a", "da"),
+      ordre("Dov'è la farmacia più vicina?", "Où est la pharmacie la plus proche ?"),
+      ecoute("Ho la febbre e mi fa male la schiena.", "J'ai de la fièvre et j'ai mal au dos.", "J'ai de la toux et j'ai mal à la tête.", "J'ai de la fièvre et j'ai mal au ventre."),
+    ],
+  },
+  {
+    id: "a2-11", niveau: "A2", titreIt: "Sto imparando l'italiano", titre: "Être en train de", objectif: "Dire ce qu'on est en train de faire, ou sur le point de faire.",
+    dialogue: dial([
+      "Zia|Pronto, Mario? Che cosa stai facendo?|Allô, Mario ? Qu'es-tu en train de faire ?",
+      "Mario|Sto cucinando. Le bambine stanno guardando un cartone.|Je suis en train de cuisiner. Les petites regardent un dessin animé.",
+      "Zia|Disturbo?|Je dérange ?",
+      "Mario|No, no. Sto imparando l'italiano, sai?|Non, non. J'apprends l'italien, tu sais ?",
+      "Zia|Bravissimo! Stai parlando molto bene.|Bravo ! Tu parles très bien.",
+      "Mario|Grazie! Scusa, sto per uscire. Ti richiamo più tardi.|Merci ! Excuse-moi, je suis sur le point de sortir. Je te rappelle plus tard.",
+    ]),
+    vocabulaire: voc(["pronto?|allô ?", "sto facendo|je suis en train de faire", "sto per uscire|je suis sur le point de sortir", "cucinare|cuisiner", "imparare|apprendre", "uscire|sortir", "disturbare|déranger", "richiamare|rappeler", "il cartone|le dessin animé", "in questo momento|en ce moment", "più tardi|plus tard", "un attimo|un instant", "occupato|occupé", "libero|libre"]),
+    grammaire: {
+      titre: "« stare » + gérondif, et « stare per »",
+      lignes: [
+        "Pour une action en cours : « stare » au présent + le gérondif. C'est le « être en train de » français.",
+        "Gérondif : -are → -ando (parlando) ; -ere et -ire → -endo (leggendo, dormendo).",
+        "Irréguliers : fare → facendo ; dire → dicendo ; bere → bevendo.",
+        "« stare per » + infinitif = être sur le point de : « Sto per partire ».",
+        "Au téléphone, on répond « Pronto? ».",
+      ],
+      tableau: tab(["sto parlando|je suis en train de parler", "stai leggendo|tu es en train de lire", "sta dormendo|il est en train de dormir", "stiamo mangiando|nous sommes en train de manger", "stanno facendo|ils sont en train de faire", "sto per partire|je suis sur le point de partir"]),
+    },
+    exercices: [
+      trou("Che cosa stai ___?", "Qu'es-tu en train de faire ?", "facendo", "fare", "fatto"),
+      trou("Le bambine stanno ___.", "Les petites filles sont en train de dormir.", "dormendo", "dormando", "dormire"),
+      trou("Io ___ cucinando.", "Je suis en train de cuisiner.", "sto", "sono", "ho"),
+      trou("Sto ___ uscire.", "Je suis sur le point de sortir.", "per", "a", "di"),
+      ordre("Sto imparando l'italiano.", "Je suis en train d'apprendre l'italien."),
+      ecoute("In questo momento stiamo mangiando, ti richiamo più tardi.", "En ce moment nous sommes en train de manger, je te rappelle plus tard.", "En ce moment je suis en train de travailler, rappelle-moi plus tard.", "Nous avons mangé, je te rappelle tout de suite."),
+    ],
+  },
+  {
+    id: "a2-12", niveau: "A2", titreIt: "Il treno che parte alle nove", titre: "En voyage : « che » et « cui »", objectif: "Acheter un billet et relier deux phrases avec « che ».",
+    dialogue: dial([
+      "Mario|Buongiorno. Un biglietto per Roma, per favore.|Bonjour. Un billet pour Rome, s'il vous plaît.",
+      "Impiegato|Solo andata o andata e ritorno?|Aller simple ou aller-retour ?",
+      "Mario|Andata e ritorno. Il treno che parte alle nove è diretto?|Aller-retour. Le train qui part à neuf heures est direct ?",
+      "Impiegato|No, deve cambiare a Bologna. Quello che parte alle dieci è diretto.|Non, vous devez changer à Bologne. Celui qui part à dix heures est direct.",
+      "Mario|Allora prendo quello. Da quale binario parte?|Alors je prends celui-là. De quelle voie part-il ?",
+      "Impiegato|Dal binario tre. Ecco il biglietto che ha chiesto.|De la voie trois. Voici le billet que vous avez demandé.",
+    ]),
+    vocabulaire: voc(["il biglietto|le billet", "solo andata|aller simple", "andata e ritorno|aller-retour", "il binario|la voie, le quai", "diretto|direct", "cambiare|changer", "la coincidenza|la correspondance", "il ritardo|le retard", "la partenza|le départ", "l'arrivo|l'arrivée", "il posto|la place", "la valigia|la valise", "che|qui, que", "la città in cui abito|la ville où j'habite"]),
+    grammaire: {
+      titre: "Les relatifs « che » et « cui »",
+      lignes: [
+        "« che » veut dire à la fois « qui » et « que », et ne change jamais : « il treno che parte » (qui part), « il biglietto che compro » (que j'achète).",
+        "Après une préposition, on emploie « cui » : « la città in cui abito » (où j'habite), « l'amico con cui viaggio » (avec qui je voyage), « il motivo per cui studio » (pour lequel j'étudie).",
+        "« quello che » = celui qui, ce que : « Quello che parte alle dieci », « Non capisco quello che dici ».",
+        "Contrairement au français, « che » ne s'élide pas devant une voyelle.",
+      ],
+      tableau: tab(["il treno che parte|le train qui part", "il libro che leggo|le livre que je lis", "la città in cui abito|la ville où j'habite", "l'amico con cui viaggio|l'ami avec qui je voyage", "quello che voglio|ce que je veux", "la ragione per cui studio|la raison pour laquelle j'étudie"]),
+    },
+    exercices: [
+      trou("Il treno ___ parte alle nove è diretto.", "Le train qui part à neuf heures est direct.", "che", "cui", "chi"),
+      trou("È la città in ___ abita mio padre.", "C'est la ville où habite mon père.", "cui", "che", "quale"),
+      trou("Ecco il biglietto ___ ha chiesto.", "Voici le billet que vous avez demandé.", "che", "cui", "di"),
+      ch("« Andata e ritorno » veut dire…", "aller-retour", "aller simple", "correspondance"),
+      ordre("Da quale binario parte il treno?", "De quelle voie part le train ?"),
+      ecoute("Il treno per Roma parte dal binario tre con dieci minuti di ritardo.", "Le train pour Rome part de la voie trois avec dix minutes de retard.", "Le train pour Rome arrive voie dix avec trois minutes de retard.", "Le train de Rome part de la voie trois à dix heures."),
     ],
   },
 ];

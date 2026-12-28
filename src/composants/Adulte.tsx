@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BoutonRetour } from "@/composants/BoutonRetour";
-import { LECONS_ADULTE } from "@/contenus/adulte";
+import { LECONS_ADULTE, NIVEAUX_ADULTE } from "@/contenus/adulte";
 import { aujourdhui, lireAdulte, surChangement, type ProgresAdulte } from "@/donnees/stockage";
 
 /** Nombre de jours de suite jusqu'à aujourd'hui (ou hier : la série n'est pas perdue tant que le jour n'est pas fini). */
@@ -50,7 +50,7 @@ export function Adulte() {
 
       <section data-adulte-resume className="w-full bg-white rounded-[30px] p-5 flex flex-col gap-3 shadow-[0_6px_0_#CFE3F5]">
         <p className="text-[17px]">
-          <b>{faites}</b> leçon{faites > 1 ? "s" : ""} sur {LECONS_ADULTE.length} · niveau A1 · 🔥 <b>{serie}</b> jour{serie > 1 ? "s" : ""} de suite
+          <b>{faites}</b> leçon{faites > 1 ? "s" : ""} sur {LECONS_ADULTE.length} · 🔥 <b>{serie}</b> jour{serie > 1 ? "s" : ""} de suite
         </p>
         {p && p.aRevoir.length > 0 && <p data-adulte-a-revoir className="text-[16px] text-[#3D5A78]">🔁 <b>{p.aRevoir.length}</b> exercice{p.aRevoir.length > 1 ? "s" : ""} à revoir : ils passeront au début de ta prochaine leçon.</p>}
         {suivante ? (
@@ -63,20 +63,24 @@ export function Adulte() {
       </section>
 
       <section className="w-full flex flex-col gap-3">
-        <h2 className="titre text-[22px] text-encre">Niveau A1 · les bases</h2>
-        {LECONS_ADULTE.map((l, i) => {
-          const fait = p?.lecons[l.id];
-          return (
-            <Link key={l.id} href={`/adulte/${l.id}/`} data-adulte-lecon={l.id} className="w-full bg-white rounded-[24px] p-4 flex items-center gap-4 shadow-[0_5px_0_#CFE3F5] active:translate-y-1">
-              <span className={`titre w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-[20px] text-white ${fait ? "bg-feuille" : "bg-[#5AA9F5]"}`}>{fait ? "✓" : i + 1}</span>
-              <span className="flex-1 min-w-0">
-                <span className="titre block text-[20px] text-encre leading-tight">{l.titreIt}</span>
-                <span className="block text-[15px] text-[#3D5A78]">{l.titre}{fait ? ` · meilleur score : ${fait.score} %` : ""}</span>
-              </span>
-            </Link>
-          );
-        })}
-        <p className="text-[15px] text-[#3D5A78]">Le niveau A1 est complet. Les niveaux A2 à C1 ne sont pas encore écrits.</p>
+        {NIVEAUX_ADULTE.map(([niveau, sousTitre]) => (
+          <div key={niveau} data-adulte-niveau={niveau} className="flex flex-col gap-3">
+            <h2 className="titre text-[22px] text-encre mt-2">Niveau {niveau} · {sousTitre}</h2>
+            {LECONS_ADULTE.filter((l) => l.niveau === niveau).map((l) => {
+              const fait = p?.lecons[l.id];
+              return (
+                <Link key={l.id} href={`/adulte/${l.id}/`} data-adulte-lecon={l.id} className="w-full bg-white rounded-[24px] p-4 flex items-center gap-4 shadow-[0_5px_0_#CFE3F5] active:translate-y-1">
+                  <span className={`titre w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-[20px] text-white ${fait ? "bg-feuille" : "bg-[#5AA9F5]"}`}>{fait ? "✓" : LECONS_ADULTE.indexOf(l) + 1}</span>
+                  <span className="flex-1 min-w-0">
+                    <span className="titre block text-[20px] text-encre leading-tight">{l.titreIt}</span>
+                    <span className="block text-[15px] text-[#3D5A78]">{l.titre}{fait ? ` · meilleur score : ${fait.score} %` : ""}</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        ))}
+        <p className="text-[15px] text-[#3D5A78]">Le niveau A1 est complet, le niveau A2 est à moitié écrit. La suite (fin du A2, puis B1 à C1) n’est pas encore écrite.</p>
       </section>
     </main>
   );
