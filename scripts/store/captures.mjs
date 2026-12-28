@@ -17,7 +17,7 @@ const graine = {
   "lmi.reglages.enfant2": { niveau: "grand", maj: 1 },
   "lmi.reglages": { tutorielVu: true }, // sinon le tutoriel du parent couvre l'accueil
   "lmi.reglages.enfant1": { niveau: "petit", toutOuvert: true, maj: 1 }, // tous les niveaux ouverts, pour montrer les dialogues et l'écriture
-  "lmi.progres.enfant1": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { red: { ok: 4, ko: 0 }, cat: { ok: 3, ko: 0 } }, jours: [], bonus: 14, achats: ["a-bow", "m-window", "m-plant", "m-teddy", "m-sofa"], tenue: { liste: ["a-bow"], maj: 1 } },
+  "lmi.progres.enfant1": { lecons: Object.fromEntries(LECONS.map((l) => [l, 3])), mots: { rosso: { ok: 4, ko: 0 }, gatto: { ok: 3, ko: 0 } }, jours: [], bonus: 14, achats: ["a-bow", "m-window", "m-plant", "m-teddy", "m-sofa"], tenue: { liste: ["a-bow"], maj: 1 } },
 };
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const p = await (await b.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true })).newPage();
@@ -54,8 +54,8 @@ await g.evaluate(([licorne, chat, tortue]) => {
   document.body.innerHTML = `
     <div style="width:1024px;height:500px;background:linear-gradient(160deg,#BFE6FB,#EAF6FF);display:flex;align-items:center;padding:0 56px;gap:24px;overflow:hidden;position:relative">
       <div style="flex:1;display:flex;flex-direction:column;gap:14px">
-        <div class="titre" style="font-size:66px;line-height:1.02;color:#123A63">My Little<br>English World</div>
-        <div style="font-size:27px;font-weight:800;color:#2B6CB0;line-height:1.25">L’anglais pour les 3-8 ans<br>Mots, jeux, histoires et chansons</div>
+        <div class="titre" style="font-size:66px;line-height:1.02;color:#123A63">La mia<br>Italia</div>
+        <div style="font-size:27px;font-weight:800;color:#2B6CB0;line-height:1.25">L’italien pour les 3-8 ans<br>Mots, jeux et histoires</div>
         <div style="display:flex;gap:10px;margin-top:6px">
           <span class="titre" style="background:#26875C;color:#fff;border-radius:999px;padding:8px 20px;font-size:21px">Sans publicité</span>
           <span class="titre" style="background:#fff;color:#123A63;border-radius:999px;padding:8px 20px;font-size:21px">Sans collecte de données</span>
