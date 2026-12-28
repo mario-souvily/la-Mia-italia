@@ -201,7 +201,7 @@ await photo(p, "parent-bilan");
 // ---------- E bis. Cours de l'adulte « Il mio italiano » (ADR-044) : une leçon entière ----------
 await p.locator("[data-lien-adulte]").click();
 await p.waitForSelector("[data-adulte-resume]");
-ok((await p.locator("[data-adulte-lecon]").count()) >= 12, "au moins 12 leçons pour l'adulte");
+ok((await p.locator("[data-adulte-lecon]").count()) >= 24, "le niveau A1 complet : 24 leçons pour l'adulte");
 ok((await p.locator("[data-adulte-resume]").innerText()).includes("0 leçon sur"), "aucune leçon faite au départ");
 await photo(p, "adulte-accueil");
 await p.locator("[data-adulte-suivante]").click();
@@ -215,34 +215,56 @@ await p.locator("[data-avancer]").click(); await p.waitForSelector('[data-temps=
 ok((await p.locator('[data-temps="grammatica"] tr').count()) >= 4, "le tableau de grammaire");
 await photo(p, "adulte-grammaire");
 await p.locator("[data-avancer]").click(); await p.waitForSelector("[data-exercice]");
-// Le robot répond juste aux questions à choix, et FAUX aux phrases à remettre en ordre (il pose les mots à l'envers) :
-// l'exercice raté doit revenir une fois à la fin, et le score doit être sous 100 %.
-let sortes = new Set(), fautes = 0;
-for (let k = 0; k < 40 && (await p.locator('[data-temps="bilan"]').count()) === 0; k++) {
-  const sorte = await p.locator("[data-exercice]").getAttribute("data-exercice");
-  sortes.add(sorte);
-  if (sorte === "ordre") {
-    const mots = p.locator("[data-mot]");
-    for (let i = (await mots.count()) - 1; i >= 0; i--) await mots.nth(i).click();
-  } else await p.locator('[data-bon="oui"]').click();
-  await p.locator("[data-valider]").click();
-  const resultat = await p.locator("[data-resultat]").getAttribute("data-resultat");
-  ok(resultat === (sorte === "ordre" ? "faux" : "juste"), `exercice « ${sorte} » corrigé (${resultat})`);
-  if (resultat === "faux") fautes++;
-  if (k === 0) await photo(p, "adulte-exercice");
-  await p.locator("[data-continuer]").click();
+// Le robot répond juste aux questions à choix. Pour une phrase à remettre en ordre, il ne connaît pas la réponse la
+// première fois : il pose les mots à l'envers (faux), LIT la bonne réponse affichée, et la donne quand la phrase revient.
+const apprises = new Map(); // phrase française → phrase italienne lue à l'écran
+async function exercicesAdulte() {
+  const vu = { sortes: new Set(), fautes: 0, revisions: 0 };
+  for (let k = 0; k < 60 && (await p.locator('[data-temps="bilan"]').count()) === 0; k++) {
+    const sorte = await p.locator("[data-exercice]").getAttribute("data-exercice");
+    vu.sortes.add(sorte);
+    if (await p.locator("[data-revision]").count()) vu.revisions++;
+    let attendu = "juste", fr = null;
+    if (sorte === "ordre") {
+      fr = await p.locator("[data-exercice] p.titre").innerText();
+      const mots = p.locator("[data-mot]");
+      if (apprises.has(fr)) for (const mot of apprises.get(fr).split(" ")) await p.locator(`[data-mot=${JSON.stringify(mot)}]:not([disabled])`).first().click();
+      else { attendu = "faux"; for (let i = (await mots.count()) - 1; i >= 0; i--) await mots.nth(i).click(); }
+    } else await p.locator('[data-bon="oui"]').click();
+    await p.locator("[data-valider]").click();
+    const resultat = await p.locator("[data-resultat]").getAttribute("data-resultat");
+    ok(resultat === attendu, `exercice « ${sorte} » corrigé (${resultat}, attendu ${attendu})`);
+    if (resultat === "faux") { vu.fautes++; apprises.set(fr, (await p.locator("[data-resultat]").innerText()).split(" : ")[1]); }
+    if (k === 0) await photo(p, "adulte-exercice");
+    await p.locator("[data-continuer]").click();
+  }
+  return vu;
 }
-ok(sortes.size === 4, `les 4 sortes d'exercices sont passées (${[...sortes].join(", ")})`);
-ok(fautes === 2, `la phrase ratée est revenue une fois à la fin (${fautes} fautes)`);
+const l1 = await exercicesAdulte();
+ok(l1.sortes.size === 4, `les 4 sortes d'exercices sont passées (${[...l1.sortes].join(", ")})`);
+ok(l1.fautes === 1 && l1.revisions === 0, `une phrase ratée, puis réussie quand elle revient à la fin (${l1.fautes} faute)`);
 const bilanAdulte = await p.locator('[data-temps="bilan"]').innerText();
 ok(/Leçon terminée : \d+ %/.test(bilanAdulte) && !bilanAdulte.includes("100 %") && bilanAdulte.includes("1 exercice à revoir"), "bilan de la leçon de l'adulte");
-const pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+let pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
 ok(pa.lecons["a1-01"].fois === 1 && pa.lecons["a1-01"].score > 50 && pa.jours.length === 1, "la leçon de l'adulte est enregistrée");
+ok(pa.aRevoir.length === 1 && pa.aRevoir[0].startsWith("a1-01#"), "l'exercice raté est noté à revoir : " + pa.aRevoir.join());
 await photo(p, "adulte-bilan");
 await p.getByRole("link", { name: "Mes leçons" }).click();
 await p.waitForSelector("[data-adulte-resume]");
 ok((await p.locator("[data-adulte-resume]").innerText()).includes("1 leçon sur") && (await p.locator("[data-adulte-resume]").innerText()).includes("1 jour de suite"), "l'accueil de l'adulte compte la leçon et le jour");
+ok((await p.locator("[data-adulte-a-revoir]").innerText()).includes("1 exercice à revoir"), "l'accueil annonce l'exercice à revoir");
 ok((await p.locator("[data-adulte-suivante]").innerText()).includes("Mi chiamo Mario"), "la leçon suivante est proposée");
+// Leçon suivante (ADR-047) : l'exercice raté dans la leçon 1 revient EN PREMIER, avec le rappel de sa règle.
+await p.locator("[data-adulte-suivante]").click();
+await p.waitForSelector('[data-temps="ascolta"]');
+for (let i = 0; i < 3; i++) await p.locator("[data-avancer]").click();
+await p.waitForSelector("[data-revision]");
+ok((await p.locator("[data-revision]").innerText()).includes("Ciao! Buongiorno!") && (await p.locator("[data-revision]").innerText()).includes("Tu ou Lei"), "la révision dit de quelle leçon elle vient et rappelle la règle");
+await photo(p, "adulte-revision");
+const l2 = await exercicesAdulte();
+ok(l2.revisions === 1 && l2.fautes === 1, `leçon 2 : une révision (réussie) et la nouvelle phrase ratée (${l2.revisions} révision, ${l2.fautes} faute)`);
+pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+ok(pa.aRevoir.length === 1 && pa.aRevoir[0].startsWith("a1-02#"), "l'exercice revu et réussi sort de la liste, le nouveau raté y entre : " + pa.aRevoir.join());
 await p.goto(`${BASE}/parents/`);
 await p.locator("#rep").fill(String((([a, b]) => a * b)((await p.getByText(/Combien font/).innerText()).match(/\d+/g).map(Number)))); await p.locator("#rep").press("Enter");
 await p.waitForSelector('[data-section="bilan"]');

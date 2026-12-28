@@ -2,7 +2,7 @@
  * adulte.ts — « Il mio italiano » : le cours d'italien pour l'ADULTE (ADR-044). Rien à voir avec l'espace enfant.
  *
  * POUR QUI : le parent (Mario, débutant complet, 5 à 10 minutes par jour). But : un cours complet, de zéro jusqu'à
- * l'autonomie. CE FICHIER NE CONTIENT QUE LE DÉBUT DU NIVEAU A1 (12 leçons). La suite est à écrire, sur ce modèle.
+ * l'autonomie. CE FICHIER CONTIENT LE NIVEAU A1 EN ENTIER (24 leçons). Les niveaux A2 à C1 sont à écrire, sur ce modèle.
  * UNE LEÇON = 4 temps, toujours dans cet ordre (LeconAdulte.tsx) :
  *   1. Ascolta : un petit dialogue à écouter, avec sa traduction ;
  *   2. Parole : le vocabulaire de la leçon (10 à 12 mots ou expressions) ;
@@ -404,6 +404,374 @@ export const LECONS_ADULTE: LeconAdulte[] = [
       ecoute("Ci sono due camere e un bagno.", "Il y a deux chambres et une salle de bains.", "Il y a une chambre et deux salles de bains.", "Il y a deux cuisines et une salle de bains."),
     ],
   },
+  {
+    id: "a1-13", niveau: "A1", titreIt: "Che giorno è oggi?", titre: "Les jours, les mois, la date", objectif: "Dire le jour, la date et prendre rendez-vous.",
+    dialogue: dial([
+      "Carla|Che giorno è oggi?|Quel jour sommes-nous aujourd'hui ?",
+      "Mario|Oggi è lunedì, il tre maggio.|Aujourd'hui, c'est lundi, le trois mai.",
+      "Carla|Quando parti per l'Italia?|Quand pars-tu pour l'Italie ?",
+      "Mario|Parto sabato. Torno a giugno.|Je pars samedi. Je reviens en juin.",
+      "Carla|E il tuo compleanno, quand'è?|Et ton anniversaire, c'est quand ?",
+      "Mario|È il primo agosto.|C'est le premier août.",
+    ]),
+    vocabulaire: voc(["lunedì|lundi", "martedì|mardi", "mercoledì|mercredi", "giovedì|jeudi", "venerdì|vendredi", "sabato|samedi", "domenica|dimanche", "oggi|aujourd'hui", "domani|demain", "ieri|hier", "la settimana|la semaine", "il mese|le mois", "il compleanno|l'anniversaire", "gennaio|janvier", "agosto|août", "dicembre|décembre"]),
+    grammaire: {
+      titre: "Dire le jour et la date",
+      lignes: [
+        "Les jours et les mois s'écrivent sans majuscule. Tous les jours sont masculins, sauf « la domenica ».",
+        "La date : « il » + le nombre + le mois : « il tre maggio ». Pour le premier du mois : « il primo ». Devant une voyelle : « l'otto », « l'undici ».",
+        "« sabato » = ce samedi ; « il sabato » = tous les samedis.",
+        "Avec un mois, on dit « a » ou « in » : « a giugno », « in agosto ».",
+        "Les douze mois : gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre.",
+      ],
+      tableau: tab(["Che giorno è oggi?|Quel jour sommes-nous ?", "Oggi è giovedì.|Aujourd'hui, c'est jeudi.", "il primo marzo|le premier mars", "l'otto dicembre|le huit décembre", "il sabato|le samedi (tous les samedis)", "a domani!|à demain !"]),
+    },
+    exercices: [
+      ch("Quel jour vient après « martedì » ?", "mercoledì", "giovedì", "lunedì"),
+      ch("Comment dit-on « le premier août » ?", "il primo agosto", "l'uno agosto", "il uno agosto"),
+      trou("Oggi è lunedì, ___ è martedì.", "Aujourd'hui c'est lundi, demain c'est mardi.", "domani", "ieri", "oggi"),
+      trou("Lavoro ___ sabato.", "Je travaille le samedi (tous les samedis).", "il", "la", "lo"),
+      ordre("Il mio compleanno è a giugno.", "Mon anniversaire est en juin."),
+      ecoute("Parto venerdì e torno domenica.", "Je pars vendredi et je reviens dimanche.", "Je pars jeudi et je reviens samedi.", "Je pars dimanche et je reviens vendredi."),
+    ],
+  },
+  {
+    id: "a1-14", niveau: "A1", titreIt: "Che ore sono?", titre: "L'heure", objectif: "Demander et dire l'heure, donner un horaire.",
+    dialogue: dial([
+      "Mario|Scusi, che ore sono?|Excusez-moi, quelle heure est-il ?",
+      "Signora|Sono le dieci e un quarto.|Il est dix heures et quart.",
+      "Mario|A che ora parte il treno per Firenze?|À quelle heure part le train pour Florence ?",
+      "Signora|Parte alle undici meno dieci.|Il part à onze heures moins dix.",
+      "Mario|E a che ora arriva?|Et à quelle heure arrive-t-il ?",
+      "Signora|Arriva a mezzogiorno e mezza.|Il arrive à midi et demi.",
+    ]),
+    vocabulaire: voc(["l'ora|l'heure", "il minuto|la minute", "che ore sono?|quelle heure est-il ?", "a che ora?|à quelle heure ?", "e un quarto|et quart", "e mezza|et demie", "meno un quarto|moins le quart", "mezzogiorno|midi", "mezzanotte|minuit", "la mattina|le matin", "il pomeriggio|l'après-midi", "la sera|le soir", "presto|tôt", "tardi|tard", "in ritardo|en retard"]),
+    grammaire: {
+      titre: "Dire l'heure",
+      lignes: [
+        "On dit « Sono le… » avec le nombre : « Sono le tre ». Trois exceptions au singulier : « È l'una », « È mezzogiorno », « È mezzanotte ».",
+        "Après l'heure, on ajoute les minutes avec « e » : « le tre e venti ». Pour retrancher : « meno » : « le quattro meno dieci ».",
+        "Pour un horaire : « alle » + l'heure : « alle otto ». Mais « all'una », « a mezzogiorno », « a mezzanotte ».",
+        "Dans les gares et les horaires officiels, on compte sur 24 heures : « alle diciassette e trenta ».",
+      ],
+      tableau: tab(["È l'una.|Il est une heure.", "Sono le due.|Il est deux heures.", "Sono le tre e un quarto.|Il est trois heures et quart.", "Sono le sei e mezza.|Il est six heures et demie.", "Sono le otto meno un quarto.|Il est huit heures moins le quart.", "alle nove di sera|à neuf heures du soir"]),
+    },
+    exercices: [
+      trou("___ le quattro.", "Il est quatre heures.", "Sono", "È", "Ha"),
+      trou("___ l'una.", "Il est une heure.", "È", "Sono", "C'è"),
+      trou("Il treno parte ___ otto.", "Le train part à huit heures.", "alle", "a", "le"),
+      ch("Comment dit-on « sept heures et demie » ?", "le sette e mezza", "le sette meno mezza", "le sette e un quarto"),
+      ordre("Sono le nove meno un quarto.", "Il est neuf heures moins le quart."),
+      ecoute("Arrivo alle sei e venti.", "J'arrive à six heures vingt.", "J'arrive à six heures moins vingt.", "J'arrive à seize heures vingt."),
+    ],
+  },
+  {
+    id: "a1-15", niveau: "A1", titreIt: "Vado in Italia", titre: "Aller : andare, a et in", objectif: "Dire où l'on va, avec le verbe « andare » et les bonnes prépositions.",
+    dialogue: dial([
+      "Piero|Dove vai in vacanza quest'anno?|Où vas-tu en vacances cette année ?",
+      "Mario|Vado in Italia, a Napoli, dalla famiglia di mio padre.|Je vais en Italie, à Naples, chez la famille de mon père.",
+      "Piero|Che bello! Andate in macchina?|Super ! Vous y allez en voiture ?",
+      "Mario|No, andiamo in aereo. E tu, dove vai?|Non, nous y allons en avion. Et toi, où vas-tu ?",
+      "Piero|Io vado al mare, in Sardegna.|Moi, je vais à la mer, en Sardaigne.",
+    ]),
+    vocabulaire: voc(["andare|aller", "venire|venir", "tornare|revenir, rentrer", "la vacanza|les vacances", "il mare|la mer", "la montagna|la montagne", "in macchina|en voiture", "in aereo|en avion", "in treno|en train", "a piedi|à pied", "a casa|à la maison", "al lavoro|au travail", "da me|chez moi", "quest'anno|cette année"]),
+    grammaire: {
+      titre: "Le verbe « andare » et les prépositions de lieu",
+      lignes: [
+        "« andare » est irrégulier : vado, vai, va, andiamo, andate, vanno.",
+        "« a » devant une VILLE : « a Roma », « a Parigi ». « in » devant un PAYS ou une RÉGION : « in Italia », « in Francia », « in Sicilia ».",
+        "« in » devant un moyen de transport : « in treno », « in macchina ». Mais « a piedi ».",
+        "« da » + une personne = « chez » : « da Maria », « dal dottore », « da me ».",
+        "On dit « a casa », « a scuola », « a letto » sans article ; mais « al lavoro », « al mare », « al bar ».",
+      ],
+      tableau: tab(["(io) vado|je vais", "(tu) vai|tu vas", "(lui, lei, Lei) va|il va, elle va, vous allez", "(noi) andiamo|nous allons", "(voi) andate|vous allez", "(loro) vanno|ils vont, elles vont"]),
+    },
+    exercices: [
+      trou("Io ___ in Italia.", "Je vais en Italie.", "vado", "vai", "va"),
+      trou("Noi ___ al mare.", "Nous allons à la mer.", "andiamo", "andate", "vanno"),
+      trou("Vado ___ Napoli.", "Je vais à Naples.", "a", "in", "da"),
+      trou("Vado ___ Francia in treno.", "Je vais en France en train.", "in", "a", "al"),
+      trou("Stasera vado ___ Maria.", "Ce soir, je vais chez Maria.", "da", "a", "in"),
+      ordre("Andiamo in Italia in aereo.", "Nous allons en Italie en avion."),
+      ecoute("Le bambine vanno a scuola a piedi.", "Les petites filles vont à l'école à pied.", "Les petites filles vont à l'école en voiture.", "La petite fille va à la maison à pied."),
+    ],
+  },
+  {
+    id: "a1-16", niveau: "A1", titreIt: "Che cosa fai?", titre: "Faire, être en train : fare, stare, dare", objectif: "Parler de ce qu'on fait, avec trois verbes irréguliers très courants.",
+    dialogue: dial([
+      "Sara|Ciao Mario, come stai?|Salut Mario, comment vas-tu ?",
+      "Mario|Sto bene, grazie. E tu, che cosa fai?|Je vais bien, merci. Et toi, que fais-tu ?",
+      "Sara|Faccio la spesa. Stasera do una festa.|Je fais les courses. Ce soir, je donne une fête.",
+      "Mario|Che bello! Che tempo fa da voi?|Super ! Quel temps fait-il chez vous ?",
+      "Sara|Fa caldo e c'è il sole. Vieni anche tu?|Il fait chaud et il y a du soleil. Tu viens aussi ?",
+      "Mario|Volentieri! A stasera.|Volontiers ! À ce soir.",
+    ]),
+    vocabulaire: voc(["fare|faire", "stare|être, rester, aller (santé)", "dare|donner", "fare la spesa|faire les courses", "fare colazione|prendre le petit déjeuner", "fare una domanda|poser une question", "fare una foto|prendre une photo", "che tempo fa?|quel temps fait-il ?", "fa caldo|il fait chaud", "fa freddo|il fait froid", "piove|il pleut", "la festa|la fête", "stasera|ce soir", "volentieri|volontiers"]),
+    grammaire: {
+      titre: "Trois verbes irréguliers : fare, stare, dare",
+      lignes: [
+        "« fare » (faire) : faccio, fai, fa, facciamo, fate, fanno.",
+        "« stare » (aller, rester) : sto, stai, sta, stiamo, state, stanno. On l'emploie pour la santé : « Come stai? — Sto bene. »",
+        "« dare » (donner) : do, dai, dà, diamo, date, danno. « dà » (il donne) prend un accent pour le distinguer de « da » (de, chez).",
+        "Beaucoup d'expressions françaises avec « prendre » se disent avec « fare » : fare colazione, fare una foto, fare una doccia.",
+      ],
+      tableau: tab(["faccio, fai, fa|je fais, tu fais, il fait", "facciamo, fate, fanno|nous faisons, vous faites, ils font", "sto, stai, sta|je vais, tu vas, il va (santé)", "stiamo, state, stanno|nous allons, vous allez, ils vont", "do, dai, dà|je donne, tu donnes, il donne", "diamo, date, danno|nous donnons, vous donnez, ils donnent"]),
+    },
+    exercices: [
+      trou("Che cosa ___ stasera?", "Que fais-tu ce soir ?", "fai", "fa", "faccio"),
+      trou("Io ___ la spesa il sabato.", "Je fais les courses le samedi.", "faccio", "fai", "facio"),
+      trou("Come ___, signora?", "Comment allez-vous, madame ?", "sta", "stai", "è"),
+      trou("I bambini ___ colazione alle otto.", "Les enfants prennent le petit déjeuner à huit heures.", "fanno", "fa", "prendono"),
+      ordre("Oggi fa caldo e c'è il sole.", "Aujourd'hui il fait chaud et il y a du soleil."),
+      ecoute("Sto bene, ma fa molto freddo.", "Je vais bien, mais il fait très froid.", "Je vais bien, mais il fait très chaud.", "Je ne vais pas bien, il fait très froid."),
+    ],
+  },
+  {
+    id: "a1-17", niveau: "A1", titreIt: "Voglio, posso, devo", titre: "Vouloir, pouvoir, devoir", objectif: "Dire ce qu'on veut, ce qu'on peut et ce qu'on doit faire.",
+    dialogue: dial([
+      "Giulia|Vuoi venire al cinema stasera?|Tu veux venir au cinéma ce soir ?",
+      "Mario|Mi dispiace, non posso. Devo lavorare.|Désolé, je ne peux pas. Je dois travailler.",
+      "Giulia|Peccato! E domani puoi?|Dommage ! Et demain, tu peux ?",
+      "Mario|Domani sì. Possiamo andare dopo cena?|Demain oui. Pouvons-nous y aller après le dîner ?",
+      "Giulia|Certo. Però dobbiamo prenotare i biglietti.|Bien sûr. Mais nous devons réserver les billets.",
+    ]),
+    vocabulaire: voc(["volere|vouloir", "potere|pouvoir", "dovere|devoir", "sapere|savoir", "il cinema|le cinéma", "il biglietto|le billet", "prenotare|réserver", "pagare|payer", "aspettare|attendre", "peccato!|dommage !", "certo|bien sûr", "però|mais, pourtant", "dopo cena|après le dîner", "posso entrare?|puis-je entrer ?"]),
+    grammaire: {
+      titre: "Les verbes volere, potere, dovere",
+      lignes: [
+        "Ils sont irréguliers et sont suivis d'un verbe à l'infinitif, sans préposition : « Devo lavorare », « Posso entrare? ».",
+        "« volere » : voglio, vuoi, vuole, vogliamo, volete, vogliono.",
+        "« potere » : posso, puoi, può, possiamo, potete, possono.",
+        "« dovere » : devo, devi, deve, dobbiamo, dovete, devono.",
+        "Pour demander poliment, préfère « vorrei » (je voudrais) à « voglio » (je veux).",
+      ],
+      tableau: tab(["voglio, vuoi, vuole|je veux, tu veux, il veut", "vogliamo, volete, vogliono|nous voulons, vous voulez, ils veulent", "posso, puoi, può|je peux, tu peux, il peut", "possiamo, potete, possono|nous pouvons, vous pouvez, ils peuvent", "devo, devi, deve|je dois, tu dois, il doit", "dobbiamo, dovete, devono|nous devons, vous devez, ils doivent"]),
+    },
+    exercices: [
+      trou("Stasera non ___ venire.", "Ce soir, je ne peux pas venir.", "posso", "puoi", "può"),
+      trou("___ un caffè, Marco?", "Tu veux un café, Marco ?", "Vuoi", "Voglio", "Vuole"),
+      trou("Noi ___ prenotare i biglietti.", "Nous devons réserver les billets.", "dobbiamo", "dovete", "devono"),
+      trou("Scusi, ___ entrare?", "Excusez-moi, puis-je entrer ?", "posso", "devo", "voglio"),
+      ordre("Domani devo lavorare.", "Demain, je dois travailler."),
+      ecoute("Non possiamo venire, dobbiamo aspettare i bambini.", "Nous ne pouvons pas venir, nous devons attendre les enfants.", "Nous ne voulons pas venir, nous devons travailler.", "Nous pouvons venir avec les enfants."),
+    ],
+  },
+  {
+    id: "a1-18", niveau: "A1", titreIt: "Al, del, nel, sul…", titre: "Les prépositions avec l'article", objectif: "Coller la préposition et l'article : al, alla, del, nel, sul…",
+    dialogue: dial([
+      "Bambina|Papà, dov'è il mio libro?|Papa, où est mon livre ?",
+      "Mario|È sul tavolo della cucina.|Il est sur la table de la cuisine.",
+      "Bambina|E le scarpe?|Et les chaussures ?",
+      "Mario|Sono nell'armadio, vicino alla porta.|Elles sont dans l'armoire, près de la porte.",
+      "Bambina|Grazie! Andiamo al parco?|Merci ! On va au parc ?",
+      "Mario|Sì, dopo la telefonata del nonno.|Oui, après le coup de téléphone de grand-père.",
+    ]),
+    vocabulaire: voc(["di|de", "a|à", "da|de (provenance), chez, depuis", "in|dans, en", "su|sur", "con|avec", "per|pour", "tra|entre, dans (délai)", "sopra|au-dessus", "sotto|sous", "davanti a|devant", "dietro|derrière", "l'armadio|l'armoire", "il parco|le parc"]),
+    grammaire: {
+      titre: "Les prépositions articulées",
+      lignes: [
+        "« di », « a », « da », « in », « su » se soudent à l'article qui suit. « in » devient « ne- » et « di » devient « de- ».",
+        "a + il = al ; a + lo = allo ; a + la = alla ; a + l' = all' ; a + i = ai ; a + gli = agli ; a + le = alle.",
+        "De même : del, dello, della, dell', dei, degli, delle ; nel, nello, nella, nell', nei, negli, nelle ; sul, sullo, sulla…",
+        "« con », « per », « tra » ne se soudent pas : « con il nonno », « per la mamma ».",
+      ],
+      tableau: tab(["a + il → al parco|au parc", "a + la → alla porta|à la porte", "di + il → del nonno|du grand-père", "di + la → della cucina|de la cuisine", "in + il → nel giardino|dans le jardin", "in + l' → nell'armadio|dans l'armoire", "su + il → sul tavolo|sur la table", "da + il → dal dottore|chez le médecin"]),
+    },
+    exercices: [
+      trou("Il libro è ___ tavolo.", "Le livre est sur la table.", "sul", "sulla", "su"),
+      trou("Andiamo ___ parco.", "Nous allons au parc.", "al", "alla", "nel"),
+      trou("È la macchina ___ nonno.", "C'est la voiture du grand-père.", "del", "della", "dal"),
+      trou("Le chiavi sono ___ borsa.", "Les clés sont dans le sac.", "nella", "nel", "sulla"),
+      trou("Vado ___ dottore.", "Je vais chez le médecin.", "dal", "al", "del"),
+      ordre("Le scarpe sono nell'armadio.", "Les chaussures sont dans l'armoire."),
+      ecoute("Il gatto dorme sotto il tavolo della cucina.", "Le chat dort sous la table de la cuisine.", "Le chat dort sur la table de la cuisine.", "Le chien dort sous la table du jardin."),
+    ],
+  },
+  {
+    id: "a1-19", niveau: "A1", titreIt: "Mi piace!", titre: "Aimer : mi piace, mi piacciono", objectif: "Dire ce qu'on aime et ce qu'on n'aime pas.",
+    dialogue: dial([
+      "Elena|Ti piace la cucina italiana?|Tu aimes la cuisine italienne ?",
+      "Mario|Mi piace moltissimo! Mi piacciono soprattutto i dolci.|Je l'adore ! J'aime surtout les desserts.",
+      "Elena|E il pesce, ti piace?|Et le poisson, tu aimes ?",
+      "Mario|Non mi piace molto. Preferisco la carne.|Je n'aime pas beaucoup. Je préfère la viande.",
+      "Elena|Alle tue figlie piace la pasta?|Tes filles aiment les pâtes ?",
+      "Mario|Sì, a loro piace tanto!|Oui, elles adorent ça !",
+    ]),
+    vocabulaire: voc(["mi piace|j'aime (une chose)", "mi piacciono|j'aime (plusieurs choses)", "ti piace?|tu aimes ?", "non mi piace|je n'aime pas", "preferisco|je préfère", "il dolce|le dessert", "la carne|la viande", "la verdura|les légumes", "la frutta|les fruits", "il vino|le vin", "la birra|la bière", "moltissimo|énormément", "soprattutto|surtout", "anche a me|moi aussi (j'aime)", "a me no|moi non"]),
+    grammaire: {
+      titre: "« piacere » : c'est la chose qui plaît",
+      lignes: [
+        "On ne dit pas « j'aime la pizza » mais « la pizza me plaît » : « Mi piace la pizza ».",
+        "Une chose ou un verbe : « piace ». Plusieurs choses : « piacciono ». « Mi piace leggere », « Mi piacciono i libri ».",
+        "La personne change : mi (à moi), ti (à toi), gli (à lui), le (à elle), ci (à nous), vi (à vous), « a loro » (à eux).",
+        "Avec un nom : « A Maria piace il mare », « Ai bambini piace il gelato ».",
+        "La négation se place devant : « Non mi piace il pesce ».",
+      ],
+      tableau: tab(["Mi piace il caffè.|J'aime le café.", "Mi piacciono i dolci.|J'aime les desserts.", "Ti piace viaggiare?|Tu aimes voyager ?", "Non gli piace il vino.|Il n'aime pas le vin.", "Ci piace l'Italia.|Nous aimons l'Italie.", "Ai bambini piace il gelato.|Les enfants aiment la glace."]),
+    },
+    exercices: [
+      trou("Mi ___ la pizza.", "J'aime la pizza.", "piace", "piacciono", "piaccio"),
+      trou("Mi ___ gli spaghetti.", "J'aime les spaghettis.", "piacciono", "piace", "piaci"),
+      trou("___ piace il mare, Marco?", "Tu aimes la mer, Marco ?", "Ti", "Mi", "Si"),
+      trou("Non mi ___ lavorare la domenica.", "Je n'aime pas travailler le dimanche.", "piace", "piacciono", "piaccio"),
+      ordre("Ai bambini piace il gelato.", "Les enfants aiment la glace."),
+      ecoute("Non mi piace il pesce, preferisco la carne.", "Je n'aime pas le poisson, je préfère la viande.", "Je n'aime pas la viande, je préfère le poisson.", "J'aime le poisson et la viande."),
+    ],
+  },
+  {
+    id: "a1-20", niveau: "A1", titreIt: "Al ristorante", titre: "Au restaurant", objectif: "Réserver, commander un repas et demander l'addition.",
+    dialogue: dial([
+      "Cameriere|Buonasera. Avete prenotato?|Bonsoir. Vous avez réservé ?",
+      "Mario|Sì, un tavolo per quattro, a nome Grieco.|Oui, une table pour quatre, au nom de Grieco.",
+      "Cameriere|Prego. Che cosa prendete?|Je vous en prie. Que prenez-vous ?",
+      "Mario|Come primo, gli spaghetti al pomodoro. E da bere, acqua frizzante.|En entrée, les spaghettis à la tomate. Et à boire, de l'eau gazeuse.",
+      "Cameriere|E come secondo?|Et comme plat ?",
+      "Mario|Il pollo con le patate. Per le bambine, una pizza margherita.|Le poulet avec des pommes de terre. Pour les petites, une pizza margherita.",
+      "Mario|Il conto, per favore. Posso pagare con la carta?|L'addition, s'il vous plaît. Puis-je payer par carte ?",
+    ]),
+    vocabulaire: voc(["il cameriere|le serveur", "il tavolo|la table", "il menù|la carte", "l'antipasto|l'entrée (hors-d'œuvre)", "il primo|le premier plat (pâtes, riz, soupe)", "il secondo|le plat principal (viande, poisson)", "il contorno|l'accompagnement", "il dolce|le dessert", "da bere|à boire", "il pollo|le poulet", "le patate|les pommes de terre", "il pomodoro|la tomate", "il conto|l'addition", "la carta|la carte (bancaire)", "buon appetito!|bon appétit !"]),
+    grammaire: {
+      titre: "Le repas italien, et les formules pour commander",
+      lignes: [
+        "Un repas complet suit cet ordre : antipasto, primo (pâtes ou riz), secondo (viande ou poisson) avec un contorno (légumes), puis dolce.",
+        "Pour commander : « Vorrei… », « Prendo… », « Per me… ». Pour demander : « Posso avere…? ».",
+        "« al », « alla », « ai » disent la préparation : « spaghetti al pomodoro », « pizza ai funghi », « penne all'arrabbiata ».",
+        "Le pourboire n'est pas obligatoire ; le « coperto » (le couvert) figure souvent sur l'addition.",
+      ],
+      tableau: tab(["Un tavolo per due, per favore.|Une table pour deux, s'il vous plaît.", "Che cosa mi consiglia?|Que me conseillez-vous ?", "Prendo il pesce.|Je prends le poisson.", "Per me, una pizza.|Pour moi, une pizza.", "Posso avere il menù?|Puis-je avoir la carte ?", "Il conto, per favore.|L'addition, s'il vous plaît."]),
+    },
+    exercices: [
+      ch("En Italie, « il primo », c'est…", "les pâtes, le riz ou la soupe", "la viande ou le poisson", "le dessert"),
+      ch("Tu veux payer. Que dis-tu ?", "Il conto, per favore.", "Buon appetito!", "Che cosa prendete?"),
+      trou("Vorrei gli spaghetti ___ pomodoro.", "Je voudrais les spaghettis à la tomate.", "al", "del", "nel"),
+      trou("Un tavolo ___ quattro, per favore.", "Une table pour quatre, s'il vous plaît.", "per", "di", "con"),
+      ordre("Posso pagare con la carta?", "Puis-je payer par carte ?"),
+      ecoute("Come secondo prendo il pollo con le patate.", "Comme plat, je prends le poulet avec des pommes de terre.", "Comme entrée, je prends le poulet avec des tomates.", "Comme plat, je prends le poisson avec des pommes de terre."),
+    ],
+  },
+  {
+    id: "a1-21", niveau: "A1", titreIt: "Mi alzo alle sette", titre: "La journée : les verbes réfléchis", objectif: "Raconter sa journée avec les verbes en « -si ».",
+    dialogue: dial([
+      "Collega|A che ora ti alzi la mattina?|À quelle heure te lèves-tu le matin ?",
+      "Mario|Mi alzo alle sette, mi lavo e mi vesto.|Je me lève à sept heures, je me lave et je m'habille.",
+      "Collega|E le tue figlie?|Et tes filles ?",
+      "Mario|Si svegliano alle sette e mezza. Poi facciamo colazione insieme.|Elles se réveillent à sept heures et demie. Puis nous prenons le petit déjeuner ensemble.",
+      "Collega|E la sera, a che ora vi addormentate?|Et le soir, à quelle heure vous endormez-vous ?",
+      "Mario|Le bambine alle nove. Io mi riposo un po' e poi vado a letto.|Les petites à neuf heures. Moi, je me repose un peu et puis je vais au lit.",
+    ]),
+    vocabulaire: voc(["svegliarsi|se réveiller", "alzarsi|se lever", "lavarsi|se laver", "vestirsi|s'habiller", "pettinarsi|se coiffer", "riposarsi|se reposer", "addormentarsi|s'endormir", "divertirsi|s'amuser", "chiamarsi|s'appeler", "sentirsi|se sentir", "poi|puis, ensuite", "insieme|ensemble", "di solito|d'habitude", "sempre|toujours", "mai|jamais"]),
+    grammaire: {
+      titre: "Les verbes réfléchis",
+      lignes: [
+        "Le pronom se place devant le verbe : mi, ti, si, ci, vi, si. « Mi alzo » = « je me lève ».",
+        "Le verbe lui-même se conjugue normalement : alzarsi → mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano.",
+        "Avec « volere », « potere », « dovere », le pronom peut se coller à l'infinitif : « Devo alzarmi » ou « Mi devo alzare ».",
+        "La négation vient devant le pronom : « Non mi alzo presto la domenica ». « Non… mai » = « ne… jamais ».",
+      ],
+      tableau: tab(["mi alzo|je me lève", "ti alzi|tu te lèves", "si alza|il se lève, elle se lève", "ci alziamo|nous nous levons", "vi alzate|vous vous levez", "si alzano|ils se lèvent, elles se lèvent"]),
+    },
+    exercices: [
+      trou("Io ___ alzo alle sette.", "Je me lève à sept heures.", "mi", "ti", "si"),
+      trou("Le bambine ___ svegliano presto.", "Les petites filles se réveillent tôt.", "si", "ci", "vi"),
+      trou("Noi ci ___ molto in vacanza.", "Nous nous amusons beaucoup en vacances.", "divertiamo", "divertite", "divertono"),
+      trou("Non mi alzo ___ tardi.", "Je ne me lève jamais tard.", "mai", "sempre", "poi"),
+      ordre("Di solito mi alzo alle sette.", "D'habitude, je me lève à sept heures."),
+      ecoute("Mi lavo, mi vesto e poi faccio colazione.", "Je me lave, je m'habille et puis je prends le petit déjeuner.", "Je me lève, je me lave et puis je vais au travail.", "Je m'habille, je prends le petit déjeuner et puis je me lave."),
+    ],
+  },
+  {
+    id: "a1-22", niveau: "A1", titreIt: "Una casa grande e bella", titre: "Les adjectifs : accorder, décrire", objectif: "Décrire une personne ou une chose en accordant l'adjectif.",
+    dialogue: dial([
+      "Amica|Com'è la tua nuova casa?|Comment est ta nouvelle maison ?",
+      "Mario|È grande e luminosa. Le camere sono piccole ma belle.|Elle est grande et lumineuse. Les chambres sont petites mais jolies.",
+      "Amica|E i vicini, come sono?|Et les voisins, comment sont-ils ?",
+      "Mario|Sono simpatici. La signora Rossi è molto gentile.|Ils sont sympathiques. Madame Rossi est très gentille.",
+      "Amica|Hai un giardino?|Tu as un jardin ?",
+      "Mario|Sì, un giardino piccolo con due alberi vecchi.|Oui, un petit jardin avec deux vieux arbres.",
+    ]),
+    vocabulaire: voc(["bello|beau, joli", "brutto|laid", "nuovo|nouveau, neuf", "vecchio|vieux", "giovane|jeune", "alto|grand (de taille)", "basso|petit (de taille), bas", "simpatico|sympathique", "gentile|gentil", "facile|facile", "difficile|difficile", "buono|bon", "cattivo|mauvais, méchant", "il vicino|le voisin", "l'albero|l'arbre", "molto|très, beaucoup"]),
+    grammaire: {
+      titre: "L'accord de l'adjectif",
+      lignes: [
+        "L'adjectif s'accorde avec le nom. Adjectifs en -o : quatre formes : -o, -a, -i, -e. « un ragazzo alto », « una ragazza alta », « ragazzi alti », « ragazze alte ».",
+        "Adjectifs en -e : deux formes seulement : -e au singulier, -i au pluriel. « un uomo gentile », « una donna gentile », « persone gentili ».",
+        "L'adjectif se place le plus souvent APRÈS le nom : « una casa grande », « un libro interessante ».",
+        "« molto » devant un adjectif veut dire « très » et ne change pas : « molto bella », « molto gentili ».",
+      ],
+      tableau: tab(["un vicino simpatico|un voisin sympathique", "una vicina simpatica|une voisine sympathique", "i vicini simpatici|les voisins sympathiques", "le vicine simpatiche|les voisines sympathiques", "un esercizio facile|un exercice facile", "due esercizi facili|deux exercices faciles"]),
+    },
+    exercices: [
+      trou("La casa è ___.", "La maison est neuve.", "nuova", "nuovo", "nuovi"),
+      trou("I vicini sono ___.", "Les voisins sont gentils.", "gentili", "gentile", "gentila"),
+      trou("Le camere sono ___.", "Les chambres sont petites.", "piccole", "piccoli", "piccola"),
+      trou("Mia figlia è molto ___.", "Ma fille est très grande.", "alta", "alto", "alte"),
+      ordre("Ho un giardino piccolo ma bello.", "J'ai un jardin petit mais joli."),
+      ecoute("I miei vicini sono giovani e simpatici.", "Mes voisins sont jeunes et sympathiques.", "Mes voisins sont vieux et gentils.", "Ma voisine est jeune et sympathique."),
+    ],
+  },
+  {
+    id: "a1-23", niveau: "A1", titreIt: "Scusi, dov'è la stazione?", titre: "Demander son chemin", objectif: "Demander et comprendre un itinéraire en ville.",
+    dialogue: dial([
+      "Mario|Scusi, dov'è la stazione?|Excusez-moi, où est la gare ?",
+      "Passante|Vada sempre dritto fino al semaforo.|Allez toujours tout droit jusqu'au feu.",
+      "Mario|E poi?|Et ensuite ?",
+      "Passante|Poi giri a sinistra. La stazione è davanti alla banca.|Ensuite tournez à gauche. La gare est en face de la banque.",
+      "Mario|È lontano?|C'est loin ?",
+      "Passante|No, è a cinque minuti a piedi.|Non, c'est à cinq minutes à pied.",
+      "Mario|Grazie mille!|Merci beaucoup !",
+    ]),
+    vocabulaire: voc(["la strada|la rue, la route", "la piazza|la place", "il semaforo|le feu (tricolore)", "l'incrocio|le carrefour", "il ponte|le pont", "la banca|la banque", "la fermata|l'arrêt (de bus)", "dritto|tout droit", "a destra|à droite", "a sinistra|à gauche", "vicino|près", "lontano|loin", "fino a|jusqu'à", "davanti a|devant, en face de", "girare|tourner", "attraversare|traverser"]),
+    grammaire: {
+      titre: "Donner un ordre ou un conseil : l'impératif",
+      lignes: [
+        "À quelqu'un qu'on tutoie : verbes en -are → -a (« gira! ») ; verbes en -ere et -ire → -i (« prendi! », « senti! »).",
+        "À quelqu'un qu'on vouvoie (Lei) : verbes en -are → -i (« giri! ») ; verbes en -ere et -ire → -a (« prenda! », « senta! »). C'est l'inverse du tutoiement.",
+        "Verbes irréguliers utiles : andare → « va' ! » (tu), « vada! » (Lei) ; venire → « vieni! », « venga! » ; scusare → « scusa! », « scusi! ».",
+        "Pour interdire en tutoyant : « non » + infinitif : « Non girare! ».",
+      ],
+      tableau: tab(["Gira a destra!|Tourne à droite !", "Giri a destra!|Tournez à droite !", "Prendi la prima strada!|Prends la première rue !", "Prenda la prima strada!|Prenez la première rue !", "Va' dritto!|Va tout droit !", "Vada dritto!|Allez tout droit !"]),
+    },
+    exercices: [
+      ch("« Giri a sinistra » veut dire…", "Tournez à gauche.", "Tournez à droite.", "Allez tout droit."),
+      ch("Tu vouvoies un passant. Comment demandes-tu la gare ?", "Scusi, dov'è la stazione?", "Scusa, dov'è la stazione?", "Vada alla stazione!"),
+      trou("Vada sempre ___ fino al semaforo.", "Allez toujours tout droit jusqu'au feu.", "dritto", "destra", "lontano"),
+      trou("La banca è ___ alla stazione.", "La banque est en face de la gare.", "davanti", "fino", "dritto"),
+      ordre("È a cinque minuti a piedi.", "C'est à cinq minutes à pied."),
+      ecoute("Prenda la seconda strada a destra, dopo il ponte.", "Prenez la deuxième rue à droite, après le pont.", "Prenez la première rue à gauche, après le pont.", "Prenez la deuxième rue à droite, avant la place."),
+    ],
+  },
+  {
+    id: "a1-24", niveau: "A1", titreIt: "Ieri ho mangiato una pizza", titre: "Raconter au passé : le passato prossimo", objectif: "Dire ce qu'on a fait hier, avec « avere » ou « essere ».",
+    dialogue: dial([
+      "Nonna|Che cosa avete fatto ieri?|Qu'avez-vous fait hier ?",
+      "Mario|Siamo andati al mare con le bambine.|Nous sommes allés à la mer avec les petites.",
+      "Nonna|Avete mangiato al ristorante?|Vous avez mangé au restaurant ?",
+      "Mario|Sì, ho mangiato una pizza e le bambine hanno preso un gelato.|Oui, j'ai mangé une pizza et les petites ont pris une glace.",
+      "Nonna|E a che ora siete tornati?|Et à quelle heure êtes-vous rentrés ?",
+      "Mario|Siamo tornati alle otto. Ho dormito benissimo!|Nous sommes rentrés à huit heures. J'ai très bien dormi !",
+    ]),
+    vocabulaire: voc(["ho mangiato|j'ai mangé", "ho dormito|j'ai dormi", "ho capito|j'ai compris", "ho fatto|j'ai fait", "ho preso|j'ai pris", "ho visto|j'ai vu", "ho detto|j'ai dit", "ho letto|j'ai lu", "sono andato|je suis allé", "sono andata|je suis allée", "sono stato|j'ai été", "sono arrivato|je suis arrivé", "ieri sera|hier soir", "la settimana scorsa|la semaine dernière", "già|déjà", "non ancora|pas encore"]),
+    grammaire: {
+      titre: "Le passato prossimo (passé composé)",
+      lignes: [
+        "Il se forme comme en français : « avere » ou « essere » au présent + le participe passé.",
+        "Participe passé : -are → -ato (mangiato) ; -ere → -uto (venduto) ; -ire → -ito (dormito).",
+        "Avec « essere » (verbes de mouvement, verbes réfléchis, « essere » lui-même), le participe s'accorde avec le sujet : « Mario è andato », « Giulia è andata », « siamo andati », « le bambine sono andate ».",
+        "Participes irréguliers à connaître : fare → fatto ; prendere → preso ; vedere → visto ; dire → detto ; leggere → letto ; scrivere → scritto ; essere → stato ; venire → venuto.",
+        "ATTENTION : « j'ai été » se dit avec « essere » : « sono stato », « sono stata ».",
+      ],
+      tableau: tab(["ho mangiato, hai mangiato, ha mangiato|j'ai mangé, tu as mangé, il a mangé", "abbiamo mangiato, avete mangiato, hanno mangiato|nous avons mangé, vous avez mangé, ils ont mangé", "sono andato / andata|je suis allé / allée", "sei andato / andata|tu es allé / allée", "è andato / andata|il est allé / elle est allée", "siamo andati / andate|nous sommes allés / allées"]),
+    },
+    exercices: [
+      trou("Ieri ___ mangiato una pizza.", "Hier, j'ai mangé une pizza.", "ho", "sono", "ha"),
+      trou("Ieri Mario ___ andato al mare.", "Hier, Mario est allé à la mer.", "è", "ha", "sono"),
+      trou("Le bambine sono ___ a scuola.", "Les petites filles sont allées à l'école.", "andate", "andati", "andata"),
+      trou("Che cosa hai ___ ieri sera?", "Qu'as-tu fait hier soir ?", "fatto", "fato", "faciuto"),
+      ch("Quel est le participe passé de « prendere » ?", "preso", "prenduto", "prendito"),
+      ordre("Siamo tornati alle otto.", "Nous sommes rentrés à huit heures."),
+      ecoute("Ho visto un film e ho dormito benissimo.", "J'ai vu un film et j'ai très bien dormi.", "J'ai lu un livre et j'ai très bien dormi.", "J'ai vu un film et j'ai mal dormi."),
+    ],
+  },
 ];
 
 export const leconAdulte = (id: string): LeconAdulte | undefined => LECONS_ADULTE.find((l) => l.id === id);
@@ -443,4 +811,23 @@ export function textesItaliensAdulte(): string[] {
     }
   }
   return t;
+}
+
+/** Un exercice à revoir, retrouvé par sa clé « idLeçon#rang » (stockage.ts → ProgresAdulte.aRevoir). */
+export interface Revision { cle: string; lecon: LeconAdulte; exercice: Exercice }
+
+/**
+ * Les exercices ratés dans les AUTRES leçons, à refaire au début de la leçon `idCourante` (ADR-047) : au plus `max`,
+ * les plus anciens d'abord. Une clé qui ne correspond plus à rien (leçon réécrite) est ignorée.
+ */
+export function revisionsPour(aRevoir: string[], idCourante: string, max = 5): Revision[] {
+  const r: Revision[] = [];
+  for (const cle of aRevoir) {
+    const [id, rang] = cle.split("#");
+    const lecon = leconAdulte(id);
+    const exercice = lecon && id !== idCourante ? exercicesDe(lecon)[Number(rang)] : undefined;
+    if (lecon && exercice) r.push({ cle, lecon, exercice });
+    if (r.length === max) break;
+  }
+  return r;
 }

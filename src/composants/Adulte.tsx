@@ -52,6 +52,7 @@ export function Adulte() {
         <p className="text-[17px]">
           <b>{faites}</b> leçon{faites > 1 ? "s" : ""} sur {LECONS_ADULTE.length} · niveau A1 · 🔥 <b>{serie}</b> jour{serie > 1 ? "s" : ""} de suite
         </p>
+        {p && p.aRevoir.length > 0 && <p data-adulte-a-revoir className="text-[16px] text-[#3D5A78]">🔁 <b>{p.aRevoir.length}</b> exercice{p.aRevoir.length > 1 ? "s" : ""} à revoir : ils passeront au début de ta prochaine leçon.</p>}
         {suivante ? (
           <Link href={`/adulte/${suivante.id}/`} data-adulte-suivante className="titre h-16 rounded-full bg-feuille shadow-[0_6px_0_#1C6646] text-white text-[22px] flex items-center justify-center text-center px-4 active:translate-y-1">
             {faiteAujourdhui ? "Encore une leçon" : "La leçon du jour"} : {suivante.titreIt}
@@ -75,7 +76,7 @@ export function Adulte() {
             </Link>
           );
         })}
-        <p className="text-[15px] text-[#3D5A78]">La suite du niveau A1, puis les niveaux A2 à C1, ne sont pas encore écrits.</p>
+        <p className="text-[15px] text-[#3D5A78]">Le niveau A1 est complet. Les niveaux A2 à C1 ne sont pas encore écrits.</p>
       </section>
     </main>
   );

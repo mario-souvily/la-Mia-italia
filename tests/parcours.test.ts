@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { LECONS_ADULTE, exercicesDe, phraseComplete, textesItaliensAdulte } from "../src/contenus/adulte";
+import { LECONS_ADULTE, exercicesDe, phraseComplete, revisionsPour, textesItaliensAdulte } from "../src/contenus/adulte";
 import { serieDeJours } from "../src/composants/Adulte";
 import { melanger } from "../src/composants/LeconAdulte";
 import { DIALOGUES } from "../src/contenus/dialogues";
@@ -138,7 +138,7 @@ ok(Object.keys(adapte.enfants).join() === "enfant1,enfant2" && (adapte.famille a
 ok(adapterAuxPlaces(inst, ["alessia", "eleanor", "enfant3", "enfant4"]) === inst, "même édition : rien ne change");
 
 // --- Cours de l'adulte « Il mio italiano » (ADR-044) ---
-ok(LECONS_ADULTE.length >= 12 && new Set(LECONS_ADULTE.map((l) => l.id)).size === LECONS_ADULTE.length, "leçons de l'adulte : identifiants uniques");
+ok(LECONS_ADULTE.length >= 24 && new Set(LECONS_ADULTE.map((l) => l.id)).size === LECONS_ADULTE.length, "leçons de l'adulte : identifiants uniques");
 for (const l of LECONS_ADULTE) {
   ok(/^a1-\d\d$/.test(l.id) && l.titreIt && l.titre && l.objectif, `${l.id} : titres et objectif`);
   ok(l.dialogue.length >= 4 && l.dialogue.every((r) => r.qui && r.it && r.fr), `${l.id} : dialogue complet`);
@@ -160,6 +160,12 @@ for (const l of LECONS_ADULTE) {
   }
 }
 for (const t of textesItaliensAdulte()) ok(fichierVoix(t), `voix de l'adulte : ${t}`);
+// Révision des exercices ratés (ADR-047) : pas ceux de la leçon en cours, pas les clés inconnues, au plus 5.
+{
+  const r = revisionsPour(["a1-01#0", "a1-02#3", "zz#1", "a1-01#999", "a1-03#1"], "a1-02");
+  ok(r.length === 2 && r[0].cle === "a1-01#0" && r[0].lecon.id === "a1-01" && r[1].cle === "a1-03#1" && JSON.stringify(r[0].exercice) === JSON.stringify(exercicesDe(LECONS_ADULTE[0])[0]), "révisions retrouvées par leur clé");
+  ok(revisionsPour(Array.from({ length: 9 }, (_, i) => `a1-01#${i}`), "a1-05").length === 5 && revisionsPour([], "a1-01").length === 0, "au plus 5 révisions par leçon");
+}
 ok(melanger([1, 2, 3, 4, 5], "a").join() === melanger([1, 2, 3, 4, 5], "a").join(), "le mélange est fixe");
 ok(serieDeJours(["2026-12-26", "2026-12-27", "2026-12-28"], "2026-12-28") === 3 && serieDeJours(["2026-12-26", "2026-12-27"], "2026-12-28") === 2 && serieDeJours(["2026-12-25"], "2026-12-28") === 0 && serieDeJours([], "2026-12-28") === 0, "série de jours de l'adulte");
 

@@ -236,3 +236,6 @@
 - **Après tout changement d'un texte italien du cours**, relance la fabrication des voix : le test `parcours.test.ts` vérifie que chaque phrase a son fichier.
 - **Le bouton retour de l'accueil du cours mène à l'accueil de l'appli**, pas à l'espace parent : c'est voulu, sinon la barrière redemande sa multiplication.
 - **Les tableaux de grammaire ne sont pas dits** : « ce, ci », « 21 » ne se lisent pas tels quels.
+- **N'insère pas un exercice au milieu d'une leçon déjà publiée** (ADR-047) : la liste « à revoir » d'un appareil retient le RANG de l'exercice. Ajoute les nouveaux exercices à la fin de `exercices`.
+- **Le robot `robot-nouveautes.mjs` apprend les phrases à remettre en ordre en lisant la correction** : si tu changes le texte « La bonne réponse : … » de `LeconAdulte.tsx`, adapte-le.
+- **Icône (ADR-046)** : le fond de l'icône adaptative est `drawable/ic_launcher_background.xml` (drapeau), plus la couleur de `values/`. Les deux fichiers `mipmap-anydpi-v26/*.xml` sont réécrits par `scripts/store/icones.py`.

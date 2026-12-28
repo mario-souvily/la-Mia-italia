@@ -593,11 +593,11 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Alternatives écartées** : renommer les 329 fichiers d'images et toutes les tables en italien (long, risqué, sans gain pour l'enfant) ; garder les mots anglais comme identifiants cachés sans le dire (piège pour le suivant : d'où ce champ nommé et documenté).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.** Ne traduis jamais un champ `img`.
 
-## ADR-043 — Les chansons anglaises sont retirées ; pas encore de chansons italiennes (27/12/2026)
+## ADR-043 — Les chansons anglaises sont retirées ; l'appli d'italien n'a pas de chansons (27 et 28/12/2026)
 
 - **Décision** : les 23 comptines anglaises (LibriVox) et leurs fichiers (`public/audio/histoires/`, 3,8 Mo) sont retirés. `contes-audio.ts` exporte une liste vide ; la partie « Canzoni » de l'écran des histoires ne s'affiche que s'il y a des chansons ; le mode voiture ne dit que des mots.
 - **Pourquoi** : une appli d'italien ne peut pas faire chanter en anglais. Trouver des comptines italiennes dont le texte ET l'enregistrement sont libres demande une recherche et une écoute qui ne sont pas faites.
-- **Reste à faire (demande de Mario : chansons du domaine public avec un enregistrement libre)** : chercher sur LibriVox et Wikimedia Commons des comptines italiennes chantées, vérifier la licence de chaque enregistrement, les minuter, puis les ajouter comme dans l'appli d'anglais (ADR-019 à ADR-025).
+- **Décision de Mario du 28/12/2026 : PAS de chansons dans l'appli d'italien.** Ne cherche pas de comptines italiennes. L'écran des histoires s'appelle « Le storie ».
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine** : ne remets pas les chansons anglaises.
 
 ## ADR-044 — « Il mio italiano » : le cours d'italien de l'adulte (28/12/2026, demande de Mario)
@@ -609,9 +609,9 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
   - Les contenus sont dans `src/contenus/adulte.ts` ; les écrans dans `Adulte.tsx` (accueil) et `LeconAdulte.tsx` ; les progrès dans `stockage.ts` (clé `lmi.adulte`).
   - Score = exercices réussis du premier coup. Un exercice raté revient une fois à la fin. On peut ouvrir n'importe quelle leçon.
   - Voix : Serena, comme pour les enfants (ADR-041). Tous les textes italiens entendus sont enregistrés.
-- **ÉTAT AU 28/12/2026 — À LIRE** : seules les **12 premières leçons du niveau A1** existent (saluer, se présenter, prononciation, articles, au café, avoir, nombres, verbes en -are, -ere et -ire, négation et questions, famille et possessifs, « c'è / ci sono »). Le cours « complet » demandé n'est PAS fait : il reste la fin du A1 (heure, jours, verbes irréguliers, prépositions, passé composé…), puis A2, B1, B2, C1, soit plusieurs centaines de leçons.
+- **ÉTAT AU 28/12/2026 — À LIRE** : le **niveau A1 est complet : 24 leçons** (saluer, se présenter, prononciation, articles, au café, avoir, nombres et prix, verbes en -are, -ere et -ire, négation et questions, famille et possessifs, « c'è / ci sono », jours et date, l'heure, « andare » et les prépositions de lieu, « fare / stare / dare », « volere / potere / dovere », prépositions articulées, « mi piace », au restaurant, verbes réfléchis, adjectifs, demander son chemin et impératif, passato prossimo). Le cours « complet » demandé par Mario n'est PAS fait : les niveaux **A2, B1, B2 et C1 ne sont pas écrits** (plusieurs centaines de leçons). Pour en ajouter : écris-les dans `contenus/adulte.ts` sur le même modèle (le type `niveau` et le titre de l'accueil sont à élargir), puis relance les voix.
 - **AUCUN ITALOPHONE N'A RELU CE COURS.** Il a été écrit par l'assistant. Avant de s'y fier, le faire relire.
-- **Pas fait** : révision espacée des mots ratés ; exercices où l'on PARLE (micro) ou où l'on ÉCRIT au clavier ; les progrès de l'adulte ne sont ni dans le partage entre appareils ni dans la sauvegarde par code.
+- **Pas fait** : exercices où l'on PARLE (micro) ou où l'on ÉCRIT au clavier ; les progrès de l'adulte ne sont ni dans le partage entre appareils ni dans la sauvegarde par code.
 - **Alternatives écartées** : une appli séparée pour l'adulte (Mario la veut dans cette appli) ; un accès depuis l'accueil des enfants (un enfant y entrerait) ; fabriquer les exercices au hasard (tests instables, et l'affichage du build et celui du navigateur différeraient).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
 
@@ -622,4 +622,26 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
   - **Pourquoi ne pas l'avoir supprimé** : il touche plus de 100 fichiers (chaque texte d'écran passe par `tr()`). Le supprimer ne change rien pour l'enfant et fait courir le risque de casser un écran. Le rallumer un jour (par exemple pour une famille italienne ou espagnole) tient en une ligne de `stockage.ts` et deux boutons.
   - **Conséquence pour toi** : quand tu ajoutes un texte français passé à `tr("…")`, le test demande toujours sa traduction dans `traductions-es.ts`. Ajoute-la, ou écris le texte sans `tr()` (comme dans le cours de l'adulte).
 - **Alternative écartée** : supprimer tout l'espagnol (voir ci-dessus).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-046 — Icône : la licorne sur le drapeau italien (28/12/2026)
+
+- **Décision** : l'icône de l'appli garde la licorne, sur un fond aux trois bandes du drapeau italien (vert, blanc, rouge). Fait par `scripts/store/icones.py` : icônes Android de toutes les tailles, fond de l'icône adaptative (`drawable/ic_launcher_background.xml`) et `store/icone-512.png`. L'écran de démarrage garde le fond ciel.
+- **Pourquoi** : l'appli d'anglais a la même licorne sur fond ciel. Avec les deux applis sur le même téléphone, on ne pouvait pas les distinguer.
+- **Aussi refaites le 28/12/2026** : la bannière et les 10 captures du Store (`scripts/store/captures.mjs`, à relancer après tout changement visible).
+- **Alternative écartée** : un autre animal (la licorne est le compagnon par défaut et le visage des deux applis).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-047 — Cours de l'adulte : ce qui est raté revient à la leçon suivante (28/12/2026, demande de Mario)
+
+- **Demande de Mario** : « si un exercice a été raté, qu'il revienne sur la leçon d'après, pour rattraper et revoir les points importants ».
+- **Décision**
+  - Un exercice raté du premier coup est noté « à revoir » sur l'appareil (`lmi.adulte`, champ `aRevoir`, clé « idLeçon#rang »).
+  - Il revient d'abord une fois à la fin de la leçon en cours (comme avant).
+  - Au début des exercices de la leçon SUIVANTE (n'importe laquelle), jusqu'à 5 exercices à revoir passent EN PREMIER, avec un encadré : la leçon d'origine et le rappel de sa règle de grammaire.
+  - Réussi : il sort de la liste. Raté de nouveau : il y reste et reviendra à la leçon d'après. Les révisions ne comptent pas dans le score de la leçon.
+  - L'accueil du cours affiche le nombre d'exercices à revoir. La liste est plafonnée à 60.
+- **Où** : `stockage.ts` (`enregistrerLeconAdulte`), `contenus/adulte.ts` (`revisionsPour`), `LeconAdulte.tsx` (file des exercices), `Adulte.tsx`.
+- **Limite connue** : la clé contient le RANG de l'exercice. Si tu insères ou retires un exercice au milieu d'une leçon déjà publiée, les anciennes clés de cette leçon désignent un autre exercice. Ajoute plutôt à la fin.
+- **Alternatives écartées** : une révision espacée avec des dates (plus fine, mais Mario a demandé « la leçon d'après ») ; refaire toute la leçon ratée (décourageant à 5-10 minutes par jour).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

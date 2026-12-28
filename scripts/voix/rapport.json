@@ -195,6 +195,10 @@
   "entendu": "o fretta",
   "score": 0.94
  },
+ "ho letto": {
+  "entendu": "o letto",
+  "score": 0.93
+ },
  "ho sete": {
   "entendu": "Ossete.",
   "score": 0.77
@@ -202,6 +206,10 @@
  "ho sonno": {
   "entendu": "o sonno?",
   "score": 0.93
+ },
+ "il semaforo": {
+  "entendu": "I semaforo.",
+  "score": 0.95
  },
  "m|Ho fame!": {
   "entendu": "o fame?",
@@ -214,6 +222,10 @@
  "m|Ho sonno.": {
   "entendu": "o sonno?",
   "score": 0.93
+ },
+ "poi": {
+  "entendu": "Bye!",
+  "score": 0.0
  },
  "quaranta": {
   "entendu": "40.",
@@ -230,6 +242,10 @@
  "scimmia": {
   "entendu": "Cimia",
   "score": 0.83
+ },
+ "vecchio": {
+  "entendu": "Becchio.",
+  "score": 0.86
  },
  "ventuno": {
   "entendu": "Venti uno!",

@@ -5,8 +5,12 @@
  *
  * DONNÉES : contenus/adulte.ts (leconAdulte, exercicesDe). VOIX : metier/voix.ts → dire() (fichiers enregistrés).
  * PROGRÈS : enregistrerLeconAdulte(id, score) à l'arrivée sur le bilan, UNE fois (réf `enregistre`).
- * SCORE : pourcentage d'exercices réussis DU PREMIER COUP. Une erreur n'arrête rien : on voit la bonne réponse,
- *   on continue, et l'exercice raté revient UNE fois à la fin (il ne compte plus dans le score).
+ * SCORE : pourcentage d'exercices DE LA LEÇON réussis DU PREMIER COUP. Une erreur n'arrête rien : on voit la bonne
+ *   réponse, on continue, et l'exercice raté revient UNE fois à la fin (il ne compte plus dans le score).
+ * RÉVISION (ADR-047, demande de Mario) : un exercice raté est noté « à revoir » (stockage.ts, aRevoir). Au début des
+ *   exercices de la leçon SUIVANTE (n'importe laquelle), jusqu'à 5 exercices à revoir passent en premier, avec le
+ *   rappel de leur règle. Réussi : il sort de la liste. Raté de nouveau : il y reste et reviendra à la leçon d'après.
+ *   Les révisions ne comptent pas dans le score de la leçon.
  * ORDRE DES RÉPONSES : mélangé par melanger(), un mélange FIXE calculé à partir du texte (pas Math.random) :
  *   le serveur (build) et le navigateur affichent le même ordre, et les tests sont stables.
  *   La bonne réponse est toujours choix[0] dans les données : NE COMPARE JAMAIS avec une position à l'écran.
@@ -16,8 +20,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BoutonRetour } from "@/composants/BoutonRetour";
 import { BoutonSon } from "@/composants/BoutonSon";
-import { exercicesDe, leconAdulte, phraseComplete, LECONS_ADULTE, type Exercice } from "@/contenus/adulte";
-import { enregistrerLeconAdulte } from "@/donnees/stockage";
+import { exercicesDe, leconAdulte, phraseComplete, revisionsPour, LECONS_ADULTE, type Exercice, type Revision } from "@/contenus/adulte";
+import { enregistrerLeconAdulte, lireAdulte } from "@/donnees/stockage";
 import { arreter, dire } from "@/metier/voix";
 
 type Temps = "ascolta" | "parole" | "grammatica" | "esercizi" | "bilan";
@@ -122,36 +126,57 @@ function UnExercice({ e, onFini }: { e: Exercice; onFini: (ok: boolean) => void 
   );
 }
 
+/** Un exercice dans la file : ceux de la leçon, précédés des exercices ratés dans les leçons d'avant (`revision`). */
+interface Element { cle: string; e: Exercice; revision?: Revision }
+
 export function LeconAdulte({ id }: { id: string }) {
   const lecon = leconAdulte(id)!; // la page (app/adulte/[lecon]) a déjà vérifié que la leçon existe
-  const exercices = useMemo(() => exercicesDe(lecon), [lecon]);
+  const [revisions, setRevisions] = useState<Revision[]>([]); // lues sur l'appareil après le premier affichage
+  // La file : d'abord ce qu'il faut revoir (ADR-047), puis les exercices de la leçon.
+  const elements = useMemo<Element[]>(
+    () => [...revisions.map((r) => ({ cle: r.cle, e: r.exercice, revision: r })), ...exercicesDe(lecon).map((e, i) => ({ cle: `${lecon.id}#${i}`, e }))],
+    [lecon, revisions],
+  );
+  const total = elements.length - revisions.length; // exercices de la leçon : seuls eux comptent dans le score
   const [temps, setTemps] = useState<Temps>("ascolta");
-  const [file, setFile] = useState<number[]>(() => exercices.map((_, i) => i)); // exercices restants (les ratés reviennent à la fin)
-  const [rates, setRates] = useState<number[]>([]); // ratés au premier passage
+  const [file, setFile] = useState<number[]>([]); // rangs (dans `elements`) restant à faire ; remplie en entrant dans « esercizi »
+  const [rates, setRates] = useState<number[]>([]); // ratés au premier passage (rangs dans `elements`)
   const [passe, setPasse] = useState(0); // change à chaque exercice : remet UnExercice à zéro
   const enregistre = useRef(false);
-  const score = Math.round((100 * (exercices.length - rates.length)) / exercices.length);
+  const ratesLecon = rates.filter((i) => !elements[i].revision);
+  const score = Math.round((100 * (total - ratesLecon.length)) / total);
   const suivante = LECONS_ADULTE[LECONS_ADULTE.findIndex((l) => l.id === id) + 1];
 
   useEffect(() => () => void arreter(), []); // on quitte la leçon : la voix se tait
   useEffect(() => {
+    const lire = () => setRevisions(revisionsPour(lireAdulte().aRevoir, id));
+    lire();
+  }, [id]);
+  useEffect(() => {
     if (temps !== "bilan" || enregistre.current) return;
     enregistre.current = true;
-    enregistrerLeconAdulte(id, score);
-  }, [temps, id, score]);
+    const cles = (rangs: number[]) => rangs.map((i) => elements[i].cle);
+    enregistrerLeconAdulte(id, score, cles(rates), cles(elements.map((_, i) => i).filter((i) => !rates.includes(i))));
+  }, [temps, id, score, rates, elements]);
 
   const fini = (ok: boolean) => {
     const [courant, ...reste] = file;
     const premierPassage = !rates.includes(courant);
-    if (!ok && premierPassage) {
-      setRates([...rates, courant]);
-      setFile([...reste, courant]); // il revient une fois à la fin
-    } else setFile(reste);
+    // Raté : il est noté « à revoir ». Un exercice DE LA LEÇON revient en plus une fois à la fin ; une révision ratée
+    // ne revient pas tout de suite (elle reviendra à la leçon suivante).
+    const revient = !ok && premierPassage && !elements[courant].revision;
+    if (!ok && premierPassage) setRates([...rates, courant]);
+    const suite = revient ? [...reste, courant] : reste;
+    setFile(suite);
     setPasse(passe + 1);
-    if ((ok || !premierPassage) && reste.length === 0) setTemps("bilan");
+    if (suite.length === 0) setTemps("bilan");
   };
   const etape = TEMPS.indexOf(temps);
-  const avancer = () => setTemps(TEMPS[etape + 1]);
+  const avancer = () => {
+    if (TEMPS[etape + 1] === "esercizi") setFile(elements.map((_, i) => i));
+    setTemps(TEMPS[etape + 1]);
+  };
+  const courant = file.length ? elements[file[0]] : null;
 
   return (
     <main className="flex-1 flex flex-col items-center gap-5 px-5 pt-5 pb-10 max-w-[720px] w-full mx-auto">
@@ -207,16 +232,24 @@ export function LeconAdulte({ id }: { id: string }) {
             </table>
           </>
         )}
-        {temps === "esercizi" && file.length > 0 && (
+        {temps === "esercizi" && courant && (
           <>
-            <p className="text-[14px] text-[#3D5A78]">{rates.includes(file[0]) ? "Exercice à revoir" : `Exercice ${Math.min(passe + 1, exercices.length)} sur ${exercices.length}`}</p>
-            <UnExercice key={passe} e={exercices[file[0]]} onFini={fini} />
+            {courant.revision ? (
+              // Un exercice raté dans une leçon d'avant : on rappelle d'où il vient et quelle règle il travaille.
+              <div data-revision={courant.cle} className="rounded-[18px] bg-[#FFF4D6] px-4 py-3 text-[15px]">
+                <b>À revoir</b> · leçon « {courant.revision.lecon.titreIt} »<br />
+                <span className="text-[#3D5A78]">Rappel ({courant.revision.lecon.grammaire.titre}) : {courant.revision.lecon.grammaire.lignes[0]}</span>
+              </div>
+            ) : (
+              <p className="text-[14px] text-[#3D5A78]">{rates.includes(file[0]) ? "Exercice à refaire" : `Exercice ${Math.min(passe + 1 - revisions.length, total)} sur ${total}`}</p>
+            )}
+            <UnExercice key={passe} e={courant.e} onFini={fini} />
           </>
         )}
         {temps === "bilan" && (
           <>
             <h2 className="titre text-[26px] text-encre">Leçon terminée : {score} %</h2>
-            <p className="text-[17px]">{rates.length === 0 ? "Aucune erreur. Complimenti!" : `${rates.length} exercice${rates.length > 1 ? "s" : ""} à revoir. Refais la leçon demain : c’est en répétant qu’on retient.`}</p>
+            <p className="text-[17px]">{rates.length === 0 ? "Aucune erreur. Complimenti!" : `${rates.length} exercice${rates.length > 1 ? "s" : ""} à revoir : tu les retrouveras au début de ta prochaine leçon.`}</p>
             <div className="flex flex-wrap gap-3">
               {suivante && <Link href={`/adulte/${suivante.id}/`} data-adulte-suite className={`${bouton} bg-feuille shadow-[0_5px_0_#1C6646]`}>Leçon suivante</Link>}
               <Link href="/adulte/" className={`${bouton} bg-encre shadow-[0_5px_0_#0B2440]`}>Mes leçons</Link>

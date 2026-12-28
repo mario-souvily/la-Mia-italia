@@ -398,21 +398,32 @@ export const EVENEMENT_CHANGEMENT = EVENEMENT;
 export interface ProgresAdulte {
   lecons: Record<string, { score: number; fois: number }>;
   jours: string[];
+  /**
+   * Les exercices RATÉS, à revoir au début de la leçon suivante (demande de Mario, ADR-047). Une clé = « idLeçon#rang »,
+   * le rang étant celui de l'exercice dans exercicesDe(leçon). Une clé part quand l'exercice est enfin réussi.
+   */
+  aRevoir: string[];
 }
 
 export function lireAdulte(): ProgresAdulte {
   const p = lire<ProgresAdulte>("lmi.adulte");
-  return { lecons: p?.lecons ?? {}, jours: p?.jours ?? [] };
+  return { lecons: p?.lecons ?? {}, jours: p?.jours ?? [], aRevoir: p?.aRevoir ?? [] };
 }
 
-/** Enregistre une leçon terminée : garde le MEILLEUR score, compte la fois, note le jour. */
-export function enregistrerLeconAdulte(id: string, score: number): void {
+/**
+ * Enregistre une leçon terminée : garde le MEILLEUR score, compte la fois, note le jour, et met à jour la liste à revoir :
+ * `reussis` (clés des exercices réussis du premier coup, révisions comprises) en sortent, `rates` y entrent.
+ * La liste est plafonnée à 60 clés (les plus anciennes partent) : elle ne doit jamais devenir un mur.
+ */
+export function enregistrerLeconAdulte(id: string, score: number, rates: string[] = [], reussis: string[] = []): void {
   const p = lireAdulte();
   const avant = p.lecons[id];
   const jour = aujourdhui();
+  const aRevoir = [...p.aRevoir.filter((c) => !reussis.includes(c) && !rates.includes(c)), ...rates].slice(-60);
   ecrire("lmi.adulte", {
     lecons: { ...p.lecons, [id]: { score: Math.max(avant?.score ?? 0, Math.round(score)), fois: (avant?.fois ?? 0) + 1 } },
     jours: p.jours.includes(jour) ? p.jours : [...p.jours, jour].slice(-400),
+    aRevoir,
     maj: Date.now(),
   });
 }
