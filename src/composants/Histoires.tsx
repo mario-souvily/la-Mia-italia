@@ -32,7 +32,7 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
     setQui({ prenom: prenomDe(enfant) ?? "", compagnon: lireCompagnon(enfant) });
   }, [enfant]);
   useEffect(() => {
-    const t = setTimeout(() => direSuite([[tr("Choisis une histoire ou une comptine."), tr.langue], ["Storie e canzoni!", "it"]]), 400);
+    const t = setTimeout(() => direSuite([[tr("Choisis une histoire."), tr.langue], ["Le storie!", "it"]]), 400);
     return () => clearTimeout(t);
   }, []);
   const bloc = (sorte: Histoire["sorte"], titre: string, sous: string, fond: string, perso = false) => (
@@ -55,14 +55,14 @@ export function ListeHistoires({ enfant }: { enfant: string }) {
     <main className="min-h-screen bg-lilas flex flex-col items-center px-4 pt-5 pb-10 gap-4 max-w-[520px] mx-auto w-full">
       <div className="self-stretch flex items-center gap-4">
         <BoutonRetour vers={`/carte/${enfant}/`} />
-        <h1 className="titre text-[28px] text-[#2E1A5C]">Storie e canzoni</h1>
+        <h1 className="titre text-[28px] text-[#2E1A5C]">Le storie</h1>
       </div>
       <Link href={`/voiture/${enfant}/`} className="titre self-stretch h-[64px] rounded-full bg-[#123A63] shadow-[0_6px_0_#0A2440] text-white text-[21px] flex items-center justify-center gap-2 active:translate-y-1">
         🚗 In macchina <span className="text-[14px] font-bold opacity-80">{tr("· écouter sans regarder")}</span>
       </Link>
       {qui && qui.prenom && bloc("histoire", "⭐ Le mie storie", tr("les histoires de {0}", qui.prenom), "#FFF6D6", true)}
       {bloc("histoire", "📖 Storie", "histoires", "#FFF1E2")}
-      {/* Pas encore de chansons italiennes (contes-audio.ts, ADR-043) : la partie ne s'affiche que s'il y en a. */}
+      {/* Pas de chansons dans l'appli d'italien (ADR-043, décision de Mario) : la partie ne s'afficherait que s'il y en avait. */}
       {HISTOIRES.some((h) => h.sorte === "comptine") && bloc("comptine", "🎵 Canzoni", "comptines", "#EAF6FF")}
     </main>
   );

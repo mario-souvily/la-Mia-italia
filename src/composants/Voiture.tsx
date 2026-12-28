@@ -109,7 +109,7 @@ export function Voiture({ enfant }: { enfant: string }) {
             <p className="text-[22px] font-bold opacity-80">{affiche.sous}</p>
           </>
         ) : (
-          <p className="text-[19px] font-bold opacity-90">{tr("Touche le gros bouton, puis pose le téléphone : les mots et les chansons s'enchaînent tout seuls. Écoute et répète !")}</p>
+          <p className="text-[19px] font-bold opacity-90">{tr("Touche le gros bouton, puis pose le téléphone : les mots s'enchaînent tout seuls. Écoute et répète !")}</p>
         )}
       </div>
       <button type="button" onClick={() => setEnLecture(!enLecture)} aria-label={enLecture ? "Pause" : "Lecture"} className={`titre w-[190px] h-[190px] rounded-full text-[72px] active:translate-y-1 ${enLecture ? "bg-[#F08A3C] shadow-[0_10px_0_#B85F1C]" : "bg-feuille shadow-[0_10px_0_#1C6646]"}`}>

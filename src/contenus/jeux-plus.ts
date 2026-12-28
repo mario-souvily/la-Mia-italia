@@ -198,6 +198,6 @@ export const consigneZone = (zone: Zone) => `Colora ${zone.it} di ${COULEURS_IT[
  * synthèse du téléphone (scripts/voix/textes.ts relève aussi les phrases écrites en dur dans les composants).
  */
 export const PHRASES_APPLI: string[] = [
-  "Bingo!", "Ben fatto!", "Che squadra!", "Fine!", "Storie e canzoni!", "Le mie sfide!", "Una medaglia per te!", "Ciao! Come stai?", "Tocca a te!",
+  "Tombola!", "Ben fatto!", "Che squadra!", "Fine!", "Le storie!", "Le mie sfide!", "Una medaglia per te!", "Ciao! Come stai?", "Tocca a te!",
   "C'è il sole!", "Piove!", "È nuvoloso!", "Nevica!", "C'è vento!", "Simone dice!", "Non muoverti!", "Ancora!", "Scegli un disegno!", "Cantiamo!", "Zero", "zero",
 ];
