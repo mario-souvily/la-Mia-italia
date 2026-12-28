@@ -19,6 +19,10 @@
   "entendu": "Costa 67 euro.",
   "score": 0.59
  },
+ "Crepi!": {
+  "entendu": "CreaPi",
+  "score": 0.91
+ },
  "D come delfino.": {
   "entendu": "Di come delfino.",
   "score": 0.97
@@ -127,6 +131,10 @@
   "entendu": "Metti il capotto.",
   "score": 0.97
  },
+ "Mio fratello maggiore ha quarant'anni.": {
+  "entendu": "mio fratello maggiore a 40 anni.",
+  "score": 0.85
+ },
  "Muoviamoci!": {
   "entendu": "Moviamoci!",
   "score": 0.95
@@ -198,6 +206,10 @@
  "Y come yo-yo.": {
   "entendu": "y come io io.",
   "score": 0.83
+ },
+ "boh": {
+  "entendu": "Doh.",
+  "score": 0.67
  },
  "cinquanta": {
   "entendu": "50",
