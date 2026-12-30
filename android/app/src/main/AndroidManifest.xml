@@ -54,6 +54,8 @@
     <!-- Micro : « je m'enregistre et je m'écoute » (Enregistreur.tsx, ADR-033). L'enregistrement reste dans la mémoire
          de la page : il n'est ni conservé ni envoyé. Android demande l'accord au premier appui sur le micro.
          MODIFY_AUDIO_SETTINGS est exigé par la WebView pour ouvrir le micro. -->
+    <!-- Rappel quotidien du cours de l'adulte (ADR-052) : Android 13+ exige cette permission pour afficher une notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
