@@ -11,121 +11,25 @@
  *   exercices de la leçon SUIVANTE (n'importe laquelle), jusqu'à 5 exercices à revoir passent en premier, avec le
  *   rappel de leur règle. Réussi : il sort de la liste. Raté de nouveau : il y reste et reviendra à la leçon d'après.
  *   Les révisions ne comptent pas dans le score de la leçon.
- * ORDRE DES RÉPONSES : mélangé par melanger(), un mélange FIXE calculé à partir du texte (pas Math.random) :
- *   le serveur (build) et le navigateur affichent le même ordre, et les tests sont stables.
- *   La bonne réponse est toujours choix[0] dans les données : NE COMPARE JAMAIS avec une position à l'écran.
- * EXERCICE « ordre » : la phrase est découpée aux espaces ; on compare les mots posés, joints par un espace.
+ * UN EXERCICE : ExerciceAdulte.tsx (UnExercice), partagé avec les bilans. Depuis le 30/12/2026 (ADR-050) une leçon
+ *   finit par trois exercices actifs : écrire un mot, une dictée, dire une phrase.
+ * BOUTON « TORTUE » : redit la réplique lentement (voix.ts → VITESSE_LENTE).
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { bouton, BoutonLent, parler, UnExercice } from "@/composants/ExerciceAdulte";
 import { BoutonRetour } from "@/composants/BoutonRetour";
 import { BoutonSon } from "@/composants/BoutonSon";
-import { exercicesDe, leconAdulte, phraseComplete, revisionsPour, LECONS_ADULTE, type Exercice, type Revision } from "@/contenus/adulte";
+import { exercicesDe, leconAdulte, revisionsPour, LECONS_ADULTE, type Exercice, type Revision } from "@/contenus/adulte";
 import { enregistrerLeconAdulte, lireAdulte } from "@/donnees/stockage";
-import { arreter, dire } from "@/metier/voix";
+import { arreter } from "@/metier/voix";
+
+// Le mélange fixe vit maintenant dans ExerciceAdulte.tsx ; réexporté ici pour les tests qui l'importent d'ici.
+export { melanger } from "@/composants/ExerciceAdulte";
 
 type Temps = "ascolta" | "parole" | "grammatica" | "esercizi" | "bilan";
 const TEMPS: Temps[] = ["ascolta", "parole", "grammatica", "esercizi", "bilan"];
 const TITRES: Record<Temps, string> = { ascolta: "Ascolta", parole: "Parole", grammatica: "Grammatica", esercizi: "Esercizi", bilan: "Bravo!" };
-/** Les adultes écoutent à vitesse normale (les enfants : 0,65). Ne vaut que pour la voix du téléphone ; un fichier enregistré garde sa vitesse. */
-const VITESSE = 0.9;
-const parler = (t: string) => void dire(t, "it", VITESSE);
-
-/** Mélange fixe : même texte → même ordre, partout. */
-export function melanger<T>(liste: T[], graine: string): T[] {
-  let h = 2166136261;
-  for (const c of graine) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
-  const l = [...liste];
-  for (let i = l.length - 1; i > 0; i--) {
-    h = (Math.imul(h, 1664525) + 1013904223) >>> 0;
-    const j = h % (i + 1);
-    [l[i], l[j]] = [l[j], l[i]];
-  }
-  return l;
-}
-
-const bouton = "titre h-14 px-6 rounded-full text-white text-[20px] flex items-center justify-center active:translate-y-1 disabled:opacity-40";
-
-/** Un exercice. `onFini(reussiDuPremierCoup)` est appelé quand l'adulte touche « Continuer ». */
-function UnExercice({ e, onFini }: { e: Exercice; onFini: (ok: boolean) => void }) {
-  const cle = e.type === "ordre" || e.type === "ecoute" ? e.it : e.type === "trou" ? e.phrase : e.question;
-  const choix = useMemo(() => (e.type === "ordre" ? melanger(e.it.split(" "), cle) : melanger(e.choix, cle)), [e, cle]);
-  const [reponse, setReponse] = useState<string | null>(null); // choix touché (choix, trou, ecoute)
-  const [poses, setPoses] = useState<number[]>([]); // positions des mots posés (ordre)
-  const [valide, setValide] = useState(false);
-  const bonne = e.type === "ordre" ? e.it : e.choix[0];
-  const donnee = e.type === "ordre" ? poses.map((i) => choix[i]).join(" ") : reponse;
-  const juste = donnee === bonne;
-  const aDire = e.type === "trou" ? phraseComplete(e) : e.type === "ordre" || e.type === "ecoute" ? e.it : null;
-
-  useEffect(() => {
-    if (e.type === "ecoute") parler(e.it); // on entend la phrase en arrivant
-  }, [e]);
-
-  const valider = () => {
-    setValide(true);
-    if (aDire && e.type !== "ecoute") parler(aDire); // on entend la bonne phrase, juste ou pas
-  };
-
-  return (
-    <div data-exercice={e.type} className="w-full flex flex-col gap-4">
-      {e.type === "choix" && <p className="titre text-[22px] text-encre">{e.question}</p>}
-      {e.type === "trou" && (
-        <div>
-          <p className="text-[15px] text-[#3D5A78]">Complète la phrase.</p>
-          <p className="titre text-[24px] text-encre">{valide ? phraseComplete(e) : e.phrase}</p>
-          <p className="text-[16px] text-[#3D5A78]">{e.fr}</p>
-        </div>
-      )}
-      {e.type === "ecoute" && (
-        <div className="flex items-center gap-3">
-          <BoutonSon onClick={() => parler(e.it)} etiquette="Réécouter la phrase" />
-          <p className="titre text-[22px] text-encre">{valide ? e.it : "Écoute. Que veut dire cette phrase ?"}</p>
-        </div>
-      )}
-      {e.type === "ordre" && (
-        <div>
-          <p className="text-[15px] text-[#3D5A78]">Traduis en remettant les mots dans l’ordre.</p>
-          <p className="titre text-[22px] text-encre">{e.fr}</p>
-          <div data-phrase className="min-h-[64px] mt-2 p-3 rounded-[20px] bg-[#EAF6FF] flex flex-wrap gap-2">
-            {poses.map((i, rang) => (
-              <button key={rang} type="button" disabled={valide} onClick={() => setPoses(poses.filter((_, r) => r !== rang))} className="h-11 px-4 rounded-full bg-white font-bold text-[18px] shadow-[0_3px_0_#CFE3F5]">{choix[i]}</button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {e.type === "ordre" ? (
-        <div className="flex flex-wrap gap-2">
-          {choix.map((mot, i) => (
-            <button key={i} type="button" data-mot={mot} disabled={valide || poses.includes(i)} onClick={() => setPoses([...poses, i])} className="h-11 px-4 rounded-full bg-white border-2 border-[#9ACFE3] font-bold text-[18px] disabled:opacity-25">{mot}</button>
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-2">
-          {choix.map((c) => {
-            const etat = !valide ? (reponse === c ? "border-encre bg-[#EAF6FF]" : "border-[#CFE3F5] bg-white") : c === bonne ? "border-feuille bg-[#DFF5E8]" : reponse === c ? "border-corail bg-[#FDE8E2]" : "border-[#CFE3F5] bg-white opacity-50";
-            return (
-              <button key={c} type="button" data-choix={c} data-bon={c === bonne ? "oui" : undefined} disabled={valide} aria-pressed={reponse === c} onClick={() => setReponse(c)} className={`min-h-[56px] px-5 py-2 rounded-[20px] border-2 text-left text-[18px] font-bold ${etat}`}>{c}</button>
-            );
-          })}
-        </div>
-      )}
-
-      {valide && (
-        <p role="status" data-resultat={juste ? "juste" : "faux"} className={`text-[18px] font-bold ${juste ? "text-feuille" : "text-corail"}`}>
-          {juste ? "✓ Giusto!" : `✗ La bonne réponse : ${bonne}`}
-        </p>
-      )}
-      {!valide ? (
-        <button type="button" data-valider disabled={e.type === "ordre" ? poses.length !== choix.length : reponse === null} onClick={valider} className={`${bouton} bg-encre shadow-[0_5px_0_#0B2440]`}>Vérifier</button>
-      ) : (
-        <button type="button" data-continuer onClick={() => onFini(juste)} className={`${bouton} bg-feuille shadow-[0_5px_0_#1C6646]`}>Continuer</button>
-      )}
-    </div>
-  );
-}
-
 /** Un exercice dans la file : ceux de la leçon, précédés des exercices ratés dans les leçons d'avant (`revision`). */
 interface Element { cle: string; e: Exercice; revision?: Revision }
 
@@ -198,6 +102,7 @@ export function LeconAdulte({ id }: { id: string }) {
             {lecon.dialogue.map((r, i) => (
               <div key={i} className="flex items-start gap-3">
                 <BoutonSon onClick={() => parler(r.it)} taille={44} etiquette={`Écouter : ${r.it}`} />
+                <BoutonLent texte={r.it} taille={36} />
                 <p className="flex-1"><span className="text-[14px] font-bold text-[#3D5A78]">{r.qui}</span><br /><span className="titre text-[19px] text-encre">{r.it}</span><br /><span className="text-[15px] text-[#3D5A78]">{r.fr}</span></p>
               </div>
             ))}

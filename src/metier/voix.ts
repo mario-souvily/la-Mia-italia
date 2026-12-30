@@ -35,12 +35,12 @@ export const fichierVoix = (texte: string, langue: Langue = "it", voix?: "m"): s
 let audio: HTMLAudioElement | null = null; // l'enregistrement en cours de lecture
 
 /** Joue un enregistrement ; la promesse vaut false si le fichier n'a pas pu être lu (on retombe alors sur la synthèse). */
-function jouerFichier(nom: string, lent: boolean): Promise<boolean> {
+function jouerFichier(nom: string, taux: number): Promise<boolean> {
   return new Promise((fini) => {
     try {
       const a = new Audio(`${process.env.NEXT_PUBLIC_BASE ?? ""}/voix/${nom}.mp3`);
       audio = a;
-      a.playbackRate = lent ? 0.8 : 1;
+      a.playbackRate = taux; // la hauteur de la voix est conservée par le navigateur (preservesPitch)
       let rendu = false;
       const rendre = (ok: boolean) => {
         if (rendu) return;
@@ -69,6 +69,14 @@ export function estNatif(): boolean {
     return false;
   }
 }
+
+/** Vitesse demandée par le bouton « lent » du cours de l'adulte (ADR-050). */
+export const VITESSE_LENTE = 0.5;
+/**
+ * Vitesse de lecture d'un FICHIER enregistré selon la vitesse demandée : normale (1) dès 0,65 ; un peu ralentie (0,8)
+ * en dessous, comme avant ; nettement ralentie (0,7) pour le bouton « lent » (VITESSE_LENTE et moins).
+ */
+const tauxFichier = (vitesse: number) => (vitesse <= VITESSE_LENTE ? 0.7 : vitesse < VITESSE_PAR_DEFAUT ? 0.8 : 1);
 
 /** Vitesse normale de la voix (1 = vitesse du téléphone). Ralentie le 21/12/2026 : « elle parle trop vite » (Mario). */
 export const VITESSE_PAR_DEFAUT = 0.65;
@@ -158,7 +166,7 @@ export async function direSuite(morceaux: Morceau[], vitesse = VITESSE_PAR_DEFAU
     if (moi !== jeton) return;
     try {
       const fichier = fichierVoix(texte, langue, voix);
-      if (fichier && (await jouerFichier(fichier, vitesse < VITESSE_PAR_DEFAUT))) continue;
+      if (fichier && (await jouerFichier(fichier, tauxFichier(vitesse)))) continue;
       if (moi !== jeton) return;
       if (estNatif()) await direNatif(texte, langue, vitesse);
       else await direWeb(texte, langue, vitesse);

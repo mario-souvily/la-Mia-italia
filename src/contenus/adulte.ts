@@ -29,7 +29,13 @@ export type Exercice =
   /** remettre les mots de la phrase italienne dans l'ordre ; `fr` = la phrase à traduire */
   | { type: "ordre"; it: string; fr: string }
   /** on ENTEND la phrase italienne (elle n'est pas écrite) et on choisit son sens */
-  | { type: "ecoute"; it: string; choix: string[] };
+  | { type: "ecoute"; it: string; choix: string[] }
+  /** ÉCRIRE au clavier (ADR-050) : on lit le français, on tape l'italien */
+  | { type: "ecris"; fr: string; it: string }
+  /** DICTÉE (ADR-050) : on entend la phrase italienne, on la tape */
+  | { type: "dictee"; it: string; fr: string }
+  /** PARLER (ADR-050) : on lit et on dit la phrase à voix haute, on s'enregistre, on se réécoute, on se juge soi-même */
+  | { type: "parle"; it: string; fr: string };
 
 /** Les niveaux écrits. Pour en ajouter un (B1…), ajoute-le ici ET dans NIVEAUX_ADULTE. */
 export type Niveau = "A1" | "A2" | "B1" | "B2" | "C1";
@@ -3773,10 +3779,31 @@ export const leconAdulte = (id: string): LeconAdulte | undefined => LECONS_ADULT
 export const phraseComplete = (e: Extract<Exercice, { type: "trou" }>): string => e.phrase.replace("___", e.choix[0]);
 
 /**
+ * Compare ce que l'adulte a TAPÉ avec la réponse attendue (exercices « ecris » et « dictee »).
+ * On ne compte pas comme faute : les majuscules, la ponctuation, les espaces en trop, l'apostrophe courbe ou droite.
+ * "accent" : tout est bon sauf les accents (« e » pour « è », « perche » pour « perché ») : compté JUSTE, mais l'écran
+ * montre la bonne écriture. Un clavier français rend les accents italiens pénibles ; l'important est le mot.
+ */
+export function comparerSaisie(saisie: string, attendu: string): "juste" | "accent" | "faux" {
+  const net = (t: string) => t.toLowerCase().replace(/[’`´]/g, "'").replace(/[.,;:!?…«»"()\-–—]/g, " ").replace(/\s+/g, " ").trim();
+  const sansAccent = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const a = net(saisie);
+  const b = net(attendu);
+  if (!a) return "faux";
+  return a === b ? "juste" : sansAccent(a) === sansAccent(b) ? "accent" : "faux";
+}
+
+/** Un mot du vocabulaire qu'on peut demander d'ÉCRIRE : court, sans barre, sans parenthèse, sans points de suspension. */
+const tapable = (m: MotAdulte) => /^[\p{L}' ]+[!?]?$/u.test(m.it) && m.it.split(" ").length <= 4 && !m.fr.includes("«");
+
+/**
  * Tous les exercices d'une leçon : ceux écrits à la main, plus ceux fabriqués à partir du vocabulaire
- * (4 mots : « que veut dire… ? ») et du dialogue (2 répliques à comprendre à l'oreille).
+ * (4 mots : « que veut dire… ? ») et du dialogue (2 répliques à comprendre à l'oreille), puis, DEPUIS LE 30/12/2026
+ * (ADR-050), trois exercices actifs : écrire un mot, écrire une réplique sous la dictée, dire une réplique.
  * Les mauvaises réponses viennent de la MÊME leçon : elles sont plausibles, et aucune voix nouvelle n'est nécessaire.
  * Le choix est fixe (pas de hasard) : la leçon est la même à chaque fois, et les tests sont stables.
+ * PIÈGE : la clé d'un exercice à revoir est « idLeçon#rang » dans CETTE liste. N'ajoute un exercice fabriqué qu'À LA FIN,
+ * jamais au milieu : sinon les exercices à revoir déjà notés sur les téléphones désigneraient un autre exercice.
  */
 export function exercicesDe(l: LeconAdulte): Exercice[] {
   const v = l.vocabulaire;
@@ -3785,7 +3812,18 @@ export function exercicesDe(l: LeconAdulte): Exercice[] {
     i % 4 === 0 ? ch(`Que veut dire « ${v[i].it} » ?`, v[i].fr, ...autres(i, "fr")) : ch(`Comment dit-on « ${v[i].fr} » ?`, v[i].it, ...autres(i, "it")));
   const d = l.dialogue;
   const duDialogue: Exercice[] = [1, 3].filter((i) => i < d.length).map((i) => ecoute(d[i].it, d[i].fr, d[(i + 1) % d.length].fr, d[(i + 2) % d.length].fr));
-  return [...duVocabulaire, ...l.exercices, ...duDialogue];
+  // Exercices actifs. Le mot à écrire : le premier mot « tapable » à partir du rang 1 (le rang 0 sert déjà au QCM).
+  const motAEcrire = [...v.slice(1), v[0]].find(tapable);
+  // La dictée : la réplique la plus courte du dialogue (2 mots au moins) ; à parler : la première réplique d'au moins 3 mots.
+  const parTaille = [...d].filter((r) => r.it.split(" ").length >= 2).sort((x, y) => x.it.length - y.it.length);
+  const aDicter = parTaille[0];
+  const aDire = d.find((r) => r !== aDicter && r.it.split(" ").length >= 3) ?? d[0];
+  const actifs: Exercice[] = [
+    ...(motAEcrire ? [{ type: "ecris", fr: motAEcrire.fr, it: motAEcrire.it } as Exercice] : []),
+    ...(aDicter ? [{ type: "dictee", it: aDicter.it, fr: aDicter.fr } as Exercice] : []),
+    ...(aDire ? [{ type: "parle", it: aDire.it, fr: aDire.fr } as Exercice] : []),
+  ];
+  return [...duVocabulaire, ...l.exercices, ...duDialogue, ...actifs];
 }
 
 /**
@@ -3823,4 +3861,76 @@ export function revisionsPour(aRevoir: string[], idCourante: string, max = 5): R
     if (r.length === max) break;
   }
   return r;
+}
+
+/* ---------- Révision espacée du vocabulaire (ADR-050) ---------- */
+
+/** Un mot à réviser, avec la leçon où il a été appris. */
+export interface MotARevoir extends MotAdulte { lecon: string }
+
+/**
+ * Les mots à réviser AUJOURD'HUI : ceux des leçons faites dont le jour de retour est arrivé, les plus en retard
+ * d'abord, puis les mots jamais révisés (dans l'ordre du cours). Un même mot italien présent dans deux leçons n'est
+ * compté qu'une fois. `max` borne la séance : 5 à 10 minutes, pas plus.
+ */
+export function motsARevoir(leconsFaites: string[], mots: Record<string, [number, number]>, auj: number, max = 15): MotARevoir[] {
+  const vus = new Set<string>();
+  const dus: (MotARevoir & { retour: number })[] = [];
+  const nouveaux: MotARevoir[] = [];
+  for (const l of LECONS_ADULTE) {
+    if (!leconsFaites.includes(l.id)) continue;
+    for (const m of l.vocabulaire) {
+      if (vus.has(m.it)) continue;
+      vus.add(m.it);
+      const fiche = mots[m.it];
+      if (!fiche) nouveaux.push({ ...m, lecon: l.id });
+      else if (fiche[1] <= auj) dus.push({ ...m, lecon: l.id, retour: fiche[1] });
+    }
+  }
+  dus.sort((a, b) => a.retour - b.retour);
+  return [...dus.map(({ retour: _r, ...m }) => { void _r; return m; }), ...nouveaux].slice(0, max);
+}
+
+/** Combien de mots attendent aujourd'hui (sans la borne de la séance), pour l'accueil. */
+export const nombreDeMotsARevoir = (leconsFaites: string[], mots: Record<string, [number, number]>, auj: number): number => motsARevoir(leconsFaites, mots, auj, 100000).length;
+
+/* ---------- Bilan de fin de niveau et test de départ (ADR-051) ---------- */
+
+/** Une question de bilan : l'exercice, et sa clé « idLeçon#rang » (la même que pour les exercices à revoir). */
+export interface Question { cle: string; exercice: Exercice }
+/** Seuil de réussite d'un bilan ou d'un palier du test de départ, en %. */
+export const SEUIL_BILAN = 80;
+
+/**
+ * Les questions du bilan d'un niveau : UNE par leçon écrite à la main (pas les exercices fabriqués), en changeant de
+ * rang d'une leçon à l'autre pour varier les types ; les 20 premières leçons du niveau qui en ont une.
+ * Fixe : le bilan est le même à chaque fois (on peut le repasser pour faire mieux).
+ */
+export function questionsBilan(niveau: Niveau, combien = 20): Question[] {
+  const q: Question[] = [];
+  LECONS_ADULTE.filter((l) => l.niveau === niveau).forEach((l, n) => {
+    const tous = exercicesDe(l);
+    const e = l.exercices[n % l.exercices.length];
+    if (e && q.length < combien) q.push({ cle: `${l.id}#${tous.indexOf(e)}`, exercice: e });
+  });
+  return q;
+}
+
+/**
+ * Le test de départ : pour chaque niveau, 5 questions prises dans des leçons réparties sur tout le niveau.
+ * L'écran s'arrête au premier niveau raté (moins de 4 bonnes réponses sur 5) : c'est là qu'on commence.
+ */
+export function questionsDepart(niveau: Niveau): Question[] {
+  const lecons = LECONS_ADULTE.filter((l) => l.niveau === niveau);
+  return [2, 7, 12, 17, 22].filter((i) => i < lecons.length).map((i) => {
+    const l = lecons[i];
+    const e = l.exercices.find((x) => x.type === "trou") ?? l.exercices[0];
+    return { cle: `${l.id}#${exercicesDe(l).indexOf(e)}`, exercice: e };
+  });
+}
+
+/** La première leçon à faire : la première pas encore faite, à partir du niveau de départ s'il y en a un. */
+export function leconSuivante(faites: Record<string, unknown>, depart?: string): LeconAdulte | null {
+  const debut = depart ? Math.max(0, LECONS_ADULTE.findIndex((l) => l.niveau === depart)) : 0;
+  return LECONS_ADULTE.slice(debut).find((l) => !faites[l.id]) ?? LECONS_ADULTE.find((l) => !faites[l.id]) ?? null;
 }
