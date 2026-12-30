@@ -360,6 +360,8 @@ export interface Instantane {
   reglages: unknown;
   /** liste des enfants (ADR-010) ; absente des anciens instantanés */
   famille?: unknown;
+  /** progrès du cours de l'adulte (ADR-049) ; absent des instantanés d'avant le 30/12/2026 */
+  adulte?: ProgresAdulte | null;
 }
 
 export function instantane(enfants: string[]): Instantane {
@@ -370,6 +372,7 @@ export function instantane(enfants: string[]): Instantane {
     ),
     reglages: lire("lmi.reglages"),
     famille: lire("lmi.famille"),
+    adulte: lire<ProgresAdulte>("lmi.adulte"),
   };
 }
 
@@ -382,18 +385,21 @@ export function appliquerInstantane(inst: Instantane): void {
   }
   ecrire("lmi.reglages", inst.reglages ?? null);
   ecrire("lmi.famille", inst.famille ?? null);
+  // Absent (vieil instantané, vieille appli en face) : on ne touche pas aux progrès de l'adulte de cet appareil.
+  if (inst.adulte) ecrire("lmi.adulte", inst.adulte);
 }
 
 export const EVENEMENT_CHANGEMENT = EVENEMENT;
 
-/* ---------- Cours de l'adulte « Il mio italiano » (ADR-044) ---------- */
+/* ---------- Cours de l'adulte « Il mio italiano » (ADR-044, ADR-049) ---------- */
 
 /**
  * Progrès de l'adulte dans son cours (clé lmi.adulte). UN SEUL adulte par appareil : pas de prénom, pas de profil.
  * `lecons` : pour chaque leçon terminée, le meilleur score (bonnes réponses du premier coup, en %) et le nombre de fois.
- * `jours` : les jours où une leçon a été terminée (pour la série « jours de suite »).
- * PAS dans le partage entre appareils ni dans la sauvegarde par code (instantane()) : ce sont les progrès des enfants
- * qui y sont. « Effacer toutes les données » l'efface (la clé commence par « lmi. »).
+ * `jours` : les jours où une leçon, une révision de mots ou un bilan a été terminé (pour la série « jours de suite »).
+ * DEPUIS LE 30/12/2026 (ADR-049) ces progrès SONT dans la sauvegarde par code et dans le partage entre appareils
+ * (instantane() → champ `adulte`, fusion.ts → fusionnerAdulte). Ils ne contiennent aucune donnée personnelle.
+ * « Effacer toutes les données » les efface (la clé commence par « lmi. »).
  */
 export interface ProgresAdulte {
   lecons: Record<string, { score: number; fois: number }>;
@@ -403,11 +409,35 @@ export interface ProgresAdulte {
    * le rang étant celui de l'exercice dans exercicesDe(leçon). Une clé part quand l'exercice est enfin réussi.
    */
   aRevoir: string[];
+  /**
+   * Révision espacée du vocabulaire (ADR-050). Clé = le mot italien EXACT ; valeur = [boîte, jour où il revient].
+   * boîte : 0 à 5 (INTERVALLES_MOTS) ; jour : numéro de jour (numeroJour()). Un mot d'une leçon faite qui n'est pas
+   * ici est « nouveau » : il est à voir tout de suite. Écriture courte exprès : il peut y avoir 1 600 mots.
+   */
+  mots: Record<string, [number, number]>;
+  /** Bilans de fin de niveau (ADR-051) : meilleur score en % et jour. Clé = "A1"… */
+  bilans: Record<string, { score: number; jour: string }>;
+  /** Niveau de départ choisi par le test de départ (ADR-051), ex. "B1". Absent = on commence au début. */
+  depart?: string;
+  maj?: number;
 }
 
+/** Numéro du jour (jours depuis 1970, heure locale) : sert à dater le retour d'un mot sans écrire une date entière. */
+export function numeroJour(jour: string = aujourdhui()): number {
+  const [a, m, j] = jour.split("-").map(Number);
+  return Math.round(Date.UTC(a, m - 1, j) / 86400000);
+}
+/** Nombre de jours avant le retour d'un mot, selon sa boîte (0 = raté ou nouveau). Le dernier intervalle se répète. */
+export const INTERVALLES_MOTS = [1, 2, 4, 8, 16, 32];
+
 export function lireAdulte(): ProgresAdulte {
-  const p = lire<ProgresAdulte>("lmi.adulte");
-  return { lecons: p?.lecons ?? {}, jours: p?.jours ?? [], aRevoir: p?.aRevoir ?? [] };
+  const p = lire<Partial<ProgresAdulte>>("lmi.adulte");
+  return { lecons: p?.lecons ?? {}, jours: p?.jours ?? [], aRevoir: p?.aRevoir ?? [], mots: p?.mots ?? {}, bilans: p?.bilans ?? {}, ...(p?.depart ? { depart: p.depart } : {}) };
+}
+/** Écrit les progrès de l'adulte en notant le jour d'aujourd'hui (série) et l'heure (fusion : le plus récent). */
+function ecrireAdulte(p: ProgresAdulte, compteLeJour = true): void {
+  const jour = aujourdhui();
+  ecrire("lmi.adulte", { ...p, jours: !compteLeJour || p.jours.includes(jour) ? p.jours : [...p.jours, jour].slice(-400), maj: Date.now() });
 }
 
 /**
@@ -418,12 +448,48 @@ export function lireAdulte(): ProgresAdulte {
 export function enregistrerLeconAdulte(id: string, score: number, rates: string[] = [], reussis: string[] = []): void {
   const p = lireAdulte();
   const avant = p.lecons[id];
-  const jour = aujourdhui();
   const aRevoir = [...p.aRevoir.filter((c) => !reussis.includes(c) && !rates.includes(c)), ...rates].slice(-60);
-  ecrire("lmi.adulte", {
-    lecons: { ...p.lecons, [id]: { score: Math.max(avant?.score ?? 0, Math.round(score)), fois: (avant?.fois ?? 0) + 1 } },
-    jours: p.jours.includes(jour) ? p.jours : [...p.jours, jour].slice(-400),
-    aRevoir,
-    maj: Date.now(),
-  });
+  ecrireAdulte({ ...p, lecons: { ...p.lecons, [id]: { score: Math.max(avant?.score ?? 0, Math.round(score)), fois: (avant?.fois ?? 0) + 1 } }, aRevoir });
 }
+
+/**
+ * Note les réponses d'une séance de révision des mots (ADR-050). Su : le mot monte d'une boîte et revient plus tard ;
+ * pas su : il retombe en boîte 0 et revient demain.
+ */
+export function noterMotsAdulte(reponses: { it: string; su: boolean }[]): void {
+  if (!reponses.length) return;
+  const p = lireAdulte();
+  const auj = numeroJour();
+  const mots = { ...p.mots };
+  for (const { it, su } of reponses) {
+    const boite = su ? Math.min((mots[it]?.[0] ?? -1) + 1, INTERVALLES_MOTS.length - 1) : 0;
+    mots[it] = [boite, auj + INTERVALLES_MOTS[boite]];
+  }
+  ecrireAdulte({ ...p, mots });
+}
+
+/** Enregistre un bilan de fin de niveau : meilleur score gardé ; les questions ratées vont dans la liste à revoir. */
+export function enregistrerBilanAdulte(niveau: string, score: number, rates: string[] = []): void {
+  const p = lireAdulte();
+  const avant = p.bilans[niveau];
+  const aRevoir = [...p.aRevoir.filter((c) => !rates.includes(c)), ...rates].slice(-60);
+  ecrireAdulte({ ...p, bilans: { ...p.bilans, [niveau]: !avant || score >= avant.score ? { score: Math.round(score), jour: aujourdhui() } : avant }, aRevoir });
+}
+
+/** Retient le niveau de départ donné par le test de départ ("A1" = on l'oublie : on commence au début). */
+export function choisirDepartAdulte(niveau: string): void {
+  const { depart: _ancien, ...p } = lireAdulte();
+  void _ancien;
+  ecrireAdulte(niveau === "A1" ? p : { ...p, depart: niveau }, false);
+}
+
+/**
+ * Rappel quotidien (ADR-052). Réglage de CET appareil seulement (clé lmi.rappel) : il n'est ni sauvegardé ni partagé,
+ * car la notification est programmée sur le téléphone lui-même.
+ */
+export interface Rappel { actif: boolean; heure: number; minute: number }
+export function lireRappel(): Rappel {
+  const r = lire<Partial<Rappel>>("lmi.rappel");
+  return { actif: !!r?.actif, heure: r?.heure ?? 19, minute: r?.minute ?? 0 };
+}
+export const ecrireRappel = (r: Rappel) => ecrire("lmi.rappel", r);

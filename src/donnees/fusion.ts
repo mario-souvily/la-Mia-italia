@@ -13,9 +13,10 @@
  *     leçons du jour (pause après 3) = le compteur du jour le plus récent, le plus grand si même jour ;
  * - remise à zéro : le côté qui a la remise à zéro la plus récente gagne seul (les progrès de l'autre côté
  *   datent d'avant et ne doivent pas revenir).
+ * - cours de l'adulte : voir fusionnerAdulte() ;
  * Fonctions pures : testées sans navigateur.
  */
-import type { Instantane, Progres } from "@/donnees/stockage";
+import type { Instantane, Progres, ProgresAdulte } from "@/donnees/stockage";
 
 type AvecMaj = { maj?: number } | null | undefined;
 const plusRecent = <T extends AvecMaj>(a: T, b: T): T => ((a?.maj ?? 0) >= (b?.maj ?? 0) ? (a ?? b) : (b ?? a));
@@ -73,6 +74,35 @@ export function fusionnerProgres(a: Progres | null, b: Progres | null): Progres 
   };
 }
 
+/**
+ * Fusionne les progrès du cours de l'adulte (ADR-049). Rien ne se perd :
+ * - leçons et bilans : le meilleur score des deux ; nombre de fois : le plus grand (pas la somme, comme les mots des enfants) ;
+ * - jours : l'union ;
+ * - mots (révision espacée) : pour chaque mot, la fiche dont le retour est le plus lointain (c'est la dernière révisée) ;
+ * - exercices à revoir et niveau de départ : ceux du côté modifié le plus récemment (`maj`). Un exercice réussi sur un
+ *   appareil ne doit pas revenir parce que l'autre ne le savait pas encore.
+ */
+export function fusionnerAdulte(a: ProgresAdulte | null | undefined, b: ProgresAdulte | null | undefined): ProgresAdulte | null {
+  if (!a) return b ?? null;
+  if (!b) return a;
+  const recent = (a.maj ?? 0) >= (b.maj ?? 0) ? a : b;
+  const lecons = { ...(a.lecons ?? {}) };
+  for (const [id, l] of Object.entries(b.lecons ?? {})) lecons[id] = { score: Math.max(lecons[id]?.score ?? 0, l.score), fois: Math.max(lecons[id]?.fois ?? 0, l.fois) };
+  const bilans = { ...(a.bilans ?? {}) };
+  for (const [n, x] of Object.entries(b.bilans ?? {})) if (!bilans[n] || x.score > bilans[n].score) bilans[n] = x;
+  const mots = { ...(a.mots ?? {}) };
+  for (const [m, x] of Object.entries(b.mots ?? {})) if (!mots[m] || x[1] > mots[m][1]) mots[m] = x;
+  return {
+    lecons,
+    jours: [...new Set([...(a.jours ?? []), ...(b.jours ?? [])])].sort().slice(-400),
+    aRevoir: recent.aRevoir ?? [],
+    mots,
+    bilans,
+    ...(recent.depart ? { depart: recent.depart } : {}),
+    maj: Math.max(a.maj ?? 0, b.maj ?? 0),
+  };
+}
+
 export function fusionner(local: Instantane, distant: Instantane | null): Instantane {
   if (!distant || distant.version !== 1) return local;
   const cles = new Set([...Object.keys(local.enfants), ...Object.keys(distant.enfants ?? {})]);
@@ -91,5 +121,6 @@ export function fusionner(local: Instantane, distant: Instantane | null): Instan
     enfants,
     reglages: plusRecent(local.reglages as AvecMaj, distant.reglages as AvecMaj),
     famille: plusRecent(local.famille as AvecMaj, distant.famille as AvecMaj) ?? null,
+    adulte: fusionnerAdulte(local.adulte, distant.adulte),
   };
 }

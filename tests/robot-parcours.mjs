@@ -266,6 +266,8 @@ ok((await p.locator("[data-karaoke]").count()) === 0, "pas de karaoké tant qu'i
 // ---------- G. Sauvegarde et transfert vers un autre appareil ----------
 await p.goto(`${BASE}/parents/`);
 { const [a, c] = (await p.getByText(/Combien font/).innerText()).match(/\d+/g).map(Number); await p.locator("#rep").fill(String(a * c)); await p.locator("#rep").press("Enter"); }
+// Le cours de l'adulte voyage avec la sauvegarde (ADR-049) : on pose des progrès d'adulte sur cet appareil.
+await p.evaluate(() => localStorage.setItem("lmi.adulte", JSON.stringify({ lecons: { "a1-01": { score: 92, fois: 2 } }, jours: ["2026-12-28"], aRevoir: ["a1-01#3"], mots: { ciao: [2, 20500] }, bilans: { A1: { score: 85, jour: "2026-12-28" } }, depart: "A2", maj: 5 })));
 await p.locator("[data-creer-code]").click();
 await p.waitForSelector("[data-code]");
 const code = await p.inputValue("[data-code]");
@@ -283,6 +285,10 @@ await neuf.waitForFunction(() => document.querySelector("[data-message-sauvegard
 const recu = await progres(neuf, "alessia");
 ok(recu.lecons["dialogue-bonjour"] === 2 && recu.lecons["formes-1"] === 3 && recu.lecons["tracer-1"] >= 2, "les progrès sont arrivés sur l'autre appareil");
 ok((await neuf.evaluate(() => JSON.parse(localStorage.getItem("lmi.reglages.alessia")).toutOuvert)) === true, "les réglages aussi");
+{
+  const ad = await neuf.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+  ok(ad && ad.lecons["a1-01"].score === 92 && ad.aRevoir[0] === "a1-01#3" && ad.mots.ciao[0] === 2 && ad.bilans.A1.score === 85 && ad.depart === "A2", "les progrès du cours de l'adulte sont arrivés aussi");
+}
 await neuf.context().close();
 
 // ---------- H. Fiches à imprimer ----------

@@ -1,7 +1,8 @@
 /**
  * sauvegarde.ts — Sauvegarder les progrès et les transférer vers un autre téléphone, SANS serveur (ADR-035).
  *
- * PRINCIPE : toutes les données de l'appli (enfants, compagnons, progrès, réglages : l'« instantané » de stockage.ts)
+ * PRINCIPE : toutes les données de l'appli (enfants, compagnons, progrès, réglages, et depuis le 30/12/2026 les progrès
+ * du cours de l'adulte, ADR-049 : l'« instantané » de stockage.ts)
  * sont transformées en un CODE de texte. Le parent le copie (ou l'envoie par le moyen de son choix : message,
  * e-mail, note), puis le colle dans l'appli de l'autre appareil. Rien ne passe par un serveur de l'appli.
  * FORMAT : « MLEW1. » + instantané JSON compressé (deflate) et écrit en base64 ; « MLEW0. » = sans compression
