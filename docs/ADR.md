@@ -655,3 +655,53 @@ ci-dessous. Quand ils disent « anglais », lis « la langue apprise ».
 - **Limite connue** : la clé contient le RANG de l'exercice. Si tu insères ou retires un exercice au milieu d'une leçon déjà publiée, les anciennes clés de cette leçon désignent un autre exercice. Ajoute plutôt à la fin.
 - **Alternatives écartées** : une révision espacée avec des dates (plus fine, mais Mario a demandé « la leçon d'après ») ; refaire toute la leçon ratée (décourageant à 5-10 minutes par jour).
 - **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-049 — Les progrès de l'adulte entrent dans la sauvegarde et le partage (30/12/2026, demande de Mario)
+
+- **Problème** : les progrès du cours de l'adulte (clé `lmi.adulte`) restaient sur l'appareil. Changer de téléphone, c'était tout perdre.
+- **Décision** : l'instantané (`stockage.ts` → `Instantane.adulte`) les transporte. Ils voyagent donc par le code de sauvegarde (`sauvegarde.ts`) ET par le partage entre appareils (`partage.ts`), sans rien changer à ces deux mécanismes.
+- **Fusion** (`fusion.ts` → `fusionnerAdulte`) : leçons et bilans = le meilleur score ; nombre de fois = le plus grand ; jours = l'union ; fiche d'un mot = celle dont le retour est le plus lointain ; exercices à revoir et niveau de départ = ceux du côté modifié le plus récemment (`maj`).
+- **Compatibilité** : le champ est optionnel et la version de l'instantané reste 1. Une vieille appli ignore le champ ; un vieil instantané (sans le champ) ne touche pas aux progrès de l'adulte de l'appareil qui le reçoit.
+- **Vie privée** : ces progrès ne contiennent aucun nom ni aucune donnée personnelle (identifiants de leçons, mots du cours, scores, jours).
+- **Ce qui ne voyage PAS** : le réglage du rappel quotidien (`lmi.rappel`), propre à chaque téléphone (ADR-052).
+- **Alternatives écartées** : un second code de sauvegarde pour l'adulte (deux gestes au lieu d'un) ; additionner les « fois » (chaque synchronisation compterait double).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-050 — Cours de l'adulte : écrire, parler, écouter lentement, réviser les mots (30/12/2026, demande de Mario)
+
+- **Problème** : tous les exercices se faisaient en touchant une réponse. On ne tapait jamais un mot, on ne disait jamais une phrase, et le vocabulaire du A1 n'était plus jamais revu une fois au B2.
+- **Trois exercices actifs à la fin de CHAQUE leçon**, fabriqués par `exercicesDe()` à partir de textes déjà enregistrés (aucune voix nouvelle) :
+  - `ecris` : on lit le français, on tape le mot italien (le premier mot « tapable » du vocabulaire à partir du rang 1) ;
+  - `dictee` : on entend la réplique la plus courte du dialogue, on la tape ;
+  - `parle` : on dit une réplique, on s'enregistre, on entend le modèle puis sa voix, et on se juge soi-même.
+- **Correction de la saisie** (`comparerSaisie`) : majuscules, ponctuation, espaces et apostrophes pardonnés. Sans les accents, c'est compté JUSTE mais la bonne écriture est montrée : un clavier français rend « è » et « ò » pénibles, et bloquer là-dessus découragerait. Six touches d'accents sont sous le champ.
+- **Parler : pas de reconnaissance vocale, pas de note automatique.** L'appli ne sait pas juger une prononciation de façon fiable hors ligne, et un faux « bravo » serait pire que rien. L'adulte compare et dit lui-même « Je l'ai bien dit » ou « À retravailler » (ce dernier met l'exercice dans la liste à revoir). L'enregistrement reste en mémoire (même composant `Enregistreur` que l'enfant, ADR-033).
+- **Bouton « tortue »** : redit une phrase à 70 % de sa vitesse (`voix.ts` → `VITESSE_LENTE`), dans le dialogue, les exercices d'écoute, la dictée, l'exercice à dire et la révision des mots.
+- **Révision espacée des mots, « Le mie parole »** (`ParoleAdulte.tsx`, `/adulte/parole/`) : les mots des leçons faites reviennent après 1, 2, 4, 8, 16 puis 32 jours tant qu'on les sait ; un mot pas su retombe au début. 15 mots par séance. On se juge soi-même (carte : français → italien). État : `ProgresAdulte.mots`, une fiche courte `[boîte, jour de retour]` par mot.
+- **Durée** : une leçon passe de 12 à 15 exercices environ. C'est la limite haute des « 5 à 10 minutes » de Mario : n'ajoute PAS d'autre exercice fabriqué sans retirer autre chose.
+- **Les clés des exercices à revoir restent valables** : les trois exercices sont ajoutés À LA FIN de la liste (voir ADR-047).
+- **Alternatives écartées** : la reconnaissance vocale du téléphone (demande Internet sur beaucoup d'appareils, résultats inégaux, et l'appli promet de ne rien envoyer) ; exiger les accents exacts ; une dictée de la première réplique (souvent trop longue à taper sur un téléphone).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-051 — Cours de l'adulte : bilan de niveau, test de départ, mémo (30/12/2026, demande de Mario)
+
+- **Bilan de fin de niveau** (`BilanAdulte.tsx`, `/adulte/bilan-a1/` … `bilan-c1/`) : 20 questions fixes, une par leçon (`questionsBilan`), sans seconde chance. 80 % (`SEUIL_BILAN`) = niveau validé. Le meilleur score est gardé (`ProgresAdulte.bilans`) ; les questions ratées rejoignent les exercices à revoir.
+- **Le bilan ne verrouille rien** : toutes les leçons restent ouvertes, validé ou pas. Un adulte choisit (règle de l'ADR-044).
+- **Test de départ** (`/adulte/test/`) : 5 questions par niveau, du A1 au C1 (`questionsDepart`) ; il s'arrête au premier niveau où l'on a moins de 4 bonnes réponses sur 5. Ce niveau devient `ProgresAdulte.depart` et « la leçon du jour » part de là (`leconSuivante`). Il n'est proposé sur l'accueil que tant qu'aucune leçon n'est faite ; l'adresse reste ouverte.
+- **Le test de départ ne marque aucune leçon comme faite** et n'ajoute rien aux exercices à revoir : on ne révise pas ce qu'on n'a pas appris, et les mots des niveaux sautés n'entrent pas dans la révision espacée.
+- **Mémo** (`MemoAdulte.tsx`, `/adulte/memo/`) : recherche d'un mot dans tout le vocabulaire (italien ou français, sans accents), et la grammaire des 120 leçons, repliée par niveau. Tout le cours est consultable, même les leçons pas encore faites.
+- **Une seule route** : ces écrans sont servis par `/adulte/[lecon]` avec des noms réservés (`parole`, `memo`, `test`, `bilan-…`), pour ne pas multiplier les dossiers.
+- **Alternatives écartées** : des questions tirées au hasard (tests instables, et deux passages ne se comparent plus) ; obliger à valider un niveau pour ouvrir le suivant ; un test de départ adaptatif question par question (plus fin, mais 25 questions fixes suffisent pour choisir entre cinq niveaux).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**
+
+## ADR-052 — Rappel quotidien du cours de l'adulte (30/12/2026, demande de Mario)
+
+- **Décision** : une notification locale, chaque jour à l'heure choisie (de 6 h à 22 h 30, par demi-heure), activée par l'adulte sur l'accueil de son cours. Plugin `@capacitor/local-notifications` (même version majeure que Capacitor : 9). Code : `metier/rappel.ts`.
+- **Local** : programmée par le téléphone. Aucun serveur, aucun compte, aucun jeton de notification. Rien ne sort de l'appareil.
+- **Jamais pour un enfant** : le réglage est derrière la barrière des parents ; le texte s'adresse à l'adulte et ne nomme aucun enfant.
+- **Permission** : `POST_NOTIFICATIONS` (Android 13+), demandée au moment où l'on coche la case. Refusée : la case se décoche et l'écran explique où l'autoriser.
+- **Hors de l'APK** (PC, navigateur, version Clara) : indisponible, et l'écran le dit.
+- **Limites connues, acceptées** : le rappel part même si la leçon du jour est faite ; Android peut le retarder de quelques minutes (pas de permission « alarmes exactes ») ; à réactiver après une réinstallation ; le réglage n'est ni sauvegardé ni partagé.
+- **NON VÉRIFIÉ SUR UN VRAI TÉLÉPHONE au 30/12/2026** : le code compile et le build passe, mais la notification elle-même n'a été vue sur aucun appareil. Premier essai à faire : cocher la case, choisir l'heure suivante, attendre.
+- **Alternatives écartées** : des notifications envoyées par un serveur (compte, jeton, données qui sortent) ; un rappel « intelligent » qui se tait si la leçon est faite (il faudrait un service en arrière-plan).
+- **NE PAS REVENIR SUR CE CHOIX sans validation humaine.**

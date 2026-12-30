@@ -218,30 +218,44 @@ await p.locator("[data-avancer]").click(); await p.waitForSelector("[data-exerci
 // Le robot répond juste aux questions à choix. Pour une phrase à remettre en ordre, il ne connaît pas la réponse la
 // première fois : il pose les mots à l'envers (faux), LIT la bonne réponse affichée, et la donne quand la phrase revient.
 const apprises = new Map(); // phrase française → phrase italienne lue à l'écran
-async function exercicesAdulte() {
-  const vu = { sortes: new Set(), fautes: 0, revisions: 0 };
-  for (let k = 0; k < 60 && (await p.locator('[data-temps="bilan"]').count()) === 0; k++) {
+// `fin` : le sélecteur qui apparaît quand la suite d'exercices est terminée (bilan de la leçon, fin d'un bilan de niveau).
+// `faux` : répondre faux exprès aux questions à choix (test de départ).
+async function exercicesAdulte(fin = '[data-temps="bilan"]', faux = false) {
+  const vu = { sortes: new Set(), fautes: 0, revisions: 0, questions: 0 };
+  for (let k = 0; k < 80 && (await p.locator(fin).count()) === 0; k++) {
     const sorte = await p.locator("[data-exercice]").getAttribute("data-exercice");
     vu.sortes.add(sorte);
+    vu.questions++;
     if (await p.locator("[data-revision]").count()) vu.revisions++;
-    let attendu = "juste", fr = null;
+    // Dire une phrase (ADR-050) : pas de micro dans le robot ; on se juge « bien dit » et on passe.
+    if (sorte === "parle") {
+      ok((await p.locator("[data-micro]").count()) === 1 && (await p.locator("[data-exercice] [data-lent]").count()) === 1, "exercice « parle » : micro et bouton lent");
+      await p.locator('[data-parle="oui"]').click();
+      continue;
+    }
+    let attendu = faux ? "faux" : "juste", fr = null;
     if (sorte === "ordre") {
       fr = await p.locator("[data-exercice] p.titre").innerText();
       const mots = p.locator("[data-mot]");
-      if (apprises.has(fr)) for (const mot of apprises.get(fr).split(" ")) await p.locator(`[data-mot=${JSON.stringify(mot)}]:not([disabled])`).first().click();
+      if (apprises.has(fr) && !faux) for (const mot of apprises.get(fr).split(" ")) await p.locator(`[data-mot=${JSON.stringify(mot)}]:not([disabled])`).first().click();
       else { attendu = "faux"; for (let i = (await mots.count()) - 1; i >= 0; i--) await mots.nth(i).click(); }
-    } else await p.locator('[data-bon="oui"]').click();
+    } else if (sorte === "ecris" || sorte === "dictee") {
+      // Écrire (ADR-050) : le robot tape la réponse attendue EN MAJUSCULES et sans ponctuation finale : c'est pardonné.
+      const bon = await p.locator("[data-saisie]").getAttribute("data-attendu");
+      ok((await p.locator("[data-valider]").isDisabled()) && (await p.locator("[data-accent]").count()) === 6, "saisie : rien à vérifier tant que le champ est vide ; 6 touches d'accents");
+      await p.locator("[data-saisie]").fill(faux ? "zzz" : bon.toUpperCase().replace(/[.!?]+$/, ""));
+    } else await p.locator(faux ? "[data-choix]:not([data-bon])" : '[data-bon="oui"]').first().click();
     await p.locator("[data-valider]").click();
     const resultat = await p.locator("[data-resultat]").getAttribute("data-resultat");
     ok(resultat === attendu, `exercice « ${sorte} » corrigé (${resultat}, attendu ${attendu})`);
-    if (resultat === "faux") { vu.fautes++; apprises.set(fr, (await p.locator("[data-resultat]").innerText()).split(" : ")[1]); }
+    if (resultat === "faux") { vu.fautes++; if (fr) apprises.set(fr, (await p.locator("[data-resultat]").innerText()).split(" : ")[1]); }
     if (k === 0) await photo(p, "adulte-exercice");
     await p.locator("[data-continuer]").click();
   }
   return vu;
 }
 const l1 = await exercicesAdulte();
-ok(l1.sortes.size === 4, `les 4 sortes d'exercices sont passées (${[...l1.sortes].join(", ")})`);
+ok(l1.sortes.size === 7, `les 7 sortes d'exercices sont passées (${[...l1.sortes].join(", ")})`);
 ok(l1.fautes === 1 && l1.revisions === 0, `une phrase ratée, puis réussie quand elle revient à la fin (${l1.fautes} faute)`);
 const bilanAdulte = await p.locator('[data-temps="bilan"]').innerText();
 ok(/Leçon terminée : \d+ %/.test(bilanAdulte) && !bilanAdulte.includes("100 %") && bilanAdulte.includes("1 exercice à revoir"), "bilan de la leçon de l'adulte");
@@ -265,6 +279,63 @@ const l2 = await exercicesAdulte();
 ok(l2.revisions === 1 && l2.fautes === 1, `leçon 2 : une révision (réussie) et la nouvelle phrase ratée (${l2.revisions} révision, ${l2.fautes} faute)`);
 pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
 ok(pa.aRevoir.length === 1 && pa.aRevoir[0].startsWith("a1-02#"), "l'exercice revu et réussi sort de la liste, le nouveau raté y entre : " + pa.aRevoir.join());
+// ---------- E ter. Les outils du cours de l'adulte (ADR-050, ADR-051, ADR-052) ----------
+await p.getByRole("link", { name: "Mes leçons" }).click();
+await p.waitForSelector("[data-adulte-outils]");
+ok(/\d+ mots à revoir/.test(await p.locator("[data-adulte-parole]").innerText()) && (await p.locator("[data-adulte-test]").count()) === 0, "l'accueil annonce les mots à revoir ; plus de test de départ une fois une leçon faite");
+ok((await p.locator("[data-adulte-bilan]").count()) === 5, "un bilan à la fin de chaque niveau");
+// Rappel quotidien : dans un navigateur il est indisponible, et la case ne reste pas cochée.
+await p.locator("[data-rappel-actif]").click();
+await p.waitForSelector('[data-rappel-etat="indisponible"]');
+ok(!(await p.locator("[data-rappel-actif]").isChecked()) && (await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.rappel")).actif)) === false, "rappel : indisponible hors de l'appli installée, la case se décoche");
+await photo(p, "adulte-outils");
+// Révision des mots : 15 mots, le premier « pas su » revient à la fin, les autres sont sus.
+await p.locator("[data-adulte-parole]").click();
+await p.waitForSelector("[data-parole-voir]");
+let cartes = 0;
+for (; cartes < 40 && (await p.locator("[data-parole-fin]").count()) === 0; cartes++) {
+  ok((await p.locator("[data-parole-it]").count()) === 0 && (await p.locator("[data-parole-fr]").innerText()).length > 0, "révision : le français d'abord, l'italien caché");
+  await p.locator("[data-parole-voir]").click();
+  ok((await p.locator("[data-parole-it]").innerText()).length > 0, "révision : l'italien se montre");
+  if (cartes === 0) await photo(p, "adulte-parole");
+  await p.locator(`[data-parole-su="${cartes === 0 ? "non" : "oui"}"]`).click();
+}
+ok(cartes === 16 && (await p.locator("[data-parole-fin]").innerText()).includes("14 sur 15"), `révision : 15 mots, celui qui n'était pas su est repassé (${cartes} cartes)`);
+pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+ok(Object.keys(pa.mots).length === 15 && Object.values(pa.mots).filter(([b]) => b === 0).length === 15 && new Set(Object.values(pa.mots).map(([, j]) => j)).size === 1, "révision : 15 fiches créées (boîte 0 : premier passage), retour demain");
+ok((await p.locator("[data-parole-encore]").count()) === 1, "révision : une autre série est proposée");
+// Mémo : chercher un mot en italien, en français, sans accent ; la grammaire des 120 leçons.
+await p.goto(`${BASE}/adulte/memo/`);
+await p.locator("[data-memo-recherche]").fill("grazie");
+ok((await p.locator('[data-memo-mot="grazie"]').count()) === 1, "mémo : un mot trouvé en italien");
+await p.locator("[data-memo-recherche]").fill("Piu");
+ok((await p.locator("[data-memo-mot]").count()) >= 1 && (await p.locator("[data-memo-nombre]").innerText()).length > 0, "mémo : recherche sans accent ni majuscule");
+await p.locator("[data-memo-recherche]").fill("zzzz");
+ok((await p.locator("[data-memo-mot]").count()) === 0 && (await p.locator("[data-memo-nombre]").innerText()).includes("Aucun"), "mémo : rien trouvé, c'est dit");
+ok((await p.locator("[data-memo-lecon]").count()) === 120 && (await p.locator("[data-memo-niveau]").count()) === 5, "mémo : la grammaire des 120 leçons");
+await photo(p, "adulte-memo");
+// Bilan du niveau A1 : 20 questions, pas de seconde chance, le score est gardé.
+await p.goto(`${BASE}/adulte/bilan-a1/`);
+await p.waitForSelector("[data-exercice]");
+const bil = await exercicesAdulte("[data-bilan-fin]");
+const texteBilan = await p.locator("[data-bilan-fin]").innerText();
+pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+ok(bil.questions === 20 && pa.bilans.A1.score === Math.round((100 * (20 - bil.fautes)) / 20) && texteBilan.includes(`${pa.bilans.A1.score} %`), `bilan A1 : 20 questions, score ${pa.bilans.A1.score} % enregistré (${bil.fautes} faute)`);
+ok((await p.locator("[data-bilan-revoir]").count()) === Math.min(bil.fautes, new Set(pa.aRevoir.map((c) => c.split("#")[0])).size) || bil.fautes === 0, "bilan : les leçons à revoir sont listées");
+await photo(p, "adulte-bilan-niveau");
+// Test de départ : A1 réussi (5 sur 5), A2 raté exprès → on commence au A2, et « la leçon du jour » le suit.
+await p.goto(`${BASE}/adulte/test/`);
+await p.waitForSelector("[data-exercice]");
+for (let i = 0; i < 5; i++) { await p.locator('[data-bon="oui"]').click(); await p.locator("[data-valider]").click(); await p.locator("[data-continuer]").click(); }
+ok((await p.locator('[data-bilan="depart"]').innerText()).includes("Niveau A2"), "test de départ : A1 réussi, on passe au A2");
+const dep = await exercicesAdulte("[data-bilan-fin]", true);
+ok(dep.questions === 5 && (await p.locator("[data-bilan-fin]").innerText()).includes("niveau A2"), "test de départ : A2 raté, il s'arrête et conseille le A2");
+const avant = pa.aRevoir.length;
+pa = await p.evaluate(() => JSON.parse(localStorage.getItem("lmi.adulte")));
+ok(pa.depart === "A2" && pa.aRevoir.length === avant, "test de départ : le niveau est retenu, rien n'est ajouté aux exercices à revoir");
+await p.getByRole("link", { name: "Voir mes leçons" }).click();
+await p.waitForSelector("[data-adulte-suivante]");
+ok((await p.locator("[data-adulte-suivante]").innerText()).includes("Da bambino giocavo sempre"), "la leçon du jour est la première du niveau de départ");
 await p.goto(`${BASE}/parents/`);
 await p.locator("#rep").fill(String((([a, b]) => a * b)((await p.getByText(/Combien font/).innerText()).match(/\d+/g).map(Number)))); await p.locator("#rep").press("Enter");
 await p.waitForSelector('[data-section="bilan"]');

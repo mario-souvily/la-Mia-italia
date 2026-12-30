@@ -31,7 +31,7 @@ export function TextePolitique() {
       <ul>
         <li>pas de publicité, pas d’achat dans l’appli ;</li>
         <li>pas de mesure d’audience, pas de traceur, pas d’identifiant publicitaire ;</li>
-        <li>pas d’accès à la position ni aux contacts ; le micro ne sert que si l’enfant touche le bouton « micro » pour s’enregistrer et s’écouter : l’enregistrement reste dans la mémoire de l’appli le temps de l’écoute, il n’est ni conservé ni envoyé ; l’appareil photo et la galerie ne servent que si vous choisissez vous-même une photo pour un « mot de la famille » ;</li>
+        <li>pas d’accès à la position ni aux contacts ; le micro ne sert que si l’enfant, ou l’adulte dans son cours, touche le bouton « micro » pour s’enregistrer et s’écouter : l’enregistrement reste dans la mémoire de l’appli le temps de l’écoute, il n’est ni conservé ni envoyé ; aucune reconnaissance vocale n’est faite ; la seule notification possible est le rappel quotidien du cours de l’adulte, que vous activez vous-même : il est programmé par le téléphone, sans serveur ; l’appareil photo et la galerie ne servent que si vous choisissez vous-même une photo pour un « mot de la famille » ;</li>
         <li>pas de lien vers l’extérieur dans l’espace des enfants ; l’espace parent est protégé par une question.</li>
       </ul>
       <h2>Autorisation « Internet »</h2>
